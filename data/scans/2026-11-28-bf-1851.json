@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-28",
+  "run": "black-friday",
+  "time": "18:51",
+  "headline": "Evening Black Friday check: new Texas Roadhouse gift-card bonus ($5 reward per $30, online, through 12/29) and Hoka Bondi 9 Rose Latte at $140 (20% off) at Foot Locker; Canon Zink $49.99 ends tonight.",
+  "sources": [
+    {"name": "Store feeds, Kroger API, Whole Foods, Flipp, Slickdeals RSS (fetch_sources.py)", "covers": "2026-11-28", "url": "", "ok": false},
+    {"name": "Athleta In the Clouds Vest page", "covers": "sara-athleta-clouds-vest", "url": "https://athleta.gap.com/browse/product.do?pid=1174538022", "ok": true},
+    {"name": "Canon USA Zink 100 sheets", "covers": "caroline-zink-paper-100", "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets", "ok": true},
+    {"name": "littleseedfarm.com deodorant", "covers": "caroline-little-seed-deodorant", "url": "https://littleseedfarm.com/collections/deodorant", "ok": true},
+    {"name": "quince.com wallet", "covers": "gift-quince-wallet", "url": "https://quince.com/women/italian-pebbled-leather-continental-wallet", "ok": true},
+    {"name": "Foot Locker / Running Warehouse / Hibbett Bondi 9 Rose Latte", "covers": "caroline-hoka-bondi-9", "url": "https://www.footlocker.com/en/product/~/2012RLTT.html", "ok": true},
+    {"name": "Target Kodak Step / Dyson V15 search", "covers": "sara-photo-printer, dyson-v15-detect", "url": "https://www.target.com/s/kodak+step", "ok": true},
+    {"name": "Duluth Trading overalls page", "covers": "sara-duluth-overalls", "url": "https://www.duluthtrading.com/womens-heirloom-gardening-bib-overalls-16760.html", "ok": false},
+    {"name": "Slickdeals: Texas Roadhouse $5 bonus per $30", "covers": "caroline-gift-cards", "url": "https://slickdeals.net/f/20264388-5-bonus-with-30-texas-roadhouse-gift-card-purchase", "ok": true},
+    {"name": "Starbucks gift card offer terms", "covers": "caroline-gift-cards", "url": "https://starbucks.com/terms/gift-card-offer-terms", "ok": true},
+    {"name": "Garces Group gift & loyalty (Amada)", "covers": "caroline-gift-cards", "url": "https://garcesgroup.com/gift-and-loyalty", "ok": true},
+    {"name": "Southern Savers homepage / Kroger Top 10 (11/28)", "covers": "Kroger ad 11/27-12/1", "url": "https://www.southernsavers.com/", "ok": true},
+    {"name": "Costco savings book (saved 11/13)", "covers": "11/16-12/20", "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026", "ok": true}
+  ],
+  "observations": [
+    {"item": "caroline-gift-cards", "store": "Texas Roadhouse", "price": 30.0, "regular_price": 35.0, "url": "https://slickdeals.net/f/20264388-5-bonus-with-30-texas-roadhouse-gift-card-purchase", "ends": "2026-12-29", "code": "", "final_sale": false, "in_stock": true, "assessment": "deal", "note": "Buy $30 in Texas Roadhouse gift cards online, get a $5 digital reward card (max $100 reward per order); valid 11/5-12/29, online only. Bonus redemption window not stated. From a live Slickdeals post; texasroadhouse.com not checked directly."},
+    {"item": "caroline-hoka-bondi-9", "store": "Foot Locker", "price": 140.0, "regular_price": 175.0, "url": "https://www.footlocker.com/en/product/~/2012RLTT.html", "code": "", "final_sale": false, "in_stock": true, "note": "Rose Latte/Rose Cream (2012RLTT), B width, now 20% off (was $175 at 17:47). Size 9 is in the selector but stock is NOT confirmed; SAVE15 excludes it. Check size 9 before counting on it."},
+    {"item": "caroline-hoka-bondi-9", "store": "Running Warehouse", "price": 139.96, "regular_price": 175.0, "url": "https://www.runningwarehouse.com/HOKA_Bondi_9/descpage-HO9BW15.html", "code": "", "final_sale": false, "in_stock": false, "note": "Rose Latte clearance; only women's 10.5 D listed, no size 9."},
+    {"item": "caroline-hoka-bondi-9", "store": "Hibbett", "price": 118.98, "regular_price": 175.0, "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html", "code": "", "final_sale": false, "in_stock": false, "note": "32% off but out of stock."},
+    {"item": "caroline-zink-paper-100", "store": "usa.canon.com", "price": 49.99, "regular_price": 59.99, "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets", "ends": "2026-11-28", "code": "", "final_sale": false, "in_stock": true, "note": "$10 instant savings ends tonight 11:50pm ET; free standard shipping through 12/31; ship date not specific."},
+    {"item": "caroline-little-seed-deodorant", "store": "littleseedfarm.com", "price": 12.0, "regular_price": 14.99, "url": "https://littleseedfarm.com/collections/deodorant", "code": "", "final_sale": false, "in_stock": true, "note": "20% off automatically for Small Business Saturday (end not stated); free shipping $40+."},
+    {"item": "sara-athleta-clouds-vest", "store": "athleta.gap.com", "price": 64.5, "regular_price": 129.0, "url": "https://athleta.gap.com/browse/product.do?pid=1174538022", "code": "", "final_sale": false, "in_stock": true, "note": "Savanna still $64.50 (50% off). Equal to, not under, your $64.50 bar. No stacking code beyond 15% new-email signup / 20% first Athleta card purchase. Size stock not shown."},
+    {"item": "gift-quince-wallet", "store": "quince.com", "price": 52.0, "regular_price": 52.0, "url": "https://quince.com/women/italian-pebbled-leather-continental-wallet", "code": "", "final_sale": false, "in_stock": true, "assessment": "none", "note": "Still $52, no discount; page showed Taupe, Cognac not confirmed this run."},
+    {"item": "dyson-v15-detect", "store": "Target", "price": 749.99, "regular_price": 749.99, "url": "https://www.target.com/s/dyson+v15+detect", "code": "", "final_sale": false, "in_stock": true, "assessment": "none", "note": "Base V15 Detect, no sale label."},
+    {"item": "scoop-away-litter", "store": "Costco", "price": 12.69, "size": 42, "regular_price": 16.79, "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026", "ends": "2026-12-20", "code": "Costco savings book", "final_sale": false, "in_stock": true, "note": "from the savings book, read 2026-11-13: SAVE $4.10, limit 2. Price worked out from the discount off the usual $16.79."}
+  ],
+  "notes": [
+    "Hoka Bondi 9 Rose Latte at Foot Locker dropped to $140 since the 17:47 run, but size 9 stock isn't confirmed.",
+    "Athleta vest still $64.50, equal to (not under) the bar you set.",
+    "Starbucks $5 bonus eGift with $25 was 11/27 only and has ended. Amada (Garces Group) has no holiday bonus, only loyalty sign-up/birthday rewards. Nothing found for Aleia; 2nd American, NNH thrift and Costco gift cards not checked.",
+    "Kerrygold 8 oz $3.99 (reg $5.29) on kroger.com, but for a default Ohio store, not 30152, so not recorded.",
+    "Duluth: 30% off everything banner (about $69.65 on the overalls if it applies), but the page didn't show color/size prices; not recorded.",
+    "Photo printer: Kodak Step (not Slim) $69.99 at Target with no sale label; Step Slim Barbie edition $99.99. Nothing at target.",
+    "Hand mixer: KitchenAid says hand mixers up to 25% off through 12/26 but no model prices readable; no confirmed live Slickdeals post.",
+    "Southern Savers Kroger ad 11/27-12/1 and Black Friday posts show none of the grocery watchlist items.",
+    "Caroline's watchlist items and the Athleta vest were already in watchlist.json; left as is."
+  ],
+  "gaps": [
+    "fetch_sources.py: all requests blocked by the network proxy (no Kroger API, Whole Foods, Flipp, Slickdeals RSS or store feeds).",
+    "Amazon pages (B0971Q5X3G, B07DWSPQQY, B08DLXZKF7) block automated reads; products unconfirmed, no prices.",
+    "Southern Savers weekly-ad widgets (Kroger, Publix) don't load item text; Publix ad unconfirmed.",
+    "L.L.Bean page denied; Salomon XT-6 only checked on salomon.com; FitcamX page not found.",
+    "Slickdeals 'last few hours' hot list couldn't be read directly; searches found no recent posts for grocery items."
+  ]
+}
