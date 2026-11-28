@@ -1337,6 +1337,250 @@
           ]
         }
       }
+    },
+    {
+      "id": "caroline-hoka-bondi-9",
+      "name": "Caroline: Hoka Bondi 9",
+      "variant": "Women's, Rose Latte/Rose Cream (RLTT), Regular width, size 9",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any real sale below Hoka's list price",
+      "stores": [
+        "hoka.com",
+        "Zappos",
+        "REI",
+        "Running Warehouse",
+        "Dick's",
+        "Fleet Feet",
+        "Amazon",
+        "Slickdeals"
+      ],
+      "notes": "Gift for Caroline. Only color RLTT, regular (B) width, women's 9; confirm the size is in stock.",
+      "sources": {
+        "slickdeals": {
+          "query": "hoka bondi 9",
+          "match": [
+            "bondi"
+          ]
+        }
+      },
+      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html"
+    },
+    {
+      "id": "caroline-zink-paper-100",
+      "name": "Caroline: Canon Zink photo sticker paper",
+      "variant": "100 sheets, 2x3 (for the Canon mini printer)",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any real sale below Canon's list price",
+      "stores": [
+        "usa.canon.com",
+        "Amazon",
+        "Walmart",
+        "Target",
+        "Best Buy"
+      ],
+      "notes": "Gift for Caroline. 100-sheet pack only; compare price per sheet if only other pack sizes are on sale.",
+      "sources": {
+        "slickdeals": {
+          "query": "zink paper",
+          "match": [
+            "zink"
+          ]
+        }
+      },
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets"
+    },
+    {
+      "id": "caroline-little-seed-deodorant",
+      "name": "Caroline: Little Seed Farm charcoal deodorant",
+      "variant": "Activated charcoal deodorant (any size/scent)",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any sale or sitewide code",
+      "stores": [
+        "littleseedfarm.com",
+        "Amazon"
+      ],
+      "notes": "Gift for Caroline. Report sitewide Black Friday codes at littleseedfarm.com.",
+      "sources": {},
+      "url": "https://littleseedfarm.com"
+    },
+    {
+      "id": "caroline-hair-dryer-brush",
+      "name": "Caroline: hair dryer / straightener brush",
+      "variant": "Amazon ASIN B0971Q5X3G (exact product in the link)",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any real sale below Amazon's usual price",
+      "stores": [
+        "Amazon",
+        "Slickdeals"
+      ],
+      "notes": "Gift for Caroline. Exact product only; note any clip-on coupon.",
+      "sources": {},
+      "url": "https://www.amazon.com/dp/B0971Q5X3G"
+    },
+    {
+      "id": "caroline-workout-bands",
+      "name": "Caroline: workout bands",
+      "variant": "Either Amazon ASIN B07DWSPQQY or B08DLXZKF7",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any real sale below Amazon's usual price",
+      "stores": [
+        "Amazon"
+      ],
+      "notes": "Gift for Caroline. Two acceptable options; record each with its ASIN in the note. Second link: https://www.amazon.com/dp/B08DLXZKF7",
+      "sources": {},
+      "url": "https://www.amazon.com/dp/B07DWSPQQY"
+    },
+    {
+      "id": "caroline-hand-mixer",
+      "name": "Caroline: kitchen hand mixer",
+      "variant": "Any brand; well-reviewed (e.g. KitchenAid, Cuisinart, Breville, Hamilton Beach)",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "A well-reviewed model at a real sale price (scan's assessment decides)",
+      "stores": [
+        "Amazon",
+        "Target",
+        "Walmart",
+        "Kohl's",
+        "Best Buy",
+        "Macy's",
+        "Costco",
+        "Slickdeals"
+      ],
+      "notes": "Gift for Caroline. Flag well-reviewed hand mixers at a good sale price; note brand, model and the usual price.",
+      "sources": {
+        "slickdeals": {
+          "query": "hand mixer",
+          "match": [
+            "hand mixer"
+          ]
+        },
+        "flipp": {
+          "query": "hand mixer",
+          "match": [
+            "mixer"
+          ]
+        }
+      }
+    },
+    {
+      "id": "caroline-decaf-whole-bean",
+      "name": "Caroline: decaf whole-bean coffee",
+      "variant": "Any well-reviewed brand, whole bean",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "A well-reviewed decaf at a real sale price (scan's assessment decides)",
+      "stores": [
+        "Kroger",
+        "Publix",
+        "Whole Foods",
+        "Costco",
+        "Walmart",
+        "Amazon"
+      ],
+      "notes": "Gift for Caroline. Whole bean only (not ground or pods).",
+      "sources": {
+        "flipp": {
+          "query": "decaf whole bean coffee",
+          "match": [
+            "decaf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "caroline-decaf-espresso",
+      "name": "Caroline: decaf espresso beans",
+      "variant": "Any well-reviewed brand, whole-bean decaf espresso",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "A well-reviewed decaf espresso at a real sale price (scan's assessment decides)",
+      "stores": [
+        "Kroger",
+        "Publix",
+        "Whole Foods",
+        "Costco",
+        "Walmart",
+        "Amazon"
+      ],
+      "notes": "Gift for Caroline. Whole-bean decaf espresso roast.",
+      "sources": {
+        "flipp": {
+          "query": "decaf espresso",
+          "match": [
+            "decaf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "caroline-dark-chocolate-62",
+      "name": "Caroline: 62% dark chocolate",
+      "variant": "Any brand, 62% cacao",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Any real sale (scan's assessment decides)",
+      "stores": [
+        "Kroger",
+        "Publix",
+        "Whole Foods",
+        "Costco",
+        "Walmart",
+        "Amazon"
+      ],
+      "notes": "Gift for Caroline. 62% cacao specifically.",
+      "sources": {
+        "flipp": {
+          "query": "dark chocolate",
+          "match": [
+            "dark chocolate"
+          ]
+        }
+      }
+    },
+    {
+      "id": "caroline-gift-cards",
+      "name": "Caroline: gift-card bonus offers",
+      "variant": "Texas Roadhouse, Starbucks, Aleia, Amada (tapas), 2nd American, NNH thrift store",
+      "kind": "gift",
+      "unit": "item",
+      "regular_price": null,
+      "target_price": null,
+      "target_reason": "Current bonus or discount offer only (scan's assessment decides)",
+      "stores": [
+        "Texas Roadhouse",
+        "Starbucks",
+        "Aleia",
+        "Amada",
+        "2nd American",
+        "NNH thrift store",
+        "Costco"
+      ],
+      "notes": "Gift for Caroline. No price to track: report only a current bonus-card offer (e.g. buy $50 get $10) or discounted gift cards (e.g. Costco). Record in notes, or as an observation with price = what you pay and regular_price = card value.",
+      "sources": {}
     }
   ]
 }

@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-28",
+  "run": "black-friday",
+  "time": "12:49",
+  "headline": "Small Business Saturday extra scan: Canon Zink 100-sheet paper $49.99 ($10 off, today only), Little Seed Farm charcoal deodorant 20% off, Hoka Bondi 9 Rose Latte $140 at Foot Locker (20% off), and Sara's Athleta vest back at $64.50 in Savanna.",
+  "sources": [],
+  "observations": [
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "usa.canon.com",
+      "price": 49.99,
+      "regular_price": 59.99,
+      "url": "",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Reconstructed from the dashboard's price history (the 12:49 run's scan file was never pushed)."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "littleseedfarm.com",
+      "price": 12.0,
+      "regular_price": 14.99,
+      "url": "",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Reconstructed from the dashboard's price history (the 12:49 run's scan file was never pushed)."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Foot Locker",
+      "price": 140.0,
+      "regular_price": 175.0,
+      "url": "",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Reconstructed from the dashboard's price history (the 12:49 run's scan file was never pushed)."
+    },
+    {
+      "item": "sara-athleta-clouds-vest",
+      "store": "athleta.gap.com",
+      "price": 64.5,
+      "regular_price": 129.0,
+      "url": "",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Reconstructed from the dashboard's price history (the 12:49 run's scan file was never pushed)."
+    }
+  ],
+  "notes": [
+    "Watchlist: added 9 Caroline gift items requested 11/24-11/26. Sara's Athleta In the Clouds Vest was already in the watchlist, so it was left as it was. Its entry still says size M and color code 802, and treats any price below $129 as a deal. Your request said Savanna, size not chosen, deal only under $64.50.",
+    "Starbucks: the $5 bonus eGift with a $25+ eGift was Black Friday only (11/27, per the Slickdeals front page and Atlanta on the Cheap). It has ended; no current Starbucks bonus.",
+    "Texas Roadhouse: no confirmed 2026 holiday bonus. The only 2026 Slickdeals post ($50 eGift for $43 at Giftory, code TXRH43, posted 10/1) is expired. Gift Card Granny lists only the 2025 $10-per-$50 bonus.",
+    "Amada (Garces Group): gift card page shows no holiday bonus. The Garces loyalty program ended 9/1/2026.",
+    "Aleia, 2nd American, NNH thrift store: no bonus offers found in search. Costco discounted restaurant gift cards: not found (Slickdeals search is blocked).",
+    "Chipotle $50 + $10 bonus eGift is on the Slickdeals front page (not a watchlist restaurant).",
+    "Hand mixer: KitchenAid's Black Friday page says 'Hand Mixers up to 25% off' but shows no model prices; Target/Amazon pages are blocked. Nothing recorded.",
+    "Decaf coffee: Groundwork's Black Friday collection lists Decaf Bitches Brew and Decaf Angel City whole bean, but no prices could be read. Nothing recorded.",
+    "62% dark chocolate: Scharffen Berger 62% Semisweet 3 oz and Whittaker's 62% Dark Almond 200 g (Walmart) exist; no sale price found at Kroger/Publix/Whole Foods/Costco. Nothing recorded.",
+    "Running Warehouse Bondi 9 Rose Latte/Rose Cream is $139.96 'Clearance -20%', but only US 10.5 D is listed. Not recorded.",
+    "Dyson V15 Detect: TechRadar's 11/28 live post has no US base V15 Detect or Detect Plus deal (only the Absolute Car Cleaning Kit $599.99, an excluded model). Nothing below this morning's $599.99.",
+    "Slickdeals front page (12:50pm): no posts for watchlist items except the expired Starbucks bonus.",
+    "Scan file rebuilt by the 17:47 run from dashboard data; source list and URLs were not kept."
+  ],
+  "gaps": [
+    "fetch_sources.py: every source failed (agent proxy 403; Kroger API keys not set), so no feed observations this run.",
+    "Slickdeals search pages and Amazon product pages are blocked for WebFetch (robots). Amazon items (dryer brush B0971Q5X3G, bands B07DWSPQQY / B08DLXZKF7) have no price.",
+    "Target search pages blocked; texasroadhouse.com gift card page errored.",
+    "Southern Savers Black Friday posts not re-read this run (this morning's scan read them at 9:05)."
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-28",
+  "run": "black-friday",
+  "time": "17:47",
+  "headline": "Evening Black Friday check: Canon Zink 100-sheet paper $49.99 ($10 off, ends tonight 11:50pm ET) and Little Seed Farm charcoal deodorant $12 (20% off Small Business Saturday) are the new deals; Athleta In the Clouds Vest in Savanna is down to $64.50.",
+  "sources": [
+    {
+      "name": "Store feeds, Kroger API, Whole Foods, Flipp, Slickdeals RSS (fetch_sources.py)",
+      "covers": "2026-11-28",
+      "url": "",
+      "ok": false
+    },
+    {
+      "name": "Athleta In the Clouds Vest page",
+      "covers": "sara-athleta-clouds-vest",
+      "url": "https://athleta.gap.com/browse/product.do?pid=1174538022",
+      "ok": true
+    },
+    {
+      "name": "hoka.com Bondi 9 women's",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html",
+      "ok": true
+    },
+    {
+      "name": "Hibbett / Running Warehouse / Foot Locker Bondi 9 Rose Latte",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html",
+      "ok": true
+    },
+    {
+      "name": "Canon USA Zink 100 sheets",
+      "covers": "caroline-zink-paper-100",
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "ok": true
+    },
+    {
+      "name": "littleseedfarm.com",
+      "covers": "caroline-little-seed-deodorant",
+      "url": "https://littleseedfarm.com",
+      "ok": true
+    },
+    {
+      "name": "Amazon product pages (3 ASINs)",
+      "covers": "caroline-hair-dryer-brush, caroline-workout-bands",
+      "url": "https://www.amazon.com/dp/B0971Q5X3G",
+      "ok": false
+    },
+    {
+      "name": "quince.com wallet",
+      "covers": "gift-quince-wallet",
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "ok": true
+    },
+    {
+      "name": "dyson.com Black Friday deals",
+      "covers": "dyson-v15-detect",
+      "url": "https://www.dyson.com/deals/black-friday-deals",
+      "ok": true
+    },
+    {
+      "name": "kitchenaid.com Black Friday",
+      "covers": "caroline-hand-mixer",
+      "url": "https://www.kitchenaid.com/sale/black-friday.html",
+      "ok": true
+    },
+    {
+      "name": "Starbucks offer terms / Slickdeals Texas Roadhouse",
+      "covers": "caroline-gift-cards",
+      "url": "https://www.starbucks.com/cmofferterms",
+      "ok": true
+    },
+    {
+      "name": "Costco savings book (saved 11/13)",
+      "covers": "11/16-12/20",
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ok": true
+    },
+    {
+      "name": "Duluth Trading / L.L.Bean pages",
+      "covers": "sara-duluth-overalls, sara-llbean-wellie-clogs",
+      "url": "https://www.duluthtrading.com/",
+      "ok": false
+    }
+  ],
+  "observations": [
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "usa.canon.com",
+      "price": 49.99,
+      "regular_price": 59.99,
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "ends": "2026-11-28",
+      "code": "$10 instant savings",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "$10 instant savings ends tonight 11:50pm ET; free standard shipping; in stock. Ship date not stated."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "littleseedfarm.com",
+      "price": 12.0,
+      "regular_price": 14.99,
+      "url": "https://littleseedfarm.com",
+      "ends": "2026-11-28",
+      "code": "Small Business Saturday 20% off sitewide",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Activated Charcoal Deodorant Cream 'from $12.00' (was $14.99); 20% off sitewide for Small Business Saturday, free shipping $40+. Price may vary by size. End date assumed today."
+    },
+    {
+      "item": "sara-athleta-clouds-vest",
+      "store": "athleta.gap.com",
+      "price": 64.5,
+      "regular_price": 129.0,
+      "url": "https://athleta.gap.com/browse/product.do?pid=1174538022",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Savanna now 50% off ($64.50, was 40% off on 11/24). Equal to, not under, the $64.50 you set; 15% email-signup offer may stack. Size stock not shown on the page."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Hibbett",
+      "price": 118.98,
+      "regular_price": 175.0,
+      "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "Rose Latte/Rose Cream at 32% off, but shown Out of Stock online and in stores within 75 miles."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Running Warehouse",
+      "price": 139.96,
+      "regular_price": 175.0,
+      "url": "https://www.runningwarehouse.com/HOKA_Bondi_9/descpage-HO9BW15.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "Rose Latte/Rose Cream clearance -20%; only women's 10.5 D listed in stock, not 9 B. Not eligible for the 20%-off Bondi banner."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Foot Locker",
+      "price": 175.0,
+      "regular_price": 175.0,
+      "url": "https://www.footlocker.com/en/product/~/2014RLTT.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Rose Latte/Rose Cream full price; size 9 in the selector but stock not confirmed; SAVE15 excludes it."
+    },
+    {
+      "item": "gift-quince-wallet",
+      "store": "quince.com",
+      "price": 52.0,
+      "regular_price": 52.0,
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Cognac still $52 despite the 'biggest sale ever' banner."
+    },
+    {
+      "item": "scoop-away-litter",
+      "store": "Costco",
+      "price": 12.69,
+      "size": 42,
+      "regular_price": 16.79,
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ends": "2026-12-20",
+      "code": "Costco savings book",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "from the savings book, read 2026-11-13: SAVE $4.10, limit 2, warehouse + online. Price worked out from the discount off the usual $16.79."
+    }
+  ],
+  "notes": [
+    "hoka.com: Bondi 9 women's $140 (20% off) but only in Frost/Black; Rose Latte not listed there.",
+    "Dyson: dyson.com Black Friday page lists only the V15 Detect Absolute + car kit at $599.99 (excluded variant); no base V15 Detect / Detect Plus price seen.",
+    "Hand mixer: KitchenAid advertises hand mixers 'up to 25% off' through its Black Friday sale; no model prices were readable. No well-reviewed hand mixer price confirmed this run.",
+    "Decaf/chocolate: Kicking Horse Decaf whole bean 1 lb is carried at Whole Foods, but no price was shown; no 62% dark chocolate or decaf espresso sale confirmed.",
+    "Gift cards: no current bonus offer found. Texas Roadhouse $10-per-$50 posts on Slickdeals are past runs (latest expired 6/23/26); Starbucks offer-terms page is a 2020 promo. Nothing found for Aleia, Amada, 2nd American or the NNH thrift store.",
+    "Canon IVY 2 at $98 on Amazon was an Oct 28 article, not confirmed current.",
+    "Athleta watchlist entry says size M and color code 802; your Nov 24 note said Savanna with size not chosen. The existing entry was left as is."
+  ],
+  "gaps": [
+    "fetch_sources.py: all 68 shell requests blocked by the network proxy (no Kroger API, Whole Foods, Flipp, Slickdeals RSS or store feeds this run).",
+    "Amazon pages (B0971Q5X3G, B07DWSPQQY, B08DLXZKF7) block automated reads; ASIN searches returned nothing usable.",
+    "Duluth Trading and L.L.Bean pages failed to load.",
+    "Southern Savers Black Friday posts not found; Slickdeals hot posts from the last few hours not checked directly."
+  ]
+}
