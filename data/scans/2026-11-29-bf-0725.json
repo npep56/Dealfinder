@@ -1,0 +1,625 @@
+{
+  "date": "2026-11-29",
+  "run": "black-friday",
+  "time": "07:25",
+  "headline": "Sunday-morning Cyber Weekend check: Shopbop has Salomon XT-6 about $138.75 with code HOLIDAY (ends ~11/30), KitchenAid 5-speed hand mixer $44.99, Bondi 9 Rose Latte $139.98 in stock at Journeys, Canon Zink $49.99 extended to 1/2, Cascade 75 oz $6.49 at Target.",
+  "sources": [
+    {
+      "name": "fetch_sources.py (store feeds, Kroger API, Whole Foods, Flipp, Slickdeals RSS)",
+      "covers": "2026-11-29",
+      "url": "",
+      "ok": false
+    },
+    {
+      "name": "Journeys / Foot Locker / Zappos / Champs / Hibbett / Running Warehouse / hoka.com",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.journeys.com/product/womens-hoka-bondi-9-running-shoe-rose-latte-rose-cream-307363",
+      "ok": true
+    },
+    {
+      "name": "Canon USA Zink 100",
+      "covers": "caroline-zink-paper-100",
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "ok": true
+    },
+    {
+      "name": "Little Seed Farm deodorant",
+      "covers": "caroline-little-seed-deodorant",
+      "url": "https://littleseedfarm.com/collections/deodorant",
+      "ok": true
+    },
+    {
+      "name": "Target / Kohl's hand mixers",
+      "covers": "caroline-hand-mixer",
+      "url": "https://www.target.com/s/hand+mixers+on+sale",
+      "ok": true
+    },
+    {
+      "name": "Target / Peet's / Lavazza / Whole Latte Love decaf",
+      "covers": "caroline-decaf-*",
+      "url": "https://www.peets.com/products/decaf-major-dickasons",
+      "ok": true
+    },
+    {
+      "name": "Starbucks offer terms, Garces Group, Costco restaurant gift cards",
+      "covers": "caroline-gift-cards",
+      "url": "https://www.costco.com/restaurant-gift-cards.html?dept=All",
+      "ok": true
+    },
+    {
+      "name": "texasroadhouse.com gift cards",
+      "covers": "caroline-gift-cards",
+      "url": "https://www.texasroadhouse.com/gift-cards",
+      "ok": false
+    },
+    {
+      "name": "Shopbop / Foot Locker / Nordstrom / REI Salomon",
+      "covers": "sara-salomon-xt6",
+      "url": "https://www.shopbop.com/salomon-shoes-sneakers-athletic/br/v=1/73226.htm",
+      "ok": true
+    },
+    {
+      "name": "Athleta product + BF/CM page",
+      "covers": "sara-athleta-clouds-vest",
+      "url": "https://athleta.gap.com/page/black-friday-cyber-monday-deals?cid=1167483",
+      "ok": true
+    },
+    {
+      "name": "Quince wallet",
+      "covers": "gift-quince-wallet",
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "ok": true
+    },
+    {
+      "name": "Staples / Target / Woot photo printers",
+      "covers": "sara-photo-printer",
+      "url": "https://www.staples.com/product_24625988",
+      "ok": true
+    },
+    {
+      "name": "ThriftBooks",
+      "covers": "sara-seed-to-bloom",
+      "url": "https://www.thriftbooks.com/w/from-seed-to-bloom-a-year-of-growing-and-designing-with-seasonal-flowers_milli-proust/29304937",
+      "ok": true
+    },
+    {
+      "name": "Duluth Trading overalls page",
+      "covers": "sara-duluth-overalls",
+      "url": "https://www.duluthtrading.com/womens-heirloom-gardening-bib-overalls-16760.html",
+      "ok": false
+    },
+    {
+      "name": "Southern Savers Publix weekly ad 11/27-12/1 or 12/2",
+      "covers": "Publix",
+      "url": "https://www.southernsavers.com/publix-weekly-ad-11-27-12-1-or-11-27-12-2/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers Kroger weekly ad",
+      "covers": "Kroger",
+      "url": "https://www.southernsavers.com/kroger-weekly-ad-deals/",
+      "ok": false
+    },
+    {
+      "name": "Target product/search pages",
+      "covers": "Cascade, Arm & Hammer, Califia, Chomps, ALOHA",
+      "url": "https://www.target.com/s/cascade",
+      "ok": true
+    },
+    {
+      "name": "fitcamx.com / janji.com / dyson.com / Best Buy",
+      "covers": "wants",
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "ok": true
+    },
+    {
+      "name": "chomps.com / aloha.com",
+      "covers": "Chomps, ALOHA",
+      "url": "https://aloha.com/products/peanut-butter-cup-protein-bar",
+      "ok": true
+    },
+    {
+      "name": "Costco savings book (saved 11/13)",
+      "covers": "11/16-12/20",
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ok": true
+    }
+  ],
+  "observations": [
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Journeys",
+      "price": 139.98,
+      "regular_price": 174.99,
+      "url": "https://www.journeys.com/product/womens-hoka-bondi-9-running-shoe-rose-latte-rose-cream-307363",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Rose Latte/Rose Cream; women's 9 listed and page status 'instock' (width not stated, likely B). Joining Journeys rewards may give $20 off $100 (about $119.98), not verified."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Foot Locker",
+      "price": 140.0,
+      "regular_price": 175.0,
+      "url": "https://www.footlocker.com/en/product/~/2012RLTT.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "RLTT, B width; size 9 in selector but stock unconfirmed; excluded from SAVE15. Free shipping."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Zappos",
+      "price": 140.0,
+      "regular_price": 175.0,
+      "url": "https://www.zappos.com/product/9984296/color/1108485",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Rose Latte/Rose Cream marked 'Limited'; 9 B-Medium selectable, stock unconfirmed."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Champs Sports",
+      "price": 175.0,
+      "regular_price": 175.0,
+      "url": "https://www.champssports.com/product/hoka-bondi-9-womens/2014RLTT.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "RLTT B, full price; size 9 not marked sold out."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Hibbett",
+      "price": 118.98,
+      "regular_price": 175.0,
+      "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "Still out of stock."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Running Warehouse",
+      "price": 139.96,
+      "regular_price": 175.0,
+      "url": "https://www.runningwarehouse.com/HOKA_Bondi_9/descpage-HO9BW15.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "RLTT only in 10.5 D; no 9 B."
+    },
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "usa.canon.com",
+      "price": 49.99,
+      "regular_price": 59.99,
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "ends": "2027-01-02",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "New $10 instant savings runs 11/29/26 to 1/2/27 11:50pm ET (replaces the one that ended last night). Free standard shipping through 12/31."
+    },
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "Best Buy",
+      "price": 71.09,
+      "regular_price": null,
+      "url": "https://www.bestbuy.com/product/canon-zink-glossy-photo-2-x-3-100-count-paper/J7C86SRVXQ",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Canon ZINK 2x3 100-count, $71.09-$99.87, likely marketplace seller; worse than Canon."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "littleseedfarm.com",
+      "price": 12.0,
+      "regular_price": 14.99,
+      "url": "https://littleseedfarm.com/collections/deodorant",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Activated Charcoal Deodorant Cream from $12; Small Business Saturday 20% off sitewide banner still live Sunday morning (auto-applied, end not stated). Free shipping $40+."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Target",
+      "price": 44.99,
+      "regular_price": 59.99,
+      "url": "https://www.target.com/s/hand+mixers+on+sale",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "deal",
+      "note": "KitchenAid KHM512 5-Speed Ultra Power, 4.6 stars. Same $44.99 at Kohl's and KitchenAid.com."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Kohl's",
+      "price": 44.99,
+      "regular_price": 59.99,
+      "url": "https://www.kohls.com/catalog/kitchenaid.jsp?CN=Brand%3AKitchenAid+Assortment%3AKohls+Black+Friday",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "deal",
+      "note": "KitchenAid KHM512 5-speed. Also KHM6118 6-speed $64.99 (reg $84.99). Kohl's Cash/codes not confirmed."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Target",
+      "price": 39.99,
+      "regular_price": 67.99,
+      "url": "https://www.target.com/s/hand+mixers+on+sale",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "deal",
+      "note": "Hamilton Beach 62663 7-speed digital, 4.4 stars (263 reviews); budget pick."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Target",
+      "price": 74.99,
+      "regular_price": 94.99,
+      "url": "https://www.target.com/p/kitchenaid-7-speed-hand-mixer-khm7210/-/A-1002879196",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "close",
+      "note": "KitchenAid KHM7210 7-speed, 4.6 stars; sold by KitchenAid via Target Plus."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Target",
+      "price": 84.99,
+      "regular_price": 114.99,
+      "url": "https://www.target.com/s/hand+mixers+on+sale",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "KitchenAid KHM926 9-speed, 4.7 stars (1,237 reviews); about its normal Amazon price, so not special."
+    },
+    {
+      "item": "caroline-hand-mixer",
+      "store": "Target",
+      "price": 79.99,
+      "regular_price": null,
+      "url": "https://target.com/p/cuisinart-power-advantage-plus-9-speed-hand-mixer-with-storage-case-white-hm-90s/-/A-89151636",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Cuisinart HM-90S 9-speed, 4.7 stars; no regular price shown."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "Target",
+      "price": 32.39,
+      "regular_price": 35.99,
+      "url": "https://www.target.com/p/-/A-1001930149",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "close",
+      "note": "Kicking Horse Decaf Swiss Water dark roast whole bean, 35.2 oz (~$0.92/oz); only 10% off."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "peets.com",
+      "price": 17.21,
+      "regular_price": 22.95,
+      "url": "https://www.peets.com/products/decaf-major-dickasons",
+      "code": "BFCM2026",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "Decaf Major Dickason's whole bean 16 oz; price worked out from 25% off sitewide code BFCM2026. Sold out."
+    },
+    {
+      "item": "caroline-decaf-espresso",
+      "store": "Whole Latte Love",
+      "price": 15.99,
+      "regular_price": 15.99,
+      "url": "https://www.wholelattelove.com/collections/coffee/products/lavazza-dek-decaf-espresso-whole-bean-coffee",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Lavazza Dek decaf espresso whole bean 17.6 oz; no discount (reference price)."
+    },
+    {
+      "item": "caroline-dark-chocolate-62",
+      "store": "Kroger",
+      "price": 5.49,
+      "regular_price": null,
+      "url": "https://www.kroger.com/p/private-selection-62-cacao-dark-chocolate-chunks/0001111004605",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Private Selection 62% cacao chunks 10 oz (baking chunks, not a bar); no sale; national kroger.com price."
+    },
+    {
+      "item": "sara-salomon-xt6",
+      "store": "Shopbop",
+      "price": 138.75,
+      "regular_price": 185.0,
+      "url": "https://www.shopbop.com/steel-streets-salomon/vp/v=1/1548464853.htm",
+      "code": "HOLIDAY (25% off)",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "XT-6 Steel Streets (Cloudburst/Dawn Pink/Nine Iron), listing tagged 'USE CODE HOLIDAY' (25% off, 'ends tomorrow'). $138.75 is worked out from the code, not shown on the page. M8.5/W9.5 not marked sold out. Free delivery Wed Dec 2."
+    },
+    {
+      "item": "sara-salomon-xt6",
+      "store": "Foot Locker",
+      "price": 185.0,
+      "regular_price": 185.0,
+      "url": "https://www.footlocker.com/category/collection/salomon/xt-6.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "No XT-6 markdowns."
+    },
+    {
+      "item": "sara-athleta-clouds-vest",
+      "store": "athleta.gap.com",
+      "price": 64.5,
+      "regular_price": 129.0,
+      "url": "https://athleta.gap.com/browse/product.do?pid=1174538022&vid=2",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Savanna still $64.50 (50% off, price as marked). No stacking code (one promo per order; only 15% email signup / 20% new Athleta card). Equal to, not under, the $64.50 bar. Size stock not shown."
+    },
+    {
+      "item": "gift-quince-wallet",
+      "store": "quince.com",
+      "price": 52.0,
+      "regular_price": 52.0,
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Cognac $52, no discount. Free standard shipping."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Staples",
+      "price": 89.99,
+      "regular_price": null,
+      "url": "https://www.staples.com/product_24625988",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Kodak Step Slim Zero (White); free delivery by Dec 10 (estimate)."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Staples",
+      "price": 99.99,
+      "regular_price": 119.99,
+      "url": "https://www.staples.com/Canon-IVY-2-Mini-Wireless-Color-Photo-Printer--5452C018-/product_24574474",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Canon IVY 2; free delivery by Dec 3 (estimate)."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Target",
+      "price": 140.99,
+      "regular_price": null,
+      "url": "https://www.target.com/s/canon+ivy+mini+2",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "assessment": "none",
+      "note": "Canon IVY 2, Pure White."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Woot",
+      "price": 67.99,
+      "regular_price": null,
+      "url": "https://electronics.woot.com/offers/kodak-step-slim-instant-mobile-photo-printer",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "Kodak Step Slim, new; sold out."
+    },
+    {
+      "item": "sara-seed-to-bloom",
+      "store": "ThriftBooks",
+      "price": 25.28,
+      "regular_price": 32.5,
+      "url": "https://www.thriftbooks.com/w/from-seed-to-bloom-a-year-of-growing-and-designing-with-seasonal-flowers_milli-proust/29304937",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "New hardcover. Used Like New $21.59 (under target, but used). Free shipping over $15."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 189.0,
+      "regular_price": 219.0,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Front 4K new; no Black Friday code (5% newsletter only). Refurb $109 sold out."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 6.49,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s/cascade",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Cascade Fresh Scent Powder 75 oz (Complete Gel Citrus Breeze 75 oz also $6.49). Counts toward Target's $15 gift card with $50 home essentials."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 9.89,
+      "size": 120,
+      "regular_price": null,
+      "url": "https://www.target.com/s/cascade",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Cascade Complete Gel Fresh 120 oz; counts toward $15 gift card with $50 offer."
+    },
+    {
+      "item": "natural-bliss-sweet-cream",
+      "store": "Publix",
+      "price": 3.245,
+      "size": 32,
+      "regular_price": 6.49,
+      "url": "https://www.southernsavers.com/publix-weekly-ad-11-27-12-1-or-11-27-12-2/",
+      "ends": "2026-12-01",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "BOGO Natural Bliss 32 oz at $6.49; flavors not listed."
+    },
+    {
+      "item": "just-bare-chunks",
+      "store": "Publix",
+      "price": 10.99,
+      "size": 24,
+      "regular_price": null,
+      "url": "https://www.southernsavers.com/publix-weekly-ad-11-27-12-1-or-11-27-12-2/",
+      "ends": "2026-12-01",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Ad: Just Bare Lightly Breaded Chicken Breast, Bites or Strips, 19.2 or 24 oz, $10.99 (not BOGO). Size assumes 24 oz."
+    },
+    {
+      "item": "califia-toasted-coconut",
+      "store": "Target",
+      "price": 4.49,
+      "size": 48,
+      "regular_price": 4.49,
+      "url": "https://www.target.com/p/califia-farms-toasted-coconut-almond-milk-48-fl-oz/-/A-23965216",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Regular price."
+    },
+    {
+      "item": "chomps-original",
+      "store": "chomps.com",
+      "price": 43.99,
+      "size": 24,
+      "regular_price": 54.99,
+      "url": "https://chomps.com/products/original-beef-sticks",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "24-pack 1.15 oz; Black Friday 20% off $45+ tier ($1.83/stick, above the usual $1.42)."
+    },
+    {
+      "item": "chomps-original",
+      "store": "Target",
+      "price": 2.69,
+      "size": 1,
+      "regular_price": 2.69,
+      "url": "https://target.com/p/chomps-original-beef-1-15oz/-/A-85832624",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Single 1.15 oz stick; no sale."
+    },
+    {
+      "item": "aloha-pb-cup-bars",
+      "store": "aloha.com",
+      "price": 24.99,
+      "size": 12,
+      "regular_price": 34.99,
+      "url": "https://aloha.com/products/peanut-butter-cup-protein-bar",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "Cyber Monday '$10 off every item' (Special Edition excluded); $2.08/bar. Autoship stacking unknown."
+    },
+    {
+      "item": "aloha-pb-cup-bars",
+      "store": "Target",
+      "price": 9.99,
+      "size": 5,
+      "regular_price": 10.59,
+      "url": "https://www.target.com/p/aloha-peanut-butter-cup-nutrition-bars-9-88oz/-/A-92167763",
+      "code": "",
+      "final_sale": false,
+      "in_stock": null,
+      "note": "5-count, product page $9.99 (search shows $10.59)."
+    },
+    {
+      "item": "arm-hammer-oxiclean-max",
+      "store": "Target",
+      "price": 8.99,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/p/-/A-94877080",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Plus OxiClean Max Force Deep Clean, Sparkling Clean scent 75 oz (not Fresh Scent)."
+    },
+    {
+      "item": "scoop-away-litter",
+      "store": "Costco",
+      "price": 12.69,
+      "size": 42,
+      "regular_price": 16.79,
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ends": "2026-12-20",
+      "code": "Costco savings book",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "From the savings book, read 2026-11-13. Price worked out from $4.10 off the usual $16.79."
+    }
+  ],
+  "notes": [
+    "Salomon XT-6 at Shopbop: about $138.75 with code HOLIDAY, under the $140 target, but the price is worked out from the 25% code and eligibility isn't confirmed on the page; code reportedly ends tomorrow.",
+    "Athleta vest still $64.50 Savanna, equal to (not under) your $64.50 bar; no stacking code found. Athleta's BF/CM event runs through 12/1.",
+    "Kodak Step (not Step Slim) is $69.99 at Target; it's a different model from the watchlist variant, so not recorded.",
+    "Dyson V15 Detect: Best Buy page shows $349.99/$269.99/$399.99 with no condition or seller shown (likely refurbished/marketplace), not recorded. Amazon $599 (DealNews 11/26-27) matches the $599.99 seen before. V15 Detect Absolute $599.99 at dyson.com is an excluded variant.",
+    "Janji Trail Half Tight lined: Carbon in L is $101 and Midnight $112 (sold out in L); black not confirmed, so not recorded.",
+    "Duluth: 30% off everything banner still live (about $69.97 on the overalls); product page didn't render color/size prices.",
+    "Hoka.com shows only Frost/Black for Bondi 9 (no Rose Latte). Hoka member BF offers run through 12/1.",
+    "Publix BOGO Arm & Hammer detergent 75-110 oz ($6.39 each) \u2014 not confirmed to include Plus OxiClean Max Fresh; worth checking in store. Publix BOGO Califia Organic almondmilk likely excludes Toasted Coconut.",
+    "B0971Q5X3G is the Revlon One-Step Volumizer PLUS 2.0 (mint); Amazon blocked, no price. Different ASIN B096SVJZSW reported at $38 (reg $66) on 11/27.",
+    "Workout bands: B07DWSPQQY = WHATAFIT 5-level bands with handles; B08DLXZKF7 = 5-pack loop bands; no retailer price readable.",
+    "Gift cards: Texas Roadhouse $5 reward per $30 online (through 12/29) from last night's scan; site didn't load today. Starbucks $5 bonus ended 11/27. No offers found for Amada, Alleia, 2nd American or NNH thrift; Costco has none of them.",
+    "62% chocolate and decaf: no real sales found; Peet's 25% off code BFCM2026 but Decaf Major Dickason's whole bean is sold out. Lavazza LAV30 excludes decaf whole bean.",
+    "Hobonichi Techo 2027 Original A6 English available at 1101.com (\u00a52,860), no sale.",
+    "All watchlist items requested Nov 24-26 were already in watchlist.json; left as is."
+  ],
+  "gaps": [
+    "fetch_sources.py: all requests blocked by the network proxy (no Kroger API, Whole Foods, Flipp, Slickdeals RSS or store feeds).",
+    "Amazon pages blocked (hair dryer brush, workout bands, Zink, Subscribe & Save groceries).",
+    "Southern Savers Kroger weekly ad widget didn't load; no Kroger item prices or digital coupons this run.",
+    "Slickdeals hot list/promo pages couldn't be read directly; no fresh posts found for watchlist items.",
+    "Not readable: Duluth product page, L.L.Bean, ASOS Monki scarf, Garmentory/FWRD Hoktown, Dick's, texasroadhouse.com, Target From Seed to Bloom price, Walmart (search results only)."
+  ]
+}
