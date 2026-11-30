@@ -1,0 +1,524 @@
+{
+  "date": "2026-11-30",
+  "run": "black-friday",
+  "time": "07:19",
+  "headline": "Cyber Monday morning check: Little Seed Farm 20% off sitewide ends tonight (charcoal deodorant $12), Salomon XT-6 ~$138.75 at Shopbop with HOLIDAY (ends 12/1), Duluth 30% off everything today, Texas Roadhouse $50 + $10 bonus card; no grocery or 'want' items hit targets.",
+  "sources": [
+    {
+      "name": "fetch_sources.py",
+      "covers": "2026-11-30",
+      "url": "",
+      "ok": false
+    },
+    {
+      "name": "Southern Savers WP API (posts since 11/28)",
+      "covers": "Kroger/Publix/Walmart posts, unadvertised deals, BF/CM",
+      "url": "https://www.southernsavers.com/wp-json/wp/v2/posts?after=2026-11-28T00:00:00",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers Top 10 Kroger Deals (11/28)",
+      "covers": "Kroger current week highlights",
+      "url": "https://www.southernsavers.com/top-10-kroger-deals-2-99-butter-more/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers Top 10 Publix Deals",
+      "covers": "Publix highlights (page content appeared stale, 11/22 week)",
+      "url": "https://www.southernsavers.com/top-10-publix-deals-free-crackers-more/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers Kroger weekly ad page",
+      "covers": "Kroger full ad",
+      "url": "https://www.southernsavers.com/kroger-weekly-ad-deals/",
+      "ok": false
+    },
+    {
+      "name": "Southern Savers Publix weekly ad page",
+      "covers": "Publix full ad",
+      "url": "https://www.southernsavers.com/publix-weekly-ad-deals/",
+      "ok": false
+    },
+    {
+      "name": "Target product pages",
+      "covers": "Cascade gel 120 oz, ALOHA PB Cup 5ct, Chomps 8ct",
+      "url": "https://www.target.com/",
+      "ok": true
+    },
+    {
+      "name": "Costco Cyber Monday offers page",
+      "covers": "Costco online CM deals",
+      "url": "https://www.costco.com/cyber-monday-offers.html",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals Costco Nov/Black Friday thread (10/30-11/30)",
+      "covers": "Costco holiday savings",
+      "url": "https://slickdeals.net/f/20194254-costco-wholesale-members-in-warehouse-online-november-black-friday-savings-see-thread-for-pricing-valid-10-30-11-30-2026",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals grocery deals (last ~20h)",
+      "covers": "Amazon/other hot grocery posts",
+      "url": "https://slickdeals.net/deals/grocery/",
+      "ok": true
+    },
+    {
+      "name": "fitcamx.com product page (P6000)",
+      "covers": "fitcamx-p6000",
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "ok": true
+    },
+    {
+      "name": "janji.com product page + .js feed",
+      "covers": "janji-trail-half-tight-lined",
+      "url": "https://janji.com/products/ms-8-trail-half-tight-lined",
+      "ok": true
+    },
+    {
+      "name": "dyson.com Cyber Monday deals",
+      "covers": "dyson-v15-detect",
+      "url": "https://www.dyson.com/deals/cyber-monday-deals",
+      "ok": true
+    },
+    {
+      "name": "Target Cyber Monday Dyson search",
+      "covers": "dyson-v15-detect",
+      "url": "https://www.target.com/s/cyber+monday+dyson+vacuum+deals",
+      "ok": true
+    },
+    {
+      "name": "Best Buy V15 Detect (SKU 6539476)",
+      "covers": "dyson-v15-detect",
+      "url": "https://www.bestbuy.com/site/6539476.p",
+      "ok": false
+    },
+    {
+      "name": "Slickdeals frontpage",
+      "covers": "all watchlist items (hot/frontpage posts)",
+      "url": "https://slickdeals.net/",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals search (dyson v15 detect)",
+      "covers": "dyson-v15-detect",
+      "url": "https://slickdeals.net/newsearch.php?q=dyson+v15+detect&searcharea=deals&searchin=first",
+      "ok": false
+    },
+    {
+      "name": "Shopbop Salomon sneakers page + XT-6 product pages",
+      "covers": "sara-salomon-xt6",
+      "url": "https://www.shopbop.com/salomon-shoes-sneakers-athletic/br/v=1/73226.htm",
+      "ok": true
+    },
+    {
+      "name": "Duluth Trading product page",
+      "covers": "sara-duluth-overalls",
+      "url": "https://www.duluthtrading.com/womens-heirloom-gardening-bib-overalls-16760.html",
+      "ok": true
+    },
+    {
+      "name": "Athleta product pages + BFCM page",
+      "covers": "sara-athleta-clouds-vest",
+      "url": "https://athleta.gap.com/browse/product.do?pid=11745380320001",
+      "ok": true
+    },
+    {
+      "name": "Quince product page",
+      "covers": "gift-quince-wallet",
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "ok": true
+    },
+    {
+      "name": "Staples product pages",
+      "covers": "sara-photo-printer",
+      "url": "https://www.staples.com/Canon-IVY-2-Mini-Wireless-Color-Photo-Printer--5452C018-/product_24574474",
+      "ok": true
+    },
+    {
+      "name": "Best Buy IVY 2 page",
+      "covers": "sara-photo-printer",
+      "url": "https://www.bestbuy.com/site/6522091.p",
+      "ok": true
+    },
+    {
+      "name": "Target search",
+      "covers": "sara-photo-printer",
+      "url": "https://www.target.com/s/cyber+monday+kodak+step+instant+photo+printer",
+      "ok": true
+    },
+    {
+      "name": "Zappos AMP page (L.L.Bean clogs)",
+      "covers": "sara-llbean-wellie-clogs",
+      "url": "https://www.zappos.com/amp/product/9989833",
+      "ok": true
+    },
+    {
+      "name": "Wishdeck rhode BF 2026 article (updated 11/26)",
+      "covers": "sara-rhode",
+      "url": "https://www.wishdeck.com/blog/rhode-black-friday-2026-sale-peptide-lip-tint-glazing-milk",
+      "ok": true
+    },
+    {
+      "name": "Salomon.com Cyber Deals",
+      "covers": "sara-salomon-xt6",
+      "url": "https://www.salomon.com/en-us/c/promotions/black-friday-sale",
+      "ok": true
+    },
+    {
+      "name": "hoka.com Bondi 9 page",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html",
+      "ok": true
+    },
+    {
+      "name": "Foot Locker Bondi 9 RLTT",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.footlocker.com/en/product/~/2012RLTT.html",
+      "ok": true
+    },
+    {
+      "name": "Hibbett Bondi 9 Rose Latte",
+      "covers": "caroline-hoka-bondi-9",
+      "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html",
+      "ok": true
+    },
+    {
+      "name": "usa.canon.com ZINK 100",
+      "covers": "caroline-zink-paper-100",
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "ok": true
+    },
+    {
+      "name": "Best Buy ZINK 100",
+      "covers": "caroline-zink-paper-100",
+      "url": "https://www.bestbuy.com/product/canon-zink-glossy-photo-2-x-3-100-count-paper/J7C86SRVXQ",
+      "ok": true
+    },
+    {
+      "name": "littleseedfarm.com",
+      "covers": "caroline-little-seed-deodorant",
+      "url": "https://littleseedfarm.com",
+      "ok": true
+    },
+    {
+      "name": "Amazon B0971Q5X3G",
+      "covers": "caroline-hair-dryer-brush",
+      "url": "https://www.amazon.com/dp/B0971Q5X3G",
+      "ok": false
+    },
+    {
+      "name": "camelcamelcamel (3 ASINs)",
+      "covers": "caroline-hair-dryer-brush, caroline-workout-bands",
+      "url": "https://camelcamelcamel.com/product/B07DWSPQQY",
+      "ok": false
+    },
+    {
+      "name": "Slickdeals search hand mixer",
+      "covers": "caroline-hand-mixer",
+      "url": "https://slickdeals.net/newsearch.php?q=hand+mixer&searcharea=deals&searchin=first",
+      "ok": false
+    },
+    {
+      "name": "Target search hand mixer",
+      "covers": "caroline-hand-mixer",
+      "url": "https://www.target.com/s?searchTerm=hand+mixer",
+      "ok": false
+    },
+    {
+      "name": "Seattle Coffee Gear Lavazza Dek",
+      "covers": "caroline-decaf-espresso",
+      "url": "https://www.seattlecoffeegear.com/collections/coffee/products/lavazza-dek-espresso-decaf-whole-bean-1-1-lb",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals Texas Roadhouse Giftory post",
+      "covers": "caroline-gift-cards",
+      "url": "https://slickdeals.net/f/20084031-50-texas-roadhouse-egift-card-43-free-shipping",
+      "ok": true
+    },
+    {
+      "name": "Costco savings book (saved 11/13)",
+      "covers": "11/16-12/20",
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ok": true
+    }
+  ],
+  "observations": [
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 10.99,
+      "size": 120,
+      "url": "https://www.target.com/p/cascade-complete-dishwashing-liquid-gel-fresh-detergent-120-fl-oz/-/A-81432759",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Cascade Complete Gel Fresh 120 fl oz, $0.09/oz, no Cyber Monday offer on the page (11/30). Same as yesterday evening."
+    },
+    {
+      "item": "aloha-pb-cup-bars",
+      "store": "Target",
+      "price": 9.99,
+      "size": 5,
+      "regular_price": 10.59,
+      "url": "https://www.target.com/p/aloha-peanut-butter-cup-nutrition-bars-9-88oz/-/A-92167763",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "5-count box, marked Sale $9.99 (reg $10.59), $2.00/bar; no end date shown. Back to the price seen yesterday morning."
+    },
+    {
+      "item": "chomps-original",
+      "store": "Target",
+      "price": 18.49,
+      "size": 8,
+      "url": "https://www.target.com/p/chomps-original-beef-8ct-9-2oz/-/A-87802842",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Original Beef 8ct/9.2 oz online price ($2.31/stick), no sale. A reviewer reports a $16.99 in-store shelf price (unverified)."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 189.0,
+      "regular_price": 189,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Front 4K 64GB New, $189 (compare-at $219), in stock and ready to ship. No Cyber Monday code or banner. The only offer is 5% off for newsletter signup, about $179.55, still above the $160 target. Same as 11/29."
+    },
+    {
+      "item": "janji-trail-half-tight-lined",
+      "store": "janji.com",
+      "price": 100.8,
+      "regular_price": 112,
+      "url": "https://janji.com/products/ms-8-trail-half-tight-lined",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "close",
+      "note": "Lined 8\" tight, Carbon (black/dark), size L, $100.80 (10% off $112). Above the $90 target. Same as 11/29. No sitewide Cyber Monday code found on the page."
+    },
+    {
+      "item": "janji-trail-half-tight-lined",
+      "store": "janji.com",
+      "price": 112.0,
+      "regular_price": 112,
+      "url": "https://janji.com/products/ms-8-trail-half-tight-lined",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "assessment": "none",
+      "note": "Midnight, size L, $112, sold out."
+    },
+    {
+      "item": "caroline-gift-cards",
+      "store": "CashStar (Texas Roadhouse)",
+      "price": 50.0,
+      "regular_price": 60,
+      "url": "https://slickdeals.net/",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Slickdeals frontpage, posted 11/29 at 5:11 PM: $50 Texas Roadhouse gift card plus a $10 bonus eGift card, delivered by email. The post's URL couldn't be extracted. Bonus card terms and expiry not checked. No Starbucks bonus offer is on the frontpage."
+    },
+    {
+      "item": "sara-salomon-xt6",
+      "store": "Shopbop",
+      "price": 138.75,
+      "regular_price": 185.0,
+      "url": "https://www.shopbop.com/steel-streets-salomon/vp/v=1/1548464853.htm",
+      "ends": "2026-12-01",
+      "code": "HOLIDAY (25% off)",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "XT-6 Steel Streets, Cloudburst/Dawn Pink/Nine Iron. The page tags it 'USE CODE HOLIDAY'. $185 less 25% is $138.75, which is under the $140 target; the page doesn't show the discounted price itself. M 8.5/W 9.5 is listed with no sold-out or low-stock flag. Free delivery Wed Dec 2. The banner says 'Ends Tomorrow', so I took the end date as 12/1. Other XT-6 colorways ($185) don't carry the HOLIDAY tag, so their eligibility is unclear."
+    },
+    {
+      "item": "sara-duluth-overalls",
+      "store": "Duluth Trading",
+      "price": 69.65,
+      "regular_price": 99.5,
+      "url": "https://www.duluthtrading.com/womens-heirloom-gardening-bib-overalls-16760.html?ev3=",
+      "ends": "2026-11-30",
+      "code": "",
+      "final_sale": false,
+      "assessment": "deal",
+      "note": "The site banner on the product page reads 'Cyber Monday: 30% OFF Everything Prices as Marked... Exclusions apply'. $99.50 less 30% is $69.65, which I calculated. The product page didn't show the marked-down price, the Roasted Clove/Brick colors or size M stock, and a second page copy showed $99.50 with no banner. Confirm in cart. Free shipping on orders over $50."
+    },
+    {
+      "item": "gift-quince-wallet",
+      "store": "Quince",
+      "price": 52.0,
+      "regular_price": 52.0,
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Cognac at the regular $52 (the $198 'traditional retail' is a reference price). The site banner says 'Cyber Monday: New offers. One last day to save', but the wallet isn't discounted. The page shows Add to Bag but no delivery date."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Staples",
+      "price": 89.99,
+      "url": "https://www.staples.com/kodak-step-slim-zero-instant-photo-printer-single-function-white-rodmps20w/product_24625988",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Kodak Step Slim Zero, white, confirmed on the product page. Free delivery by Thu Dec 10. Above the $70 target."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Staples",
+      "price": 99.99,
+      "regular_price": 119.99,
+      "url": "https://www.staples.com/Canon-IVY-2-Mini-Wireless-Color-Photo-Printer--5452C018-/product_24574474",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "none",
+      "note": "Canon IVY 2 Mini (5452C018), $99.99 (17% off the $119.99 comparable value), plus 40% back in Staples points on printers. Delivery by Dec 3."
+    },
+    {
+      "item": "sara-photo-printer",
+      "store": "Target",
+      "price": 99.99,
+      "url": "https://www.target.com/s/cyber+monday+kodak+step+instant+photo+printer",
+      "code": "",
+      "final_sale": false,
+      "assessment": "none",
+      "note": "Barbie x Kodak Step Slim, $99.99, no deal label. Yesterday Target had the IVY 2 at $98.99."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Foot Locker",
+      "price": 140.0,
+      "regular_price": 175.0,
+      "url": "https://www.footlocker.com/en/product/~/2012RLTT.html",
+      "code": "",
+      "final_sale": false,
+      "assessment": "close",
+      "note": "Women's Bondi 9 Rose Cream/Rose Latte (RLTT), 20% off, read on the page today. A size 9.0 option is listed but its stock isn't shown. The sitewide SAVE15 code excludes this shoe. Same $140 as Zappos and hoka.com's sale colors."
+    },
+    {
+      "item": "caroline-hoka-bondi-9",
+      "store": "Hibbett",
+      "price": 118.98,
+      "regular_price": 175.0,
+      "url": "https://www.hibbett.com/hoka-bondi-9-rose-latte-rose-cream-womens-running-shoe/54633195.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "assessment": "deal",
+      "note": "Rose Latte/Rose Cream at 32% off, the best price seen, but the page shows it OUT OF STOCK online and at stores within 75 miles, with no size selector. Worth re-checking in case it restocks."
+    },
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "usa.canon.com",
+      "price": 49.99,
+      "regular_price": 59.99,
+      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "close",
+      "note": "2x3 100 sheets, in stock ($0.50/sheet). The page lists '$10 Instant Savings' valid 11/29/26-1/2/27, so this isn't a short-lived Cyber Monday price. No shipping date shown."
+    },
+    {
+      "item": "caroline-zink-paper-100",
+      "store": "Best Buy",
+      "price": 71.09,
+      "url": "https://www.bestbuy.com/product/canon-zink-glossy-photo-2-x-3-100-count-paper/J7C86SRVXQ",
+      "code": "",
+      "final_sale": false,
+      "assessment": "none",
+      "note": "Best Buy page today shows $71.09 (range $71.09-$99.87), probably a marketplace seller. Yesterday's $49.99 snippet is gone. Buy from Canon instead."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "littleseedfarm.com",
+      "price": 12.0,
+      "regular_price": 14.99,
+      "url": "https://littleseedfarm.com",
+      "ends": "2026-11-30",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Banner reads 'BLACK FRIDAY WEEKEND: 20% OFF SITEWIDE' and 'ENDS TONIGHT'. It's applied automatically, with no code. Activated charcoal 'from $12.00' (was $14.99); the 'from' price may be the smaller size. Free shipping on $40+. Christmas shipping info isn't on the homepage. Beats Target's $17.99."
+    },
+    {
+      "item": "scoop-away-litter",
+      "store": "Costco",
+      "price": 12.69,
+      "size": 42,
+      "regular_price": 16.79,
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ends": "2026-12-20",
+      "code": "Costco savings book",
+      "note": "From the savings book, read 2026-11-13. Price worked out from $4.10 off the usual $16.79."
+    }
+  ],
+  "notes": [
+    "Athleta In the Clouds Vest: $77.40 today (40% off $129) in Bordeaux; yesterday's snippet showed $64.50. Not recorded: the color isn't confirmed as the watched one (Savanna / code 802), and the pid 1174538022 link now loads a 'Coastline Vest' (Sail, $159). Code PLUS10 (extra 10%) may stack, ~ $69.66; unconfirmed. Not under $64.50 either way.",
+    "Canon IVY 2 at Best Buy: page shows both $89.99 and $119.99; unclear which applies. Not recorded. Neither printer at <= $70.",
+    "L.L.Bean Wellie clogs at Zappos: only Dark Black, whole sizes, $79.95. Wrong color; not recorded. Warm Gold 9.5 at llbean.com not read.",
+    "Southern Savers: newest posts are from 11/29 (none yet on 11/30). No new Kroger or Publix unadvertised-deals post (latest is Kroger 11/18-11/26). No Walmart ad-deals post for the week of 11/30 found by the API or search. No Southern Savers Black Friday/Cyber Monday post mentions a watchlist grocery item.",
+    "The Top 10 Kroger post (11/28) has no watchlist items. The Top 10 Publix page returned content that looked like the 11/22 week and had no watchlist items.",
+    "Yesterday's Publix ad finds (Natural Bliss 32 oz BOGO $3.24 and Just Bare 24 oz $10.99, both ending 12/01) were not re-confirmed today because the ad widget did not load. They should still be valid through 12/01.",
+    "Costco: the Cyber Monday offers page and the Slickdeals Nov/Black Friday thread (valid 10/30-11/30) list no watchlist grocery items. The Litter-Robot $75 off is a litter box, not Scoop Away.",
+    "Slickdeals grocery feed (posts from the last ~20h): no posts for any watchlist grocery brand. Amazon Persil and Tide pods posts are not watchlist matches.",
+    "Target Califia Toasted Coconut 48 oz and Love Crunch DC&PB 11.5 oz pages loaded with no price (\"Loading\"), so nothing was recorded for them.",
+    "Janji: Tidal L is $89.60, which meets the $90 target, but Tidal is not black, so it doesn't count. Andromeda and Slipstream L are $95.20, also not black. The product is tagged 'non-sale-styles'. Coupon-aggregator results for Janji codes were ignored.",
+    "FitcamX: the only Slickdeals FitcamX post (ASIN B0C1YXWX13, $135) is from July 2024, is expired, and doesn't name the Santa Fe. No Amazon Cyber Monday price was found for the P6000.",
+    "Dyson V15 Detect: no confirmed qualifying Cyber Monday price today. dyson.com's Cyber Monday page lists only the V15 Detect Absolute (excluded). Target's Cyber Monday Dyson search shows only a seller-refurbished V15 Detect at $429 (excluded) and the V15s Detect Submarine at $749.99 (excluded). Yesterday's Target base V15 Detect at $599.99 couldn't be re-checked because Target's exact search is blocked by robots.",
+    "Dyson at Best Buy, SKU 6539476 (V15 Detect with 8 accessories, model 447261-01): the page shows three unlabeled prices ($349.99, $269.99 and $399.99), plus 'was $399.99', 'Save $49' and 'Comp. Value $788'. The seller, the condition and the actual customer price are unclear. This is an unconfirmed lead and was not recorded. Worth checking by hand: $349.99 would be very cheap for a new unit.",
+    "Dyson at Amazon: $598.50 (was $849.99) appears only in a Homes & Gardens article last updated in May 2026. It's stale and was not recorded. Kohl's, Costco and Walmart weren't checked because their pages are blocked and the tool-call budget was limited.",
+    "Dyson student offer: no US student discount was confirmed. Student Beans and UNiDAYS list Dyson student offers only for the UK, Ireland and India.",
+    "Slickdeals Dyson posts found by search (V15 Detect Plus $499.99, V15 Detect Extra $499.99, etc.) are old 2024-2025 posts, not from 11/29-11/30.",
+    "Slickdeals frontpage, other near-matches: the ASOS Cyber Monday Sale (up to 50% off plus an extra 30% off, free shipping on $75+) may cover sara-monki-scarf; not checked at item level. Pepperidge Farm Milano Dark Chocolate cookies ($7.50) and a SKUOU dash cam ($63) don't match any watchlist items. KitchenAid attachments are not hand mixers.",
+    "Salomon XT-6 at Shopbop: only the Steel Streets colorway is explicitly tagged for HOLIDAY. The White/Black/Dusky Orchid pair (1525890732) is sold out in all sizes. Vanilla Ice (1524984837) and White/Lunar Rock (1572460811) seem to have W9.5 at $185, but their HOLIDAY eligibility is unclear. Salomon.com Cyber Deals shows no XT-6 markdowns.",
+    "Athleta: yesterday's $64.50 (50% off) appears gone; today it's 40% off as marked ($77.40, Bordeaux). PLUS10 for an extra 10% is listed on the BFCM page (Nov 23-Dec 1) but doesn't appear on the product page; even if it stacks, about $69.66 is still above $64.50, so this isn't a deal by the user's bar.",
+    "rhode: no 2026 BF/CM discount or GWP found. Wishdeck (updated 11/26) says rhodeskin.com had no sale and Sephora's ALLONSALE event ended 11/9. A Her Campus Cyber Monday GWP result is from 2023, not current.",
+    "L.L.Bean Warm Gold 9.5 couldn't be confirmed. Zappos lists whole sizes only, and L.L.Bean advises sizing up for half sizes (so 10).",
+    "Hoka RLTT: hoka.com's $140 Bondi 9 sale (through 12/1 for the member BF offer) shows only Frost/Black; Rose Latte isn't listed there. Journeys' $139.98 (11/29) wasn't re-checked. Champs (2014RLTT) and Finish Line also carry RLTT but weren't read.",
+    "Hair dryer brush B0971Q5X3G: Amazon and camelcamelcamel are both robots-blocked, and searches on the ASIN return nothing relevant. Product and price are still unidentified.",
+    "Workout bands: B07DWSPQQY is confirmed as 'WHATAFIT Resistance Bands ... Work Out Bands with Handles' by a reseller page (underyours.com, $87.98, NOT Amazon's price, so not recorded). B08DLXZKF7 is still unidentified. No Amazon prices.",
+    "Hand mixer: Slickdeals search and Target search are robots-blocked this run, so nothing new is confirmed. Yesterday's leads still stand: Cuisinart HM-90BCS $45.18 at Amazon (usual price about $80-100), KitchenAid KHM512 5-speed $44.99 at Target (reg $59.99), Hamilton Beach 62629 $19.99 at Target (ends 11/30).",
+    "Decaf espresso: Lavazza Dek decaf whole bean 1.1 lb is $18.79 at Seattle Coffee Gear, with code LZ15 for 15% off, but it's SOLD OUT. Not recorded.",
+    "Decaf whole bean / 62% chocolate: no current sale found in today's searches (results were stale). Yesterday's San Francisco Bay decaf S&S 6 lb $48.06 lead isn't re-confirmed.",
+    "Gift cards: no Texas Roadhouse or Starbucks Cyber Monday bonus was found today; search results were older years' posts. The Giftory $50 TXRH eGift for $43 (code TXRH43) is EXPIRED (posted 10/1). Yesterday's TXRH +$5 per $30 post (11/6) wasn't re-checked. No offers found for Aleia, Amada, 2nd American or NNH thrift."
+  ],
+  "gaps": [
+    "fetch_sources.py: every source failed (agent proxy 403 for store feeds, Flipp, Slickdeals RSS, Whole Foods; Kroger API credentials not set). No Kroger/Whole Foods shelf prices this run.",
+    "Southern Savers Kroger and Publix weekly ad widgets did not render, so the full ad listings were unreadable (an earlier ad-page URL also returned a client error).",
+    "Southern Savers Walmart ad-deals post for the week of 11/30: not found.",
+    "Target search pages are blocked by robots.txt. The Target Arm & Hammer OxiClean Max Force 75 oz product page is also blocked.",
+    "Target Califia and Love Crunch product pages loaded without a price.",
+    "The costco.com Kirkland mixed nuts product page returned a client error.",
+    "Slickdeals newsearch.php is blocked (robots_disallowed), so only the frontpage and web-search snippets were used.",
+    "Target exact search (target.com/s?searchTerm=...) is blocked (robots_disallowed).",
+    "Best Buy product page text is ambiguous: no labeled customer price.",
+    "Amazon, Kohl's, Costco and Walmart Dyson V15 prices weren't verified.",
+    "slickdeals.net promo-code pages and aol.com returned client errors.",
+    "llbean.com and sephora/rhodeskin.com product pages not read.",
+    "Quick-check items not reached within the call budget: sara-fleece-vest, sara-monki-scarf, sara-hobonichi-2027, sara-seed-to-bloom, sara-treasures-dark, sara-candle-rack, sara-flower-supplies, sara-red-sox-dad-hat.",
+    "amazon.com (robots)",
+    "camelcamelcamel.com (robots)",
+    "slickdeals.net search pages (robots)",
+    "target.com search (robots)",
+    "Southern Savers not checked (call budget)"
+  ]
+}
