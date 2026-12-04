@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "run": "add-item",
+  "time": "10:00",
+  "headline": "Added the BISSELL PowerClean DualBrush (4196K); best price today is $199.90 at Walmart, target is under $190.",
+  "sources": [
+    {
+      "name": "bissell.com product page",
+      "covers": "2026-12-04",
+      "url": "https://bissell.com/en-us/product/powerclean-dualbrush-cordless-stick-vacuum-4196K.html",
+      "ok": true
+    },
+    {
+      "name": "Walmart (search snippets)",
+      "covers": "2026-12-04",
+      "url": "https://www.walmart.com/ip/19975422729",
+      "ok": true
+    }
+  ],
+  "observations": [
+    {
+      "item": "bissell-powerclean-dualbrush-4196k",
+      "store": "Walmart",
+      "price": 199.9,
+      "regular_price": 259.99,
+      "url": "https://www.walmart.com/ip/Bissell-PowerClean-DualBrush-280W-Self-Standing-Cordless-Vacuum-DualBrush-AutoAdapt-Tech-Self-Cleaning-Brush-Roll-Strong-Suction-Removeable-Battery-U/19975422729",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Black Friday price (search snippet)."
+    },
+    {
+      "item": "bissell-powerclean-dualbrush-4196k",
+      "store": "bissell.com",
+      "price": 199.99,
+      "regular_price": 359.99,
+      "url": "https://bissell.com/en-us/product/powerclean-dualbrush-cordless-stick-vacuum-4196K.html",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "44% off list; SAVEPETS likely excluded on sale items."
+    },
+    {
+      "item": "bissell-powerclean-dualbrush-4196k",
+      "store": "Amazon",
+      "price": 199.0,
+      "regular_price": 259.99,
+      "url": "https://a.co/d/0bVfdebL",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Price you saw on Amazon (Amazon couldn't be opened here)."
+    }
+  ],
+  "notes": [
+    "Target 4196T and Kohl's 4196K are $259.99."
+  ],
+  "gaps": [
+    "Amazon couldn't be opened; price is the one you saw."
+  ]
+}

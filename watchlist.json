@@ -160,6 +160,37 @@
       }
     },
     {
+      "id": "bissell-powerclean-dualbrush-4196k",
+      "name": "BISSELL PowerClean DualBrush 280W cordless stick vacuum",
+      "variant": "Model 4196K (Target's 4196T is the same vacuum)",
+      "kind": "want",
+      "unit": "item",
+      "regular_price": 259.99,
+      "target_price": 189.99,
+      "target_reason": "Under $190: beats the ~$199 that Amazon, Walmart and bissell.com all charge now",
+      "stores": [
+        "Amazon",
+        "Walmart",
+        "bissell.com",
+        "Target",
+        "Kohl's",
+        "Best Buy",
+        "Costco",
+        "Slickdeals"
+      ],
+      "notes": "New only, not refurbished/open-box. 4196T (Target) counts. Try bissell.com code SAVEPETS ($20 off $100+ with a $10 Pet Foundation donation, ends 12/31) — fine print says sale items are excluded, so note if it works.",
+      "sources": {
+        "slickdeals": "bissell powerclean dualbrush",
+        "flipp": {
+          "query": "bissell powerclean",
+          "match": [
+            "bissell",
+            "dualbrush"
+          ]
+        }
+      }
+    },
+    {
       "id": "kerrygold-butter",
       "name": "Kerrygold salted butter",
       "variant": "Any size, compare per oz",
