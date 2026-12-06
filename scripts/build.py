@@ -204,9 +204,14 @@ def blank_row(item):
 
 
 def skipped_store(item, o):
-    """True for a store the item lists under "skip_stores" (e.g. sold out there)."""
+    """True for a sighting to ignore: a store under "skip_stores" (e.g. sold out there), or
+    one that doesn't mention any word in "must_mention" (e.g. only the Canon IVY 2)."""
     store = o["store"].lower()
-    return any(skip.lower() in store for skip in item.get("skip_stores", []))
+    if any(skip.lower() in store for skip in item.get("skip_stores", [])):
+        return True
+    words = item.get("must_mention")
+    text = f"{o.get('note', '')} {o.get('url', '')} {o['store']}".lower()
+    return bool(words) and not any(w.lower() in text for w in words)
 
 
 def usable(o, scan):

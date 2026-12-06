@@ -90,6 +90,15 @@ class BuildTests(unittest.TestCase):
         clog = next(r for r in rows if r["id"] == "clog")
         self.assertEqual((clog["store"], clog["status"], len(history)), ("REI", "Watching", 1))
 
+    def test_must_mention_filters_other_models(self):
+        items = dict(ITEMS, clog=dict(CLOG, must_mention=["ivy"]))
+        scans = [scan("2026-12-06", {"item": "clog", "store": "Target", "price": 59.99, "note": "Kodak Step Slim"},
+                      {"item": "clog", "store": "Walmart", "price": 98.99, "note": "Canon IVY 2"})]
+        scans[0]["label"] = "daily"
+        rows, history, _ = build.build(SETTINGS, items, scans)
+        self.assertEqual(next(r for r in rows if r["id"] == "clog")["store"], "Walmart")
+        self.assertEqual(len(history), 1)
+
     def test_stale_deal_drops_to_watching(self):
         scans = [scan("2026-11-01", {"item": "clog", "store": "A", "price": 120}), scan("2026-11-09")]
         for s in scans:

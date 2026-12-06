@@ -1238,42 +1238,40 @@
       "kind": "gift",
       "unit": "item",
       "id": "sara-photo-printer",
-      "name": "Sara: Instant photo printer",
-      "variant": "Kodak Step Slim (~$80 at Staples) or Canon IVY 2 mini (~$100-109 at Walmart)",
-      "regular_price": 80,
-      "target_price": 70,
-      "target_reason": "Either model at $70 or less",
+      "name": "Sara: Canon IVY 2 mini photo printer",
+      "variant": "Canon IVY 2 only (Kodak Step Slim no longer wanted); any color",
+      "regular_price": 99.99,
+      "target_price": null,
+      "target_reason": "Any real sale below Canon's $99.99 list price",
       "stores": [
-        "Staples",
         "Walmart",
         "Target",
         "Best Buy",
-        "Amazon"
+        "Amazon",
+        "usa.canon.com",
+        "Staples"
       ],
-      "notes": "Dad's pick: whichever looks best.",
+      "notes": "Only the Canon IVY 2. Must arrive by Christmas.",
       "sources": {
         "flipp": {
-          "query": "photo printer",
+          "query": "canon ivy",
           "match": [
-            "printer"
+            "canon"
           ],
           "any": [
-            "kodak",
-            "canon ivy",
             "ivy"
           ]
         },
         "slickdeals": {
-          "query": "canon ivy kodak step printer",
+          "query": "canon ivy 2",
           "match": [
-            "printer"
-          ],
-          "any": [
-            "ivy",
-            "kodak"
+            "ivy"
           ]
         }
-      }
+      },
+      "must_mention": [
+        "ivy"
+      ]
     },
     {
       "kind": "gift",
