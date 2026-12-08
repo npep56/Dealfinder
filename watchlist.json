@@ -127,7 +127,8 @@
           ]
         },
         "slickdeals": "janji"
-      }
+      },
+      "active": false
     },
     {
       "id": "dyson-v15-detect",
@@ -157,7 +158,8 @@
             "dyson"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "id": "bissell-powerclean-dualbrush-4196k",
@@ -659,7 +661,8 @@
           ],
           "size": 12
         }
-      }
+      },
+      "active": false
     },
     {
       "id": "love-crunch-granola",
@@ -1035,7 +1038,8 @@
             "hoktown"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "kind": "gift",
@@ -1073,7 +1077,8 @@
         "Monki"
       ],
       "notes": "Alternative: JJXX tassel scarf in baby pink at ASOS.",
-      "sources": {}
+      "sources": {},
+      "active": false
     },
     {
       "kind": "gift",
@@ -1095,7 +1100,8 @@
             "wellie"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "kind": "gift",
@@ -1132,7 +1138,8 @@
       },
       "skip_stores": [
         "Kith"
-      ]
+      ],
+      "active": false
     },
     {
       "kind": "gift",
@@ -1311,7 +1318,8 @@
           ]
         }
       },
-      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women"
+      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
+      "active": false
     },
     {
       "id": "sara-red-sox-dad-hat",
@@ -1339,7 +1347,8 @@
           ]
         }
       },
-      "url": "https://www.ebay.com/itm/157850800206"
+      "url": "https://www.ebay.com/itm/157850800206",
+      "active": false
     },
     {
       "id": "sara-athleta-clouds-vest",
@@ -1365,7 +1374,8 @@
             "athleta"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "id": "caroline-hoka-bondi-9",
@@ -1395,7 +1405,8 @@
           ]
         }
       },
-      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html"
+      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html",
+      "active": false
     },
     {
       "id": "caroline-zink-paper-100",
@@ -1507,7 +1518,8 @@
             "mixer"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "id": "caroline-decaf-whole-bean",
