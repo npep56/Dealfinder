@@ -190,7 +190,8 @@
             "dualbrush"
           ]
         }
-      }
+      },
+      "active": false
     },
     {
       "id": "kerrygold-butter",
@@ -1278,7 +1279,8 @@
       },
       "must_mention": [
         "ivy"
-      ]
+      ],
+      "active": false
     },
     {
       "kind": "gift",
