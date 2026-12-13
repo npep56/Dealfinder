@@ -1624,6 +1624,76 @@
       ],
       "notes": "Gift for Caroline. No price to track: report only a current bonus-card offer (e.g. buy $50 get $10) or discounted gift cards (e.g. Costco). Record in notes, or as an observation with price = what you pay and regular_price = card value.",
       "sources": {}
+    },
+    {
+      "id": "hello-toothpaste",
+      "name": "Hello toothpaste (any variety)",
+      "variant": "Any adult Hello toothpaste; compare per oz (usual: 4.7 oz tube about $4.99, $1.06/oz; multi-packs count)",
+      "kind": "grocery",
+      "unit": "oz",
+      "typical_unit_price": 1.06,
+      "stores": [
+        "Target",
+        "Walmart",
+        "Kroger",
+        "Publix",
+        "CVS",
+        "Walgreens",
+        "Amazon",
+        "Costco"
+      ],
+      "sources": {
+        "kroger": {
+          "term": "hello toothpaste",
+          "match": [
+            "hello"
+          ],
+          "any": [
+            "toothpaste"
+          ],
+          "exclude": [
+            "kids",
+            "floss",
+            "mouthwash",
+            "toothbrush",
+            "brush",
+            "rinse",
+            "deodorant",
+            "mint strips",
+            "colgate",
+            "optic white"
+          ]
+        },
+        "flipp": {
+          "query": "hello toothpaste",
+          "match": [
+            "hello"
+          ],
+          "any": [
+            "toothpaste",
+            "oral care"
+          ],
+          "exclude": [
+            "kids",
+            "floss",
+            "mouthwash",
+            "toothbrush",
+            "brush",
+            "rinse",
+            "deodorant",
+            "mint strips",
+            "colgate",
+            "optic white"
+          ]
+        },
+        "slickdeals": {
+          "query": "hello toothpaste",
+          "match": [
+            "hello",
+            "toothpaste"
+          ]
+        }
+      }
     }
   ]
 }
