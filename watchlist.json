@@ -1694,6 +1694,82 @@
           ]
         }
       }
+    },
+    {
+      "id": "blue-buffalo-tastefuls-sensitive",
+      "name": "Blue Buffalo Tastefuls Sensitive Stomach dry cat food",
+      "variant": "Adult, Chicken & Brown Rice, dry; compare per lb, any bag size (usual: 10 lb bag $35.99 at Kroger, $3.60/lb; 3 lb bag is shown in your photo)",
+      "kind": "grocery",
+      "unit": "lb",
+      "typical_unit_price": 3.6,
+      "stores": [
+        "Target",
+        "Walmart",
+        "Kroger",
+        "Publix",
+        "PetSmart",
+        "Petco",
+        "Chewy",
+        "Amazon",
+        "Costco"
+      ],
+      "sources": {
+        "kroger": {
+          "term": "blue buffalo tastefuls sensitive stomach cat food",
+          "match": [
+            "blue buffalo",
+            "sensitive stomach"
+          ],
+          "exclude": [
+            "wet",
+            "canned",
+            "can",
+            "pate",
+            "kitten",
+            "indoor",
+            "weight",
+            "hairball",
+            "treats",
+            "tastefuls cups",
+            "senior",
+            "mature",
+            "dog",
+            "salmon",
+            "turkey",
+            "fish",
+            "pouch"
+          ]
+        },
+        "flipp": {
+          "query": "blue buffalo cat food",
+          "match": [
+            "blue buffalo"
+          ],
+          "any": [
+            "cat food",
+            "cat",
+            "tastefuls"
+          ],
+          "exclude": [
+            "dog",
+            "puppy",
+            "wet",
+            "canned",
+            "treats"
+          ]
+        },
+        "slickdeals": {
+          "query": "blue buffalo cat food",
+          "match": [
+            "blue buffalo",
+            "cat"
+          ],
+          "exclude": [
+            "dog",
+            "puppy"
+          ]
+        }
+      }
     }
   ]
 }
