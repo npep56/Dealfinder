@@ -1,0 +1,1243 @@
+{
+  "date": "2026-12-16",
+  "run": "daily",
+  "time": "08:50",
+  "headline": "New Kroger ad (12/16-12/29): Kerrygold 8 oz $3.99; Publix Kerrygold $4 and Natural Bliss B1G1 ($3.24) through 12/24; Walmart Hello 5 oz $5.96 + $3 Walmart Cash; next Costco book dates found (12/21-1/18) but pages not posted; Target shipping now slipping to Dec 21.",
+  "sources": [
+    {
+      "name": "fetch_sources.py (store feeds, Kroger API, Whole Foods, Flipp, Slickdeals RSS)",
+      "covers": "2026-12-16",
+      "url": "",
+      "ok": true
+    },
+    {
+      "name": "Costco savings book (saved 11/13)",
+      "covers": "11/16–12/20",
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - Kroger Weekly Ad 12/16-12/29/2026 (posted 12/15/2026 2:00pm)",
+      "covers": "ad + eCoupons 12/16-12/29; read 12/16",
+      "url": "https://www.southernsavers.com/kroger-weekly-ad-12-16-12-29/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - Kroger/Publix unadvertised deals 12/16+",
+      "covers": "not posted yet (kroger-unadvertised-deals-12-16-12-22, -12-16-12-29 and publix-unadvertised-deals-12-16-12-24 are 404; category page says they post Thursdays)",
+      "url": "https://www.southernsavers.com/kroger-weekly-ad-deals/",
+      "ok": false
+    },
+    {
+      "name": "Southern Savers - Publix Ad 12/16-12/24 or 12/17-12/24/2026 (posted 12/14/2026)",
+      "covers": "new ad; re-read 12/16",
+      "url": "https://www.southernsavers.com/publix-ad-12-16-12-24-or-12-17-12-24/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - Top 10 Publix Deals (posted 12/13/2026)",
+      "covers": "12/9 Publix ad coupon stacks",
+      "url": "https://www.southernsavers.com/top-10-publix-deals-free-crackers-more/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - CVS Ad & Coupons 12/13-12/26/2026",
+      "covers": "Hello toothpaste; re-read 12/16",
+      "url": "https://www.southernsavers.com/cvs-ad-coupons-12-13-12-26/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - Walgreens Ad & Coupons 12/13-12/19/2026",
+      "covers": "Hello (no price), Simply 59 oz, A&H 96.2 oz; re-read 12/16",
+      "url": "https://www.southernsavers.com/walgreens-ad-coupons-12-13-12-19/",
+      "ok": true
+    },
+    {
+      "name": "Southern Savers - Walgreens Ad 12/20+",
+      "covers": "not posted yet (walgreens-ad-coupons-12-20-12-26 404; preview posts Thursdays)",
+      "url": "https://www.southernsavers.com/walgreens-weekly-ad-deals/",
+      "ok": false
+    },
+    {
+      "name": "Flipp item details via backflipp.wishabi.com (flipp.com itself does not resolve in this session)",
+      "covers": "Kroger, Publix, Walgreens, Dollar General leads in out/sources.json; read 12/16",
+      "url": "https://backflipp.wishabi.com/flipp/items/1059160854",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals search: costco coupon book (+ 'costco coupon book 2027', 'costco january 2027', 'costco savings book', 'upcoming costco wholesale members', 'costco book')",
+      "covers": "next Costco savings book (from 12/21); read 12/16",
+      "url": "https://slickdeals.net/newsearch.php?q=costco+coupon+book&searcharea=deals&searchin=first&sort=newest",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals: Costco January 2027 Coupon Book (posted 12/16 00:46 PT)",
+      "covers": "title + link to costcoinsider.com only; no page images, 0 comments",
+      "url": "https://slickdeals.net/f/20541252-costco-january-2027-coupon-book",
+      "ok": false
+    },
+    {
+      "name": "Web search: Costco coupon book Dec 2026 / Jan 2027",
+      "covers": "book dates 12/21/2026-1/18/2027 (WalletHacks, Krazy Coupon Lady, Costco97 titles/snippets); partial item picks only",
+      "url": "",
+      "ok": true
+    },
+    {
+      "name": "wallethacks.com Costco coupon book scans",
+      "covers": "DNS not resolvable (outside session's allowed network domains)",
+      "url": "https://wallethacks.com/costco-coupon-book-scans/",
+      "ok": false
+    },
+    {
+      "name": "Slickdeals Google Play Starbucks 20% off",
+      "covers": "caroline-gift-cards; re-read 12/16",
+      "url": "https://slickdeals.net/f/20455851",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals Texas Roadhouse $5 bonus per $30",
+      "covers": "caroline-gift-cards; re-read 12/16",
+      "url": "https://slickdeals.net/f/20264388-5-bonus-with-30-texas-roadhouse-gift-card-purchase",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals searches: texas roadhouse, starbucks (gift/egift/bonus), gift card bonus, egift bonus, costco egift/gift card, restaurant gift card, aleia, amada, 2nd american, nnh, inkind",
+      "covers": "gift-card offers posted since ~12/1; read 12/16",
+      "url": "https://slickdeals.net/newsearch.php?q=texas+roadhouse&searcharea=deals&searchin=first&sort=newest",
+      "ok": true
+    },
+    {
+      "name": "Web search: Texas Roadhouse gift card bonus Dec 2026; Starbucks gift card promotion Dec 2026",
+      "covers": "no new offers found",
+      "url": "",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals searches: Costco + each watched item; watched groceries (all stores)",
+      "covers": "posts since ~12/1; read 12/16",
+      "url": "https://slickdeals.net/newsearch.php",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals Walmart Hello toothpaste $5.96 + $3 Walmart Cash",
+      "covers": "hello-toothpaste; posted 12/16",
+      "url": "https://slickdeals.net/f/20541366",
+      "ok": true
+    },
+    {
+      "name": "amazon.com search",
+      "covers": "HTTP 503 (chomps original beef sticks search)",
+      "url": "https://www.amazon.com/s?k=chomps+original+beef+sticks",
+      "ok": false
+    },
+    {
+      "name": "Target product/search pages (groceries)",
+      "covers": "Kerrygold, Califia, Simply, Back to Nature, Love Crunch, Natural Bliss, Chomps, Cascade, A&H, Hello, Blue Buffalo, Stonyfield, Cedar's, Just Bare, Scoop Away, Smash Kitchen; read 12/16",
+      "url": "https://www.target.com/",
+      "ok": true
+    },
+    {
+      "name": "Walmart search snippets",
+      "covers": "undated snippets (walmart.com blocks fetching)",
+      "url": "https://www.walmart.com/",
+      "ok": true
+    },
+    {
+      "name": "chewy.com / petsmart.com / petco.com",
+      "covers": "DNS not resolvable (outside session's allowed network domains); Chewy via search snippet only",
+      "url": "https://www.chewy.com/",
+      "ok": false
+    },
+    {
+      "name": "Web search (snippets)",
+      "covers": "Chewy/PetSmart/Petco Blue Buffalo Tastefuls Sensitive Stomach",
+      "url": "",
+      "ok": true
+    },
+    {
+      "name": "fetch_sources.py out/sources.json (fitcamx.com store feed)",
+      "covers": "fitcamx-p6000 4K front new $189 in stock, refurb $109 sold out (2026-12-16)",
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "ok": true
+    },
+    {
+      "name": "Target product pages (books)",
+      "covers": "sara-seed-to-bloom, sara-treasures-dark; read 12/16; new 'Buy 1, get 1 50% off select books' deal",
+      "url": "https://www.target.com/p/from-seed-to-bloom-by-milli-proust-hardcover/-/A-84914012",
+      "ok": true
+    },
+    {
+      "name": "Target search pages (Little Seed Farm, decaf whole bean, decaf espresso, Zink, book arrival dates)",
+      "covers": "read 12/16; most listings now 'Shipping arrives Mon, Dec 21', a few 'Sun, Dec 20'",
+      "url": "https://www.target.com/s?searchTerm=decaf+whole+bean+coffee",
+      "ok": true
+    },
+    {
+      "name": "Target search: 62% cacao dark chocolate",
+      "covers": "HTTP 500 again",
+      "url": "https://www.target.com/s?searchTerm=62%25+cacao+dark+chocolate",
+      "ok": false
+    },
+    {
+      "name": "Walmart search snippets",
+      "covers": "FitcamX P6000 $170.10; Zink (no Canon 100-pack); Lavazza Dek (undated)",
+      "url": "https://www.walmart.com/ip/18328456947",
+      "ok": true
+    },
+    {
+      "name": "Slickdeals search: fitcamx",
+      "covers": "only an expired Jul 2024 Amazon post",
+      "url": "https://slickdeals.net/newsearch.php?q=fitcamx&searcharea=deals&searchin=first&sort=newest",
+      "ok": true
+    },
+    {
+      "name": "amazon.com search",
+      "covers": "HTTP 503 (FitcamX P6000)",
+      "url": "https://www.amazon.com/s?k=fitcamx+santa+fe+P6000",
+      "ok": false
+    },
+    {
+      "name": "newegg.com product page",
+      "covers": "HTTP 403; search snippets only (P6000 listing is 4K front + 1080P rear 128GB bundle)",
+      "url": "https://www.newegg.com/p/0PD-00Y7-000D2",
+      "ok": false
+    },
+    {
+      "name": "bestbuy.com Canon ZINK 100",
+      "covers": "HTTP 503",
+      "url": "https://www.bestbuy.com/product/canon-zink-glossy-photo-2-x-3-100-count-paper/J7C86SRVXQ",
+      "ok": false
+    },
+    {
+      "name": "DNS-blocked domains (outside allowed network)",
+      "covers": "duluthtrading.com, bookshop.org, thriftbooks.com, barnesandnoble.com, 1101.com, jetpens.com, usa.canon.com, littleseedfarm.com",
+      "url": "",
+      "ok": false
+    },
+    {
+      "name": "Web search (snippets only)",
+      "covers": "Duluth, rhode, Kline rack, Hobonichi, Zink 100, hair dryer brush, bands, decaf espresso, flower shops, Little Seed Farm codes, Newegg FitcamX",
+      "url": "",
+      "ok": true
+    }
+  ],
+  "observations": [
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 189.0,
+      "regular_price": 189,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "in_stock": true,
+      "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / New (store product feed, 2026-12-16). Store shows compare-at $219."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 109.0,
+      "regular_price": 189,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "in_stock": false,
+      "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / Certified Refurbished (store product feed, 2026-12-16). Store shows compare-at $219."
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 3.99,
+      "regular_price": 5.29,
+      "url": "https://www.kroger.com/p/-/0076770700214",
+      "note": "Kerrygold Kerrygold Irish Grass-Fed Salted Butter Sticks, 8oz 8 oz (Kroger API, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 9.99,
+      "regular_price": 9.99,
+      "url": "https://www.kroger.com/p/-/0076770701430",
+      "note": "Kerrygold Kerrygold Grass-Fed Pure Irish Salted Butter Sticks 4 ct / 16 oz (Kroger API, 2026-12-16).",
+      "size": 16.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 3.99,
+      "regular_price": 5.29,
+      "url": "https://www.kroger.com/p/-/0076770700106",
+      "note": "Kerrygold Kerrygold Irish Grass-Fed Salted Butter Foil 8 oz (Kroger API, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 5.49,
+      "regular_price": 6.29,
+      "url": "https://www.kroger.com/p/-/0076770700167",
+      "note": "Kerrygold Kerrygold Grass-Fed Pure Irish Salted Softer Butter Tub 8 oz (Kroger API, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Whole Foods Kennesaw",
+      "price": 5.49,
+      "regular_price": 5.49,
+      "url": "https://www.wholefoodsmarket.com/product/kerrygold-salted-butter-sticks-8-oz-b01hxz021g",
+      "note": "Kerrygold Salted Butter Sticks, 8 OZ (Whole Foods site, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Whole Foods Kennesaw",
+      "price": 5.49,
+      "regular_price": 5.49,
+      "url": "https://www.wholefoodsmarket.com/product/kerrygold-salted-irish-butter-8-oz-b0011ekwbq",
+      "note": "KERRYGOLD Salted Irish Butter, 8 OZ (Whole Foods site, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Whole Foods Kennesaw",
+      "price": 9.99,
+      "regular_price": 9.99,
+      "url": "https://www.wholefoodsmarket.com/product/kerrygold-irish-salted-butter-sticks-16-oz-b09xzfdrrk",
+      "note": "Kerrygold Irish Salted Butter Sticks, 16 OZ (Whole Foods site, 2026-12-16).",
+      "size": 16.0
+    },
+    {
+      "item": "stonyfield-vanilla-yogurt",
+      "store": "Whole Foods Kennesaw",
+      "price": 6.39,
+      "regular_price": 6.39,
+      "url": "https://www.wholefoodsmarket.com/product/stonyfield-farm-organic-vanilla-low-fat-yogurt-32-oz-b00108cspq",
+      "note": "Stonyfield Farm Organic Vanilla Low Fat Yogurt, 32 OZ (Whole Foods site, 2026-12-16).",
+      "size": 32.0
+    },
+    {
+      "item": "natural-bliss-sweet-cream",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 5.79,
+      "regular_price": 5.79,
+      "url": "https://www.kroger.com/p/-/0005000080164",
+      "note": "Coffee mate Natural Bliss Sweet Cream Flavored Coffee Creamer 32 fl oz (Kroger API, 2026-12-16).",
+      "size": 32.0
+    },
+    {
+      "item": "califia-toasted-coconut",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 4.99,
+      "regular_price": 4.99,
+      "url": "https://www.kroger.com/p/-/0085290900342",
+      "note": "Califia Farms Califia Farms Toasted Coconut Almond Milk 48 fl oz (Kroger API, 2026-12-16).",
+      "size": 48.0
+    },
+    {
+      "item": "simply-lemonade",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 3.29,
+      "regular_price": 3.29,
+      "url": "https://www.kroger.com/p/-/0002500004498",
+      "note": "Simply Simply® Lemonade Bottle 52 fl oz (Kroger API, 2026-12-16).",
+      "size": 52.0
+    },
+    {
+      "item": "cedars-hommus",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 4.99,
+      "regular_price": 4.99,
+      "url": "https://www.kroger.com/p/-/0004411540301",
+      "note": "Cedar's Cedar's Organic Original Hummus 10 oz (Kroger API, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "cedars-hommus",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 4.99,
+      "regular_price": 4.99,
+      "url": "https://www.kroger.com/p/-/0004411540321",
+      "note": "Cedar's Cedar's Organic Hot Honey Hummus 10 oz (Kroger API, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "cedars-hommus",
+      "store": "Whole Foods Kennesaw",
+      "price": 5.49,
+      "regular_price": 5.49,
+      "url": "https://www.wholefoodsmarket.com/product/cedars-mediterranean-food-organic-original-hummus-10-oz-b07rcp6sm1",
+      "note": "Cedars Mediterranean Food Organic Original Hummus, 10 OZ (Whole Foods site, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "cedars-hommus",
+      "store": "Whole Foods Kennesaw",
+      "price": 5.49,
+      "regular_price": 5.49,
+      "url": "https://www.wholefoodsmarket.com/product/cedars-mediterranean-food-organic-topped-garlic-hummus-10-oz-b07fw1xgq2",
+      "note": "Cedars Mediterranean Food Organic Topped Garlic Hummus, 10 OZ (Whole Foods site, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "cedars-hommus",
+      "store": "Whole Foods Kennesaw",
+      "price": 5.49,
+      "regular_price": 5.49,
+      "url": "https://www.wholefoodsmarket.com/product/cedars-mediterranean-food-organic-hot-honey-hommus-with-toppings-10-oz-b0cn9pp8qw",
+      "note": "Cedars Mediterranean Food Organic Hot Honey Hommus with Toppings, 10 OZ (Whole Foods site, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "simple-truth-pb",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 10.99,
+      "regular_price": 10.99,
+      "url": "https://www.kroger.com/p/-/0001111089495",
+      "note": "Simple Truth Organic Simple Truth Organic® No Stir Creamy Peanut Butter Spread BIG DEAL! 40 oz (Kroger API, 2026-12-16).",
+      "size": 40.0
+    },
+    {
+      "item": "back-to-nature-crackers",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 3.49,
+      "regular_price": 3.49,
+      "url": "https://www.kroger.com/p/-/0081989801010",
+      "note": "Back to Nature Back to Nature® Classic Round Crackers 6.5 oz (Kroger API, 2026-12-16).",
+      "size": 6.5
+    },
+    {
+      "item": "back-to-nature-crackers",
+      "store": "Whole Foods Kennesaw",
+      "price": 4.39,
+      "regular_price": 4.39,
+      "url": "https://www.wholefoodsmarket.com/product/back-to-nature-classic-round-crackers-65-oz-b0dd1wc81c",
+      "note": "Back to Nature Classic Round Crackers, 6.5 OZ (Whole Foods site, 2026-12-16).",
+      "size": 6.5
+    },
+    {
+      "item": "love-crunch-granola",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 5.79,
+      "regular_price": 5.79,
+      "url": "https://www.kroger.com/p/-/0005844916207",
+      "note": "Nature's Path Organic Nature's Path Love Crunch Dark Chocolate & Peanut Butter Granola 11.5 oz (Kroger API, 2026-12-16).",
+      "size": 11.5
+    },
+    {
+      "item": "love-crunch-granola",
+      "store": "Whole Foods Kennesaw",
+      "price": 6.29,
+      "regular_price": 6.29,
+      "url": "https://www.wholefoodsmarket.com/product/natures-path-organic-peanut-butter-dark-chocolate-love-crunch-granola-115-oz-b01b395dda",
+      "note": "Natures Path Organic Peanut Butter Dark Chocolate Love Crunch Granola, 11.5 OZ (Whole Foods site, 2026-12-16).",
+      "size": 11.5
+    },
+    {
+      "item": "wf365-coffee",
+      "store": "Whole Foods Kennesaw",
+      "price": 16.99,
+      "regular_price": 16.99,
+      "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-pacific-rim-ground-coffee-24-oz-b01kl4hwws",
+      "note": "365 by Whole Foods Market Pacific Rim Ground Coffee, 24 OZ (Whole Foods site, 2026-12-16).",
+      "size": 24.0
+    },
+    {
+      "item": "wf365-coffee",
+      "store": "Whole Foods Kennesaw",
+      "price": 19.99,
+      "regular_price": 19.99,
+      "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-buzz-free-decaf-ground-coffee-24-oz-b06xz25cmk",
+      "note": "365 by Whole Foods Market Buzz Free Decaf Ground Coffee, 24 OZ (Whole Foods site, 2026-12-16).",
+      "size": 24.0
+    },
+    {
+      "item": "chomps-original",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 19.99,
+      "regular_price": 19.99,
+      "url": "https://www.kroger.com/p/-/0085001589252",
+      "note": "Chomps Chomps® Original Flavor Beef Snack Sticks 9.2 oz (Kroger API, 2026-12-16).",
+      "size": 8
+    },
+    {
+      "item": "chomps-original",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 2.5,
+      "regular_price": 2.99,
+      "url": "https://www.kroger.com/p/-/0085658400418",
+      "note": "Chomps Chomps® Original Grass Fed and Finished Beef Stick 1.15 oz (Kroger API, 2026-12-16).",
+      "size": 1
+    },
+    {
+      "item": "chomps-original",
+      "store": "Whole Foods Kennesaw",
+      "price": 2.99,
+      "regular_price": 2.99,
+      "url": "https://www.wholefoodsmarket.com/product/chomps-original-beef-stick-sgl-115-oz-grassfed-and-finished-beef-stick-with-zero-sugar-keto-and-paleo-friendly-whole30-lowcarb-snack-10g-protein-b07l6r17ds",
+      "note": "Chomps Original Beef Stick Sgl, 1.15 OZ | Grass-Fed And Finished Beef Stick With Zero Sugar, Keto And Paleo Friendly, Whole30, Low-Carb Snack, 10G Protein (Whole Foods site, 2026-12-16).",
+      "size": 1
+    },
+    {
+      "item": "chomps-original",
+      "store": "Whole Foods Kennesaw",
+      "price": 19.49,
+      "regular_price": 19.49,
+      "url": "https://www.wholefoodsmarket.com/product/chomps-original-beef-stick-8-count-115-oz-finished-and-grassfed-beef-sticks-with-zero-sugar-keto-and-paleo-friendly-whole30-lowcarb-snack-10g-protein-b08z9nbc77",
+      "note": "Chomps Original Beef Stick 8 Count, 1.15 OZ | Finished And Grass-Fed Beef Sticks With Zero Sugar, Keto And Paleo Friendly, Whole30, Low-Carb Snack, 10G Protein (Whole Foods site, 2026-12-16).",
+      "size": 8.0
+    },
+    {
+      "item": "chomps-original",
+      "store": "chomps.com",
+      "price": 25.6,
+      "regular_price": 25.6,
+      "url": "https://chomps.com/products/original-beef-sticks",
+      "in_stock": true,
+      "note": "Original Beef: 10 Pack (store product feed, 2026-12-16).",
+      "size": 10
+    },
+    {
+      "item": "chomps-original",
+      "store": "chomps.com",
+      "price": 54.99,
+      "regular_price": 54.99,
+      "url": "https://chomps.com/products/original-beef-sticks",
+      "in_stock": true,
+      "note": "Original Beef: 24 Pack (store product feed, 2026-12-16).",
+      "size": 24
+    },
+    {
+      "item": "wf365-vanilla-yogurt",
+      "store": "Whole Foods Kennesaw",
+      "price": 4.79,
+      "regular_price": 4.79,
+      "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-365-by-whole-foods-market-organic-vanilla-low-fat-yogurt-32-oz-b074h5y3tm",
+      "note": "365 by Whole Foods Market 365 by Whole Foods Market, Organic Vanilla Low Fat Yogurt, 32 oz (Whole Foods site, 2026-12-16).",
+      "size": 32.0
+    },
+    {
+      "item": "arm-hammer-oxiclean-max",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 10.99,
+      "regular_price": 10.99,
+      "url": "https://www.kroger.com/p/-/0003320094265",
+      "note": "Arm & Hammer ARM & HAMMER Plus OxiClean Max Force Deep Clean Stain Liquid Detergent Sparkling Clean 75 fl oz (Kroger API, 2026-12-16).",
+      "size": 75.0
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 8.99,
+      "regular_price": 8.99,
+      "url": "https://www.kroger.com/p/-/0003700043357",
+      "note": "Cascade Cascade Complete Citrus Breeze Scent Dishwasher Detergent Gel 75 fl oz (Kroger API, 2026-12-16).",
+      "size": 75.0
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 11.99,
+      "regular_price": 11.99,
+      "url": "https://www.kroger.com/p/-/0082785402721",
+      "note": "Hello hello Antiplaque and Whitening Fluoride Free Toothpaste Double Pack in Natural Peppermint 2 pk / 5.0 oz (Kroger API, 2026-12-16).",
+      "size": 5.0
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 6.49,
+      "regular_price": 6.99,
+      "url": "https://www.kroger.com/p/-/0082785402731",
+      "note": "Hello hello Antiplaque and Whitening Fluoride Free Toothpaste in Natural Peppermint 5.0 oz (Kroger API, 2026-12-16).",
+      "size": 5.0
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 6.49,
+      "regular_price": 6.99,
+      "url": "https://www.kroger.com/p/-/0081915602003",
+      "note": "Hello hello Epic Whitening Charcoal Fluoride Free Toothpaste in Fresh Mint 4.0 oz (Kroger API, 2026-12-16).",
+      "size": 4.0
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 22.99,
+      "regular_price": 22.99,
+      "url": "https://www.kroger.com/p/-/0084024312250",
+      "note": "Blue Buffalo Blue Buffalo™ Tastefuls Adult Sensitive Stomach Dry Cat Food Chicken & Brown Rice 5 lb (Kroger API, 2026-12-16).",
+      "size": 5.0
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+      "price": 35.49,
+      "regular_price": 35.49,
+      "url": "https://www.kroger.com/p/-/0084024312248",
+      "note": "Blue Buffalo Blue Buffalo Tastefuls Natural Dry Food for Adult Cats, Sensitive Stomach, Chicken & Brown Rice 10 lb (Kroger API, 2026-12-16).",
+      "size": 10.0
+    },
+    {
+      "item": "scoop-away-litter",
+      "store": "Costco",
+      "price": 12.69,
+      "size": 42,
+      "regular_price": 16.79,
+      "url": "https://slickdeals.net/f/20272695-costco-coupon-book-nov-16-dec-20-2026",
+      "ends": "2026-12-20",
+      "code": "Costco savings book",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "From the savings book, read 2026-11-13. The price is worked out from the book's $4.10 off the usual $16.79."
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Kroger",
+      "price": 3.99,
+      "size": 8,
+      "regular_price": null,
+      "url": "https://www.southernsavers.com/kroger-weekly-ad-12-16-12-29/",
+      "ends": "2026-12-29",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Southern Savers Kroger ad 12/16-12/29 (posted 12/15), read 12/16: 'Kerrygold Butter, 8 oz, $3.99' ($0.50/oz). Flipp printed ad agrees ('8 oz ... Select Varieties', with card). Salted not specified."
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Publix",
+      "price": 4.0,
+      "size": 8,
+      "regular_price": null,
+      "url": "https://www.southernsavers.com/publix-ad-12-16-12-24-or-12-17-12-24/",
+      "ends": "2026-12-24",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Southern Savers Publix ad 12/16-12/24 re-read 12/16: 'Kerrygold Pure Irish Butter, 8 oz box, $4' ($0.50/oz). Flipp printed ad: 2 for $8, 8-oz box, but shows valid to 12/22. Salted not specified."
+    },
+    {
+      "item": "natural-bliss-sweet-cream",
+      "store": "Publix",
+      "price": 3.24,
+      "size": 32,
+      "regular_price": 6.49,
+      "url": "https://www.southernsavers.com/publix-ad-12-16-12-24-or-12-17-12-24/",
+      "ends": "2026-12-24",
+      "code": "Publix BOGO",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Southern Savers Publix ad 12/16-12/24 re-read 12/16: 'Natural Bliss Coffee Creamer, 32 oz bot., at $6.49 ($3.24)' BOGO. Flipp confirms 32-oz BOGO (shows valid to 12/22). Flavor not listed; Sweet Cream assumed."
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "CVS",
+      "price": 3.49,
+      "size": 4.7,
+      "regular_price": 5.99,
+      "url": "https://www.southernsavers.com/cvs-ad-coupons-12-13-12-26/",
+      "ends": "2026-12-26",
+      "code": "$5 ExtraBucks when you buy 2 (limit 1)",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Southern Savers CVS ad 12/13-12/26 re-read 12/16: Hello Adult Toothpaste (with Colgate Optic White Advanced group) $5.99, $5 ECB wyb 2, 'makes it $3.49 each after ECB' (reward for next purchase). Size not printed; 4.7 oz assumed."
+    },
+    {
+      "item": "caroline-gift-cards",
+      "store": "Starbucks via Google Play",
+      "price": 40.0,
+      "regular_price": 50.0,
+      "url": "https://slickdeals.net/f/20455851",
+      "ends": "2026-12-18",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Digital Starbucks eGift 20% off $15+ ($50 for $40), limit 3 per Google account, through 12/18 or while supplies last. Slickdeals re-read 12/16, not marked expired; Dec 1 comments mixed (checkout errors for some, others bought). Digital, instant."
+    },
+    {
+      "item": "caroline-gift-cards",
+      "store": "Texas Roadhouse",
+      "price": 30.0,
+      "regular_price": 35.0,
+      "url": "https://slickdeals.net/f/20264388-5-bonus-with-30-texas-roadhouse-gift-card-purchase",
+      "ends": "2026-12-29",
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "$5 bonus card per $30 gift card bought online (CashStar; not valid in stores), up to $100 bonus, 11/5-12/29. Slickdeals re-read 12/16, not expired. Digital (bonus arrives as separate email)."
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Walmart",
+      "price": 5.96,
+      "size": 5,
+      "regular_price": null,
+      "url": "https://slickdeals.net/f/20541366",
+      "ends": null,
+      "code": "$3 Walmart Cash (reward), limit 2",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Hello Fluoride Free Antiplaque + Whitening toothpaste 5 oz (Natural Peppermint or Spearmint; a non-whitening Spearmint is also linked), $5.96 and get $3 Walmart Cash back, so about $2.96 ($0.59/oz) net. Slickdeals post 12/16, not expired, 0 comments; how the Walmart Cash is issued isn't stated. Walmart page not read (Walmart blocks fetching)."
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Target",
+      "price": 4.49,
+      "size": 8,
+      "regular_price": 4.99,
+      "url": "https://www.target.com/p/kerrygold-grass-fed-pure-irish-salted-butter-8oz-foil/-/A-21506483",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Salted 8 oz foil block, $0.50 off ($0.56/oz), no end date; unchanged from 12/15. Target page read 12/16."
+    },
+    {
+      "item": "califia-toasted-coconut",
+      "store": "Target",
+      "price": 4.49,
+      "size": 48,
+      "regular_price": null,
+      "url": "https://www.target.com/p/califia-farms-toasted-coconut-almond-milk-48-fl-oz/-/A-23965216",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "No promo. Target page read 12/16."
+    },
+    {
+      "item": "simply-lemonade",
+      "store": "Target",
+      "price": 2.5,
+      "size": 52,
+      "regular_price": 2.99,
+      "url": "https://www.target.com/s?searchTerm=simply+lemonade+52+oz",
+      "ends": null,
+      "code": "Buy 2 for $5",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Original 52 fl oz; Buy 2 for $5 on Simply 52 oz (must buy 2; single $2.99). No end date. Target search page read 12/16."
+    },
+    {
+      "item": "back-to-nature-crackers",
+      "store": "Target",
+      "price": 3.79,
+      "size": 6.5,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=back+to+nature+classic+round+crackers",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Classic Round 6.5 oz, no promo. Target search page read 12/16."
+    },
+    {
+      "item": "love-crunch-granola",
+      "store": "Target",
+      "price": 6.19,
+      "size": 11.5,
+      "regular_price": null,
+      "url": "https://www.target.com/p/nature-s-path-love-crunch-dark-chocolate-and-peanut-butter-11-5oz/-/A-48637736",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "No promo ($0.54/oz). Target page read 12/16."
+    },
+    {
+      "item": "natural-bliss-sweet-cream",
+      "store": "Target",
+      "price": 4.99,
+      "size": 32,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=natural+bliss+sweet+cream+creamer",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Sweet Cream 32 fl oz, no promo. Target search page read 12/16."
+    },
+    {
+      "item": "chomps-original",
+      "store": "Target",
+      "price": 18.49,
+      "size": 8,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=chomps+original+beef",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Original Beef 8 x 1.15 oz ($2.31/stick), no promo. Target search page read 12/16."
+    },
+    {
+      "item": "chomps-original",
+      "store": "Target",
+      "price": 2.69,
+      "size": 1,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=chomps+original+beef",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Single Original Beef 1.15 oz stick, no promo. Target search page read 12/16."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 10.99,
+      "size": 120,
+      "regular_price": null,
+      "url": "https://www.target.com/p/cascade-complete-dishwashing-liquid-gel-fresh-detergent-120-fl-oz/-/A-81432759",
+      "ends": null,
+      "code": "Buy 1 get 1 25% off select dish care",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "close",
+      "note": "Complete gel Fresh 120 fl oz ($0.092/oz; 2 for $19.23 = $0.080/oz with B1G1 25%). No end date. Target search page read 12/16."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 6.99,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=cascade+dishwasher+detergent",
+      "ends": null,
+      "code": "Buy 1 get 1 25% off select dish care",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Fresh Scent powder 75 oz ($0.093/oz; $0.082/oz buying 2 with B1G1 25%). Target search page read 12/16."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 7.99,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=cascade+dishwasher+detergent",
+      "ends": null,
+      "code": "Buy 1 get 1 25% off select dish care",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Complete gel Citrus Breeze 75 oz. Target search page read 12/16."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 10.19,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=cascade+dishwasher+detergent",
+      "ends": null,
+      "code": "Buy 1 get 1 25% off select dish care",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Platinum gel Fresh/Lemon 75 fl oz. Target search page read 12/16."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Target",
+      "price": 9.99,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=cascade+dishwasher+detergent",
+      "ends": null,
+      "code": "Buy 1 get 1 25% off select dish care",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Free & Clear gel 75 fl oz. Target search page read 12/16."
+    },
+    {
+      "item": "arm-hammer-oxiclean-max",
+      "store": "Target",
+      "price": 9.19,
+      "size": 75,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=arm+hammer+oxiclean+max",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Plus OxiClean Max Force, Sparkling Clean scent (not Fresh), 75 oz ($0.123/oz), no promo. Target search page read 12/16."
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Target",
+      "price": 10.99,
+      "size": 10,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=hello+toothpaste+adult",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Antiplaque + Whitening FF Peppermint 2 x 5 oz ($1.10/oz). Only promo: $5 Target GiftCard w/ $30 beauty & personal care. Target search page read 12/16."
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Target",
+      "price": 5.99,
+      "size": 5,
+      "regular_price": null,
+      "url": "https://www.target.com/s?searchTerm=hello+toothpaste+adult",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "5 oz tubes (Antiplaque Whitening, Naturally Whitening, Superfresh) $5.99 ($1.20/oz); 4 oz tubes also $5.99. $5 GC w/ $30 personal care only. Target search page read 12/16."
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Target",
+      "price": 20.99,
+      "size": 5,
+      "regular_price": null,
+      "url": "https://www.target.com/p/blue-buffalo-tastefuls-sensitive-stomach-natural-adult-dry-cat-food-with-chicken/-/A-52769289",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Tastefuls Sensitive Stomach Natural Adult Dry with Chicken 5 lb ($4.20/lb); Target titles it 'Chicken' recipe, ingredients chicken, chicken meal, brown rice (same formula Walmart/Chewy call Chicken & Brown Rice). No promo beyond 5% with Target Circle Card. 10 lb size listed (range up to $32.99) but price not shown. In stock. Target page read 12/16."
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Target",
+      "price": 46.99,
+      "size": 15,
+      "regular_price": null,
+      "url": "https://www.target.com/p/blue-buffalo-tastefuls-with-chicken-sensitive-stomach-natural-adult-dry-cat-food-15lbs/-/A-76366327",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Tastefuls with Chicken Sensitive Stomach Adult Dry 15 lb ($3.13/lb), no promo beyond 5% with Target Circle Card; seller not stated. In stock. Target page read 12/16."
+    },
+    {
+      "item": "kerrygold-butter",
+      "store": "Walmart",
+      "price": 4.84,
+      "size": 8,
+      "regular_price": null,
+      "url": "https://www.walmart.com/browse/butter-margarine/butter/976759_9176907_1001467_4633387",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Salted 8 oz ($0.605/oz); 8 oz 2-stick pack $5.24. Same as 12/15. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "smash-kitchen-chips",
+      "store": "Walmart",
+      "price": 3.77,
+      "size": 10,
+      "regular_price": null,
+      "url": "https://www.walmart.com/cp/corn-chips/9805889",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Yellow Corn Organic 10 oz ($0.377/oz) on Walmart category pages; no product page snippet. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "califia-toasted-coconut",
+      "store": "Walmart",
+      "price": 4.32,
+      "size": 48,
+      "regular_price": null,
+      "url": "https://walmart.com/c/kp/milk-vegan",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Toasted Coconut 48 fl oz ($0.09/oz). Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "simply-lemonade",
+      "store": "Walmart",
+      "price": 2.97,
+      "size": 52,
+      "regular_price": null,
+      "url": "https://www.walmart.com/brand/simply/simply-lemonade-shelf-page/10015959",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Original 52 fl oz ($0.057/oz); 2-pack $5.94. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "love-crunch-granola",
+      "store": "Walmart",
+      "price": 4.97,
+      "size": 11.5,
+      "regular_price": null,
+      "url": "https://www.walmart.com/ip/Love-Crunch-Organic-Granola-Dark-Chocolate-Peanut-Butter-11-5-oz-Pouch/52796498",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Dark Choc & PB 11.5 oz pouch at $4.97 (43.2 cents/oz); another listing shows $5.22 (recorded 12/15), third-party $7.99-$10.59. Conflicting. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "cascade-dish-detergent",
+      "store": "Walmart",
+      "price": 10.94,
+      "size": 120,
+      "regular_price": null,
+      "url": "https://www.walmart.com/ip/Cascade-Complete-Gel-Dishwasher-Detergent-Fresh-120-fl-oz/446118442",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Complete gel Fresh 120 fl oz ($0.091/oz), sold by Walmart.com ('Only 6 left'); a related-listing $19.43 ignored. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "hello-toothpaste",
+      "store": "Walmart",
+      "price": 4.29,
+      "size": 4.7,
+      "regular_price": 4.97,
+      "url": "https://www.walmart.com/ip/799122530",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Antiplaque + Whitening FF Peppermint 4.7 oz ($0.91/oz), down from $4.97; category snippet shows $3.58 ($0.76/oz) for the same tube (conflicting); 2-pack 4.7 oz $8.99 ($0.96/oz). Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Walmart",
+      "price": 20.98,
+      "size": 5,
+      "regular_price": null,
+      "url": "https://www.walmart.com/ip/Blue-Buffalo-Tastefuls-Dry-Cat-Food-Sensitive-Stomach-Chicken-and-Brown-Rice-5-lb-Bag/686394312",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Tastefuls Sensitive Stomach Chicken & Brown Rice 5 lb ($4.20/lb). 7 lb also $28.98 ($4.14/lb). Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Walmart",
+      "price": 46.9,
+      "size": 15,
+      "regular_price": null,
+      "url": "https://www.walmart.com/ip/Blue-Buffalo-Sensitive-Stomach-Natural-Adult-Dry-Cat-Food-Chicken-Brown-Rice-15-lb/43727052",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Sensitive Stomach Chicken & Brown Rice 15 lb ($3.13/lb); one snippet showed a sale $39.86 from $46.90 ($2.66/lb), unconfirmed. Walmart search snippet only (walmart.com blocks fetching), undated."
+    },
+    {
+      "item": "blue-buffalo-tastefuls-sensitive",
+      "store": "Chewy",
+      "price": 20.98,
+      "size": 5,
+      "regular_price": 22.99,
+      "url": "https://www.chewy.com/blue-buffalo-tastefuls-chicken-brown/dp/35919",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Tastefuls Chicken & Brown Rice Sensitive Stomach Adult Dry 5 lb ($4.20/lb), 'Save $2.01 (-9%)'; Autoship $19.93 (-5%), possible first-order Autoship $13.64 (undated, unverified). Search snippet only: chewy.com not reachable from this session (DNS blocked)."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 189.0,
+      "regular_price": 189,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / New (store product feed, 2026-12-16). Store shows compare-at $219."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "fitcamx.com",
+      "price": 109.0,
+      "regular_price": 189,
+      "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": false,
+      "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / Certified Refurbished (store product feed, 2026-12-16). Sold out. Store shows compare-at $219."
+    },
+    {
+      "item": "fitcamx-p6000",
+      "store": "Walmart",
+      "price": 170.1,
+      "regular_price": 189.0,
+      "url": "https://www.walmart.com/ip/18328456947",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Fitcamx 4K Dash Cam for Hyundai Santa Fe 2024-2026 (Part No#P6000), OEM Look, WiFi & APP, 64GB Card (front-only per title): '$170.10 Was $189.00', $10.10 above $160 target. Walmart search snippet only (walmart.com not fetched), undated; same as 12/15. Stock not confirmed by snippet."
+    },
+    {
+      "item": "sara-seed-to-bloom",
+      "store": "Target",
+      "price": 23.71,
+      "regular_price": 32.5,
+      "url": "https://www.target.com/p/from-seed-to-bloom-by-milli-proust-hardcover/-/A-84914012",
+      "ends": null,
+      "code": "Buy 1, get 1 50% off select books",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Hardcover, in stock, price unchanged ($1.71 over $22 target). New: 'Buy 1, get 1 50% off select books' deal listed on the page; pairing with Treasures in the Dark ($13.88, the cheaper one at 50% off) would cut the pair to $30.65 if both qualify. Product page shows no arrival date; Target book search pages now mostly say 'Shipping arrives Mon, Dec 21' (one showed Sun, Dec 20): may miss 12/20. Read 12/16."
+    },
+    {
+      "item": "sara-treasures-dark",
+      "store": "Target",
+      "price": 13.88,
+      "regular_price": 24.99,
+      "url": "https://www.target.com/p/treasures-in-the-dark-by-katherine-wolf-hardcover/-/A-89464301",
+      "ends": null,
+      "code": "Buy 1, get 1 50% off select books",
+      "final_sale": false,
+      "in_stock": true,
+      "assessment": "deal",
+      "note": "Hardcover, 44% off list, in stock, unchanged; page also lists 'Buy 1, get 1 50% off select books'. Product page shows no arrival date; Target book search pages now mostly 'Shipping arrives Mon, Dec 21' (one Sun, Dec 20): may miss 12/20 — flag. Read 12/16."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "Target (third-party)",
+      "price": 17.99,
+      "regular_price": null,
+      "url": "https://www.target.com/p/-/A-1001138807",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Little Seed Farm All-Natural Deodorant Cream Activated Charcoal 2.4 oz, no sale. Search page now says 'Shipping arrives Mon, Dec 21' (was Sat, Dec 19 on 12/15): misses 12/20 — flag. Read 12/16."
+    },
+    {
+      "item": "caroline-little-seed-deodorant",
+      "store": "Target (third-party)",
+      "price": 30.99,
+      "regular_price": null,
+      "url": "https://www.target.com/p/-/A-1001013057",
+      "ends": null,
+      "code": "",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Activated Charcoal 2.4 oz PACK OF 2 ($15.50 each), no sale. 'Shipping arrives Mon, Dec 21' — misses 12/20. Read 12/16."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "Target",
+      "price": 26.99,
+      "regular_price": 28.49,
+      "url": "https://www.target.com/p/copper-moon-swiss-water-organic-blend-medium-roast-whole-bean-coffee-decaf-2lbs/-/A-94732301",
+      "ends": null,
+      "code": "B1G1 25% off select coffee",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Copper Moon Swiss Water Organic Decaf Whole Bean 2 lb ($0.84/oz), 4.6 stars (90), 'New lower price'. Arrival: 'Mon, Dec 21' on decaf whole bean search, 'Sun, Dec 20' on another search page — borderline for 12/20. Read 12/16."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "Target",
+      "price": 14.49,
+      "regular_price": null,
+      "url": "https://www.target.com/p/tony-39-s-coffee-carmelita-decaf-whole-bean-medium-roast-coffee-12oz/-/A-79547165",
+      "ends": null,
+      "code": "B1G1 25% off select coffee",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Tony's Carmelita Decaf Whole Bean 12 oz, 4.4 stars (28). 'Shipping arrives Mon, Dec 21' — misses 12/20. Read 12/16."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "Target",
+      "price": 16.99,
+      "regular_price": null,
+      "url": "https://www.target.com/p/stumptown-trapper-creek-dark-roast-whole-bean-coffee-decaf-12oz/-/A-95010143",
+      "ends": null,
+      "code": "B1G1 25% off select coffee",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Stumptown Trapper Creek Decaf Whole Bean 12 oz, 4.6 stars (111). Arrival 'Mon, Dec 21' on one search page, 'Sun, Dec 20' on another — borderline. Read 12/16."
+    },
+    {
+      "item": "caroline-decaf-whole-bean",
+      "store": "Target",
+      "price": 18.99,
+      "regular_price": null,
+      "url": "https://www.target.com/p/blue-bottle-decaf-whole-bean-medium-roast-coffee-12oz/-/A-85813699",
+      "ends": null,
+      "code": "B1G1 25% off select coffee",
+      "final_sale": false,
+      "in_stock": true,
+      "note": "Blue Bottle Decaf Whole Bean 12 oz, 4.4 stars (20). Arrival 'Mon, Dec 21' on one search page, 'Sun, Dec 20' on another — borderline. Read 12/16."
+    }
+  ],
+  "notes": [
+    "Kroger 12/16-12/29 ad (Southern Savers, posted 12/15, read 12/16): only watched hits are Kerrygold 8 oz $3.99 (recorded) and the Arm & Hammer BOGO (no price). No Stonyfield, Natural Bliss, Califia, Simply Lemonade (only Simply Orange 46 oz $2.99), Cedar's, Just Bare, Simple Truth PB (only Kroger PB), Back to Nature, Love Crunch, Chomps, Scoop Away, Cascade, Hello or Blue Buffalo.",
+    "Kroger near-miss: 'Coffee-Mate Creamer, 32 oz, $2.99 with eCoupon, limit 5' (Weekly Digital Deals, 12/16-12/29). Natural Bliss is a Coffee mate line but the post names no varieties; not recorded for natural-bliss-sweet-cream. Worth checking the Kroger eCoupon on kroger.com.",
+    "Kroger Arm & Hammer BOGO (Southern Savers + Flipp, 12/16-12/29): 'Arm & Hammer Laundry Detergent or Power Paks, 45.5-67 oz or 24 ct', select varieties mix & match, no price. Plus OxiClean Max not named; not recorded. (Kroger API's A&H Plus OxiClean Max Force 75 oz is outside the 45.5-67 oz range anyway.)",
+    "Publix 12/16-12/24 ad re-read 12/16: still no Stonyfield, Califia, Simply Lemonade (only Simply OJ/Apple/Grapefruit/Cranberry 46-52 oz $3.50), Cedar's (only Sabra 15 oz BOGO $2.99), Just Bare, Back to Nature, Love Crunch, Chomps, Scoop Away, A&H laundry (only A&H deodorant), Cascade or Hello.",
+    "Flipp lead Publix Cascade $19.99 (12/16-12/22): Flipp detail says '47, 59, or 78-ct. tub' (pods), which the watchlist excludes. Rejected.",
+    "Flipp leads Publix Kerrygold '2 FOR $8' (8-oz box) and Natural Bliss BOGO (32-oz) confirmed; both match Southern Savers. Flipp shows Publix valid to 12/22 while Southern Savers titles the ad 12/16-12/24; used 12/24.",
+    "Flipp lead Kroger Kerrygold $3.99 confirmed: 'Kerrygold Butter 8 oz or French's Crispy Fried Onions 6 oz, Select Varieties', with card, 12/16-12/29 (sources.json says to 12/30; Flipp detail says 12/29).",
+    "Flipp lead Dollar General Arm & Hammer $8 (12/13-12/19): 'Liquid Laundry Detergent 74-105 Load / 96.2-105 oz or Power Paks 42 ct, Assorted'. Plus OxiClean Max not named; not recorded.",
+    "Flipp lead Walgreens A&H or OxiClean Laundry Care BOGO 50% off (12/20-12/26, myWalgreens): no price or variant; not recorded. Walgreens 12/13-12/19 A&H Liquid Laundry Care 96.2 oz $9.99: variant not named; not recorded.",
+    "Walgreens Simply Lemonade 2/$5 ($2.99 single) is 59 oz, not 52 oz (Southern Savers + Flipp, ends 12/19); rejected. 'Single-Serve Simply Lemonade or Juice' 2/$4 (12/13-12/19 and 12/20-12/26) is single-serve bottles, not 52 oz; rejected.",
+    "Walgreens 12/13-12/19: '$5 RR WYB (2) select Colgate, Hello or Tom's of Maine Dental Care, $4.50 to $6' - no Hello price or size printed; not recorded.",
+    "CVS 12/13-12/26: no Simply Lemonade, Arm & Hammer, OxiClean or Cascade deals. Blue Buffalo $10 ECB wyb $30 (incl. dry cat food 3 lb) - not my scope, no Tastefuls Sensitive price.",
+    "Publix 12/9 Stonyfield BOGO $7.85 ($3.92; Top 10 post says $1.42 with $0.75 mfr + $1.75 Ibotta) is only still valid today in Thu-Wed regions (ends 12/16); not re-recorded.",
+    "Next Costco savings book: web sources (WalletHacks 'Costco Coupon Book (Dec 21, 2026 - Jan 18, 2027)', Krazy Coupon Lady, Costco97 'January 2027') give dates 12/21/2026-1/18/2027. Slickdeals has 'Costco January 2027 Coupon Book.' (thread 20541252, posted 12/16, not expired) but it is only a link to costcoinsider.com with no page images and 0 comments, so the pages could not be read and no book file was drafted. Re-check that thread (or a new 'Costco Coupon Book - Dec 21 - Jan 18' post) tomorrow for attachments.",
+    "Jan 2027 book snippets (search results only, not read from the book): cover has Chobani 20g protein yogurt, Optimum Nutrition whey, Kirkland multivitamins; Dyson V10 $140 off; Kohler Haku sink $100 off; Michelin tires $80 off set of 4; KCL picks include Cascade Platinum Plus ActionPacs 82 ct $25.49 (pods, excluded from cascade-dish-detergent), Kirkland coffee pods 120 ct $39.99, Clorox wipes 85 ct x5 $18.99. No snippet mentioned Kerrygold, Kirkland mixed nuts, Chomps, Just Bare, Love Crunch, Scoop Away, Arm & Hammer, Hello or Blue Buffalo.",
+    "Texas Roadhouse: the 12/9 today-only $10 bonus per $50 (Slickdeals 20504997) is expired; the $5 per $30 online offer through 12/29 is still the live one. No other new Texas Roadhouse bonus found on Slickdeals or web search.",
+    "Starbucks: no holiday $5-per-$25 eGift bonus found yet for 2026 (last year's started 12/16 12am ET; none on Slickdeals or web search as of 12/16). Amazon $50 physical Starbucks card for $42.50 (Slickdeals 20530137, 12/14) is marked expired. Amex Offer $5 back on $25+ Starbucks eGift (targeted, 20509134) still live.",
+    "Costco eGift discounts on Slickdeals are for unwatched brands only (inKind One $100 for $64.99 posted 12/16 - inKind restaurant list not checked for Aleia/Amada/2nd American, nothing found in search; Amtrak, McCormick & Schmick's, Saltgrass, CPK, Morton's, Landry's, Jiffy Lube, Peet's 5x$20 for $75, Nintendo/PlayStation, Roblox). None for Texas Roadhouse, Starbucks, Aleia, Amada, 2nd American or NNH. No Slickdeals posts at all for Aleia, Amada, 2nd American or NNH.",
+    "Other restaurant bonuses seen (not on Caroline's list): Outback/Carrabba's two $10 bonus per $50, Qdoba $20 per $75, Texas de Brazil $25 per $100 thru 12/31, Cheesecake Factory $15 per $50, Potbelly $5 per $25; Papa Murphy's double bonus 12/11-12/13 expired.",
+    "No recent Slickdeals Costco posts for Kerrygold, Kirkland mixed nuts, Chomps, Just Bare, Love Crunch, Scoop Away, Arm & Hammer, Cascade, Hello, Blue Buffalo, decaf coffee/espresso or 62% chocolate. Costco San Francisco Bay Holiday Signature Blend whole bean 2 lb $9.99 (12/10, TX/OK/LA/AR only, YMMV) is not decaf.",
+    "Slickdeals grocery leads that don't match: Amazon A&H Plus OxiClean Ultra Stain Fighters 158.6 oz $7.35 S&S (20529543; not Max, and coupon reportedly vanishing), A&H Clean Burst 110 oz $4.66, A&H Free & Clear 140/170 oz, A&H Power Sheets; Cascade Free & Clear pods 47 ct $9.96 (pods excluded); Blue Buffalo Tastefuls wet Chicken Tender Morsels 24 ct $19.34 and Wilderness Indoor dry 15 lb $29.38 (not Sensitive Stomach dry); Hello Kids 3-pack (kids excluded); Amazon Fresh extra 50% off household (location-limited, no watched items named); Walgreens/Amazon Grocery mixed nuts (not Kirkland).",
+    "No recent Slickdeals posts for Kerrygold, Stonyfield, Califia, Natural Bliss, Simply Lemonade, Cedar's hommus, Just Bare, Simple Truth PB, Smash Kitchen chips, Back to Nature, Love Crunch/Nature's Path, 365 coffee/yogurt, Chomps Original, Scoop Away Complete Performance, FitcamX.",
+    "Target read 12/16: all grocery prices unchanged from 12/15. Only Kerrygold 8 oz on sale ($4.49, reg $4.99) and Simply 52 oz 2 for $5; Cascade B1G1 25% off select dish care still on; Hello only $5 GC w/ $30 beauty/personal care; A&H Max Force is Sparkling Clean 75 oz $9.19 (no Fresh Max at Target).",
+    "Blue Buffalo Tastefuls Sensitive Stomach (new item): Target 5 lb $20.99 ($4.20/lb), 15 lb $46.99 ($3.13/lb); Walmart (snippet) 5 lb $20.98, 7 lb $28.98, 15 lb $46.90 (one snippet $39.86 sale, unconfirmed); Chewy (snippet) 5 lb $20.98. Target shows no 3 lb Sensitive Stomach bag (3 lb Tastefuls Chicken & Brown Rice $14.99 is the regular adult formula, not Sensitive Stomach). No promos besides 5% Target Circle Card. Walmart snippet '5 lb 3-pack $9.98' looks like an error; ignored. No PetSmart/Petco prices in snippets.",
+    "Target: Stonyfield only Probiotic Vanilla WHOLE MILK 32 oz ($5.89), not lowfat. No Cedar's hommus (only tzatziki 12 oz $4.99). Scoop Away: only Multi-Cat Scented 25 lb $53.60 (recommendation carousel, 1 rating), no Complete Performance. Just Bare: no Lightly Breaded Chunks (Bites/Strips/Fillets 24 oz $10.99, Family Pack Bites 36 oz $14.99, Wings 19.2 oz on sale $9.99 from $10.99). Smash Kitchen not on Target's first results page.",
+    "Walmart snippets not recorded: Scoop Away Complete Performance Scented 42 lb shows conflicting $32.99 ($0.785/lb) and $19.94 (carousel, ~3.1 cents/oz) prices; Stonyfield lowfat vanilla 32 oz listing has no price ($5.17 is plain whole milk); Natural Bliss Sweet Cream 32 oz listing has no price (other NB 32 oz flavors $4.98); Back to Nature Classic Round 6.5 oz only 2-pack $18.00; Chomps Original only multipacks (4-pk $9.92, 12-pk $26.99-$32.99, 24-ct $53.88-$55.99, marketplace-looking); A&H Plus OxiClean MAX only 250 fl oz $37.15 (scent not stated, $0.149/oz); Walmart has no Cedar's organic hommus (only 8 oz non-organic) and no Just Bare Lightly Breaded Chunks (Bites 1.5 lb $10.56, Strips 1.5 lb).",
+    "Target shipping slipped: on 12/16 most Target search listings (books, coffee, Little Seed Farm, Zink) say 'Shipping arrives Mon, Dec 21' (12/15 said Sun Dec 20 / Sat Dec 19). The decaf-espresso search page still showed 'Sun, Dec 20' for the same coffees, so it varies; standard shipping is no longer reliably by 12/20. Consider order pickup/drive up or same-day delivery for Target gifts.",
+    "Target books: new 'Buy 1, get 1 50% off select books' deal on both Seed to Bloom ($23.71) and Treasures in the Dark ($13.88) pages; together $37.59 -> about $30.65 if both are in the promo.",
+    "FitcamX: Walmart $170.10 snippet (64GB, front-only P6000) unchanged, still $10.10 above $160 target; no lower price found. Newegg P6000 listing is the 4K front + 1080P rear 128GB bundle (doesn't count), page 403. Only Slickdeals FitcamX post is the expired Jul 2024 Amazon 20% off. Amazon 503. fitcamx.com: $189 new in stock, refurb $109 sold out.",
+    "Duluth Heirloom Gardening Bib Overalls 16760 (snippets, undated, not recorded): $99.50 list, '25% off applied' $74.62, $62.65, clearance $43.99 (from $89.50) in some colors. Roasted Clove/Brick size M availability unconfirmed.",
+    "rhode: no Sephora GWP or discount found for Dec 2026. Sephora Beauty Insider sale ended 12/13. Holiday sets unchanged: Pocket Pair Lip + Cheek $38 (Sephora only, saves ~16%), Sugarmint Trio $58.",
+    "Kline Honey Bee Farm candle dipping rack carousel: no listing or price in search results again.",
+    "Hobonichi Techo 2027 Original A6 English: $39 at Dromgoole's (sold out) and Boston General Store (stock unknown) per snippets; low stock — flag. No hobonichi.com/JetPens/Amazon price.",
+    "Canon ZINK 100-sheet 2x3 (6135C001) snippets, undated, not recorded: Best Buy $49.99 (was $59.99), Unique Photo $49 (was $59), Staples $41.39 (10x10 carton), Adorama $59, Precision Camera $59.99. Target only has 20-sheet $11.99; Walmart only shows the Canon 50-sheet pack (no price).",
+    "Hair dryer brush B0971Q5X3G and workout bands B07DWSPQQY/B08DLXZKF7: no price found (Amazon 503; search doesn't surface these ASINs).",
+    "Decaf espresso whole bean: none at Target. Walmart snippets (undated, not recorded): Lavazza Dek Espresso Decaf whole bean 17.6 oz $23.50 / $24.00, another listing $36.99, 2-pack $40.",
+    "Little Seed Farm: no sitewide code found; undated banner 'Save 20% on Skincare, free shipping $40+' (not deodorant). Holiday Deodorant Starter Kit $21.99 (no discount).",
+    "Flower supplies: no current codes found for Oh Flora Store, Camilia Supply or The Floral Society (Floral Society GARDENISTA20 expired 10/30).",
+    "62% dark chocolate: Target search HTTP 500 again; Flipp leads (Callebaut 811, HU bar at Ingles $3.98, Costco Milano/Mint Stacks/Utah Truffles) don't state 62% cacao.",
+    "Target standard shipping now mostly shows 'arrives Mon, Dec 21' (one page still Dec 20): gifts ordered for shipping may miss the Dec 20 cutoff; use pickup or same-day.",
+    "Next Costco savings book: Dec 21, 2026 - Jan 18, 2027 per search snippets; Slickdeals 'Costco January 2027 Coupon Book' (20541252) posted 12/16 but has no page images yet. Snippets mention Cascade Platinum Plus ActionPacs 82 ct (pods, excluded). Keep looking for the pages."
+  ],
+  "gaps": [
+    "Southern Savers Kroger and Publix unadvertised-deals posts for 12/16+ not posted yet (404s; they post Thursdays). Recheck 12/17.",
+    "Southern Savers Walgreens 12/20+ ad not posted yet (preview posts Thursdays).",
+    "flipp.com does not resolve in this session (WebFetch ENOTFOUND) - needs allowlisting; Flipp item details were read via backflipp.wishabi.com instead.",
+    "Southern Savers CVS and Walgreens posts are ~100k characters; read in two passes, but the summarizer may miss lines. The $6/2 digital coupon mentioned yesterday for the CVS Hello group was not seen today.",
+    "Costco Jan 2027 savings book (12/21-1/18): Slickdeals thread has no page images; wallethacks.com fails DNS (outside the session's allowed network domains - needs allowlisting); Costco97/Krazy Coupon Lady/CostcoInsider not reachable. Book not read; no costco-book.json draft.",
+    "amazon.com still blocked: WebFetch HTTP 503 on search. No Amazon prices.",
+    "Walmart product page for the Hello deal not read (Walmart blocks fetching); Walmart Cash mechanism unverified.",
+    "walmart.com not fetched (snippets only, undated).",
+    "chewy.com, petsmart.com and petco.com fail DNS (outside the session's allowed network domains) - need allowlisting; Chewy price from search snippet only, no PetSmart/Petco prices.",
+    "Target: no Stonyfield lowfat vanilla 32 oz, Cedar's hommus, Scoop Away Complete Performance, Just Bare Chunks or Smash Kitchen chips. Target 10 lb Blue Buffalo Sensitive Stomach price not shown.",
+    "DNS-blocked (need allowlisting): duluthtrading.com, bookshop.org, thriftbooks.com, barnesandnoble.com, 1101.com (Hobonichi), jetpens.com, usa.canon.com, littleseedfarm.com; sephora.com known blocked (not retried).",
+    "amazon.com 503 (FitcamX search); bestbuy.com 503 (Zink 100); newegg.com 403.",
+    "walmart.com not fetched (snippets only, undated).",
+    "Target 62% chocolate search HTTP 500.",
+    "No price for Duluth overalls, rhode, Kline candle rack, Hobonichi, flower supplies, Zink 100, hair dryer brush, workout bands, decaf espresso, 62% chocolate; no B&N/Bookshop/ThriftBooks/Amazon book prices."
+  ]
+}
