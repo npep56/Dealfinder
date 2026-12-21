@@ -1,0 +1,25 @@
+{
+  "book": "Costco savings book",
+  "valid_from": "2026-12-21",
+  "valid_to": "2027-01-18",
+  "source": "https://www.costco.com/warehouse-coupon-offers.html",
+  "read_on": "2026-12-21",
+  "coverage": "complete: costco.com warehouse savings page (printed 'Valid 12/21/26 - 1/18/27'), read in full from Apparel to Pharmacy plus the terms footer, about 210 offers. No Slickdeals page images (thread 20541252 has only a logo).",
+  "matches": [],
+  "not_found": [
+    "kerrygold-butter", "kirkland-mixed-nuts", "just-bare-chunks", "chomps-original", "love-crunch-granola",
+    "scoop-away-litter", "arm-hammer-oxiclean-max", "cascade-dish-detergent", "hello-toothpaste",
+    "blue-buffalo-tastefuls-sensitive", "caroline-decaf-whole-bean", "caroline-decaf-espresso",
+    "caroline-dark-chocolate-62", "caroline-gift-cards"
+  ],
+  "near_misses": [
+    "Cascade Platinum Plus Dishwasher Detergent Pacs 82 ct, item 2727590, $5 off, limit 2, warehouse & online (pacs are excluded: watchlist wants liquid, gel or powder).",
+    "Blue Buffalo Life Protection Adult Chicken & Brown Rice DOG food 38 lb, item 1344105, $15 off, warehouse only (not Tastefuls cat food).",
+    "Colgate Total Advanced Whitening 5/6.4 oz, item 1285702, $5 off (not Hello).",
+    "JOJO's Dark Chocolate Pistachio Almond Cranberry Bites 14.4 oz, $3 off (not a 62% bar).",
+    "Starbucks Pike Place ground 32 oz, $6 off; Kirkland Organic K-Cups 120 ct, $8 off (neither decaf whole bean).",
+    "Purely Elizabeth Original granola 34 oz $3 off (not Love Crunch); Greenridge Naturals beef sticks $5 off (not Chomps).",
+    "Tide Liquid 170 fl oz $5 off, Gain + OXI 170 fl oz $4 off, Tide + Ultra OXI powder 225 oz $6 off (no Arm & Hammer).",
+    "No gift cards in the book."
+  ]
+}
