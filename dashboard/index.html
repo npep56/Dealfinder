@@ -1,0 +1,594 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  /* Deal Watch: a sunny coupon on top, price tags for today's deals, then the list, history and log. */
+  .dw {
+    --dw-ink: #241a10;
+    --dw-sunny: #ffd23f;
+    --dw-mint: #10c58a;
+    --dw-sun: #ffc21a;
+    --dw-coral: #d9381e;
+    --dw-sky: #2f9bff;
+    --dw-mint-t: color-mix(in srgb, var(--dw-mint) 18%, var(--color-panel));
+    --dw-sun-t: color-mix(in srgb, var(--dw-sun) 24%, var(--color-panel));
+    --dw-sky-t: color-mix(in srgb, var(--dw-sky) 14%, var(--color-panel));
+    --dw-hot: color-mix(in srgb, var(--dw-coral) 78%, var(--color-fg));
+    --dw-line: color-mix(in srgb, var(--color-fg) 12%, transparent);
+    --dw-round: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    font-family: var(--font-anthropic-sans);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--color-fg);
+  }
+  .dw *, .dw *::before { box-sizing: border-box; min-width: 0; }
+  .dw :is(button, a, summary, select, tr):focus-visible { outline: 3px solid var(--dw-sky); outline-offset: 2px; }
+  .dw-muted { color: var(--color-fg-muted); }
+  .dw-small { font-size: 0.82rem; }
+  .dw-h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+  .dw-sub { margin: 0.25rem 0 0; color: var(--color-fg-muted); font-size: 0.85rem; max-width: 62ch; }
+  .dw-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; scroll-margin-top: 1rem; }
+  .dw-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 1.5rem; }
+
+  /* Coupon: the same sunny yellow with dark ink in both themes */
+  .dw-coupon { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); border-radius: 22px; background: var(--dw-sunny); color: var(--dw-ink); position: relative; }
+  .dw-coupon > div { padding: clamp(1.25rem, 3vw, 2.1rem); }
+  .dw-stub { background: #ff9f5a; border-radius: 0 22px 22px 0; border-left: 3px dashed var(--color-bg); position: relative; }
+  .dw-stub::before, .dw-stub::after { content: ""; position: absolute; left: -0.85rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-bg); }
+  .dw-stub::before { top: -0.8rem; }
+  .dw-stub::after { bottom: -0.8rem; }
+  .dw-title { font-size: clamp(2.5rem, 7vw, 4.2rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95; margin: 0; }
+  .dw-take { margin: 0.9rem 0 0; font-size: 1.05rem; line-height: 1.45; max-width: 52ch; text-wrap: pretty; }
+  .dw-when { margin: 0.9rem 0 0; font-size: 0.85rem; }
+  .dw-when b, .dw-stub b { font-weight: 700; }
+  .dw-stub h2 { font-size: 1.15rem; font-weight: 750; letter-spacing: -0.01em; margin: 0; }
+  .dw-ending { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+  .dw-ending li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; line-height: 1.3; }
+  .dw-ending span { font-size: 0.85rem; }
+
+  /* Status counts, which also filter the list */
+  .dw-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+  .dw-count { font: inherit; text-align: left; color: inherit; cursor: pointer; border: 2px solid transparent; border-radius: 14px; padding: 0.7rem 0.95rem; display: flex; align-items: baseline; gap: 0.55rem; background: var(--color-panel); }
+  .dw-count b { font-size: 1.7rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .dw-count.is-deal { background: var(--dw-mint-t); }
+  .dw-count.is-close { background: var(--dw-sun-t); }
+  .dw-count.is-watch { background: var(--dw-sky-t); }
+  .dw-count.is-none { border-color: var(--dw-line); }
+  .dw-count:hover, .dw-count[aria-pressed="true"] { border-color: var(--color-fg); }
+
+  /* Price tags */
+  .dw-tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9rem; }
+  .dw-tag { border-radius: var(--dw-round); padding: 1.1rem 1.2rem; background: var(--dw-mint-t); display: flex; flex-direction: column; gap: 0.3rem; }
+  .dw-tag.is-close { background: var(--dw-sun-t); }
+  .dw-tag-top { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
+  .dw-name { font-weight: 650; line-height: 1.25; }
+  .dw-off { flex: none; padding: 0.22rem 0.6rem; border-radius: 999px; background: var(--dw-coral); color: #fff; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+  .dw-tag.is-close .dw-off { background: var(--dw-ink); }
+  .dw-pay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
+  .dw-pay b { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; }
+  .dw-pay s { color: var(--color-fg-muted); }
+  .dw-how { font-size: 0.85rem; padding: 0.45rem 0.65rem; border-radius: 10px; border: 1.5px dashed color-mix(in srgb, var(--color-fg) 35%, transparent); margin-top: 0.3rem; overflow-wrap: anywhere; }
+  .dw-ends { font-size: 0.85rem; }
+  .dw-ends.is-soon { color: var(--dw-hot); font-weight: 650; }
+  .dw-tag-foot { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; }
+  .dw-tag details { flex: 1; }
+  .dw-tag summary { cursor: pointer; color: var(--color-fg-muted); padding: 0.4rem 0; }
+  .dw-tag details p { margin: 0.2rem 0 0; line-height: 1.4; overflow-wrap: anywhere; }
+  .dw-go { flex: none; padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); text-decoration: none; font-weight: 600; }
+  .dw-go:hover { background: var(--dw-coral); color: #fff; }
+  .dw-empty { margin: 0; padding: 1.2rem; border-radius: var(--dw-round); border: 2px dashed var(--dw-line); color: var(--color-fg-muted); }
+
+  /* Panels, filters, list */
+  .dw-panel { background: var(--color-panel); border: 1px solid var(--dw-line); border-radius: var(--dw-round); padding: clamp(1rem, 2.2vw, 1.5rem); }
+  .dw-filters { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .dw-filter { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.5rem 0.95rem; border-radius: 999px; border: 0; background: color-mix(in srgb, var(--color-fg) 7%, transparent); color: inherit; cursor: pointer; }
+  .dw-filter:hover { background: color-mix(in srgb, var(--color-fg) 13%, transparent); }
+  .dw-filter[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+  .dw-list { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .dw-list th { text-align: left; font-size: 0.8rem; font-weight: 600; color: var(--color-fg-muted); padding: 0 0.6rem 0.5rem; white-space: nowrap; }
+  .dw-list td { padding: 0.65rem 0.6rem; border-top: 1px solid var(--dw-line); vertical-align: middle; }
+  .dw-list :is(th, td):first-child { padding-left: 0.4rem; }
+  .dw-list :is(th, td):last-child { padding-right: 0; text-align: right; }
+  .dw-list .num { text-align: right; white-space: nowrap; }
+  .dw-list tbody tr { cursor: pointer; }
+  .dw-list tbody tr:hover { background: color-mix(in srgb, var(--dw-sun) 10%, transparent); }
+  .dw-list tbody tr.is-picked { background: color-mix(in srgb, var(--dw-sun) 20%, transparent); }
+  .dw-pill { display: inline-block; padding: 0.18rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; background: var(--dw-sky-t); }
+  .dw-pill.is-deal { background: color-mix(in srgb, var(--dw-mint) 34%, var(--color-panel)); }
+  .dw-pill.is-close { background: color-mix(in srgb, var(--dw-sun) 42%, var(--color-panel)); }
+  .dw-pill.is-none { background: transparent; color: var(--color-fg-muted); box-shadow: inset 0 0 0 1px var(--dw-line); }
+  .dw-x { font: inherit; font-size: 0.82rem; font-weight: 600; min-width: 6rem; padding: 0.42rem 0.7rem; border-radius: 999px; border: 1px solid var(--dw-line); background: transparent; color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+  .dw-x:hover { color: var(--color-fg); border-color: var(--color-fg); }
+  .dw-x.is-armed { color: #fff; background: var(--dw-coral); border-color: transparent; }
+  .dw-unsaved { color: var(--dw-hot); font-weight: 600; }
+
+  /* History chart */
+  .dw-pick { max-width: 100%; }
+  .dw-facts { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin: 1rem 0; }
+  .dw-facts div { display: grid; }
+  .dw-facts dt { font-size: 0.82rem; color: var(--color-fg-muted); }
+  .dw-facts dd { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .dw-chart { position: relative; min-height: 280px; }
+  .dw-chart svg { display: block; width: 100%; }
+  .dw-chart svg text { font-size: 12px; fill: var(--color-fg-muted); }
+  .dw-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .dw-fade { opacity: 0.15; }
+  .dw-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: 10px; box-shadow: var(--cds-shadow-popover); padding: 0.4rem 0.6rem; font-size: 0.82rem; z-index: 2; max-width: 16rem; }
+  .dw-stores { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.75rem; }
+  .dw-store { font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.45em; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--dw-line); background: transparent; color: inherit; cursor: pointer; }
+  .dw-store[aria-pressed="true"] { border-color: var(--color-fg); }
+  .dw-store i { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+
+  /* Log, removed items, rules */
+  .dw-log { display: grid; }
+  .dw-log details { border-top: 1px solid var(--dw-line); }
+  .dw-log details:first-child { border-top: 0; }
+  .dw-log summary { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: 0.2rem 0.9rem; align-items: baseline; padding: 0.7rem 0.4rem; cursor: pointer; list-style: none; }
+  .dw-log summary::-webkit-details-marker { display: none; }
+  .dw-log summary:hover, .dw-log details[open] summary { background: color-mix(in srgb, var(--dw-sun) 12%, transparent); }
+  .dw-log-day { font-weight: 650; }
+  .dw-log details[open] .dw-log-line { white-space: normal; }
+  .dw-log-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dw-log-body { padding: 0.4rem 0.4rem 1.1rem 5.5rem; font-size: 0.87rem; }
+  .dw-log-body h4 { margin: 0.6rem 0 0.2rem; font-size: 0.87rem; }
+  .dw-log-body ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; max-width: 80ch; overflow-wrap: anywhere; }
+  .dw-fold { border-radius: var(--dw-round); background: var(--dw-sky-t); padding: 0.3rem 1.2rem; font-size: 0.9rem; }
+  .dw-fold > summary { cursor: pointer; font-weight: 650; padding: 0.7rem 0; }
+  .dw-removed { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.6rem; }
+  .dw-removed li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .dw-removed .dw-x { flex: none; }
+  .dw-fold dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.6rem 1.5rem; margin: 0.4rem 0 1rem; max-width: 85ch; }
+  .dw-fold dt { font-weight: 650; }
+  .dw-fold dd { margin: 0; }
+  .dw-folds { display: grid; gap: 0.7rem; }
+
+  [data-dash-source-state=refreshing] { opacity: .6; }
+  @media (pointer: coarse) {
+    .dw :is(.dw-filter, .dw-x, .dw-store, .dw-go, .dw-pick) { min-height: 2.75rem; }
+    .dw-go { display: inline-flex; align-items: center; }
+    .dw-tag summary { padding: 0.7rem 0; }
+  }
+  @media (max-width: 720px) {
+    .dw-coupon { grid-template-columns: minmax(0, 1fr); }
+    .dw-stub { border-left: 0; border-top: 3px dashed var(--color-bg); border-radius: 0 0 22px 22px; }
+    .dw-stub::before { top: -0.95rem; left: -0.8rem; }
+    .dw-stub::after { top: -0.95rem; left: auto; right: -0.8rem; bottom: auto; }
+    .dw-counts { gap: 0.4rem; }
+    .dw-count { flex-direction: column; gap: 0.25rem; padding: 0.65rem 0.6rem; font-size: 0.8rem; line-height: 1.2; }
+    /* Each list row becomes a small card: name and price, then status and store, then Remove */
+    .dw-list thead { display: none; }
+    .dw-list, .dw-list tbody { display: block; }
+    .dw-list tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.9rem; padding: 0.8rem 0.3rem; border-top: 1px solid var(--dw-line); align-items: center; }
+    .dw-list td, .dw-list td:first-child { display: block; padding: 0; border: 0; }
+    .dw-list td.c-price { grid-area: 1 / 2; align-self: start; }
+    .dw-list td.c-name { grid-area: 1 / 1; }
+    .dw-list td.c-where { grid-area: 2 / 1; }
+    .dw-list td.c-act { grid-area: 2 / 2; }
+    .dw-list td.c-wide { display: none; }
+    .dw-log summary { grid-template-columns: 3.6rem minmax(0, 1fr); }
+    .dw-log-line { grid-column: 1 / -1; grid-row: 2; }
+    .dw-log-n { text-align: right; }
+    .dw-log-body { padding-left: 0.4rem; }
+    .dw-fold dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+    .dw-fold dd { margin-bottom: 0.6rem; }
+  }
+</style>
+
+<div class="dw">
+  <header class="dw-coupon" id="top">
+    <div>
+      <h1 class="dw-title">Deal Watch</h1>
+      <p class="dw-take" data-draw="headline" data-source="runs" data-field="headline" data-row="0">—</p>
+      <p class="dw-when">Scanned <b data-draw="lastscan" data-source="runs" data-field="date" data-row="0">—</b>, with <b data-draw="checked" data-source="runs" data-field="prices_checked" data-row="0">—</b> prices checked. Next scan at 8:44am ET.</p>
+    </div>
+    <div class="dw-stub" id="ending">
+      <h2>Ending soon</h2>
+      <ul class="dw-ending" data-draw="ending" data-source="items"></ul>
+      <p class="dw-when dw-no-ending" hidden>None of today's deals has an end date.</p>
+    </div>
+  </header>
+
+  <section class="dw-counts" id="status" aria-label="Filter the watchlist by status">
+    <button class="dw-count is-deal" data-status="Deal" aria-pressed="false"><b data-draw="n-deal" data-source="status_counts" data-field="n" data-where="status=Deal">—</b> Deals</button>
+    <button class="dw-count is-close" data-status="Close" aria-pressed="false"><b data-draw="n-close" data-source="status_counts" data-field="n" data-where="status=Close">—</b> Close</button>
+    <button class="dw-count is-watch" data-status="Watching" aria-pressed="false"><b data-draw="n-watch" data-source="status_counts" data-field="n" data-where="status=Watching">—</b> Watching</button>
+    <button class="dw-count is-none" data-status="No price yet" aria-pressed="false"><b data-draw="n-none" data-source="status_counts" data-field="n" data-where="status=No price yet">—</b> No price</button>
+  </section>
+
+  <section class="dw-section" id="deals">
+    <div>
+      <h2 class="dw-h2">Today's deals</h2>
+      <p class="dw-sub">Green tags are deals. Yellow tags are close, but not there yet.</p>
+    </div>
+    <div class="dw-tags" data-draw="tags" data-source="items"></div>
+    <p class="dw-empty dw-no-deals" hidden>Nothing is at or near your targets right now. The scan checks again every morning.</p>
+  </section>
+
+  <section class="dw-section" id="watchlist">
+    <div class="dw-head">
+      <div>
+        <h2 class="dw-h2">Watchlist</h2>
+        <p class="dw-sub">The best current price for each item. Tap a row to see its price history.</p>
+      </div>
+      <div class="dw-filters" role="group" aria-label="Show">
+        <button class="dw-filter" data-kind="" aria-pressed="true">All</button>
+        <button class="dw-filter" data-kind="Grocery" aria-pressed="false">Groceries</button>
+        <button class="dw-filter" data-kind="Want" aria-pressed="false">Wants</button>
+        <button class="dw-filter" data-kind="Gift" aria-pressed="false">Gifts</button>
+      </div>
+    </div>
+    <div class="dw-panel">
+      <table class="dw-list" data-source="items" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="name">Item</th>
+            <th data-field="store">Status and store</th>
+            <th data-field="price" class="num">Best price</th>
+            <th data-field="usual_price" class="num">Usual</th>
+            <th data-field="lowest_unit_price" class="num">Lowest seen</th>
+            <th aria-label="Remove"></th>
+          </tr>
+        </thead>
+        <tbody data-draw="list"></tbody>
+      </table>
+      <p class="dw-empty dw-no-rows" hidden>No items match these filters.</p>
+      <p class="dw-unsaved" hidden>That change wasn't saved. Try again.</p>
+    </div>
+  </section>
+
+  <section class="dw-section" id="history">
+    <div class="dw-head">
+      <div>
+        <h2 class="dw-h2">Price history</h2>
+        <p class="dw-sub">The best price at each store, scan by scan. The dashed line is your target or the usual price.</p>
+      </div>
+      <select class="dash-select dw-pick" data-draw="itempick" data-source="items" aria-label="Item"></select>
+    </div>
+    <div class="dw-panel">
+      <dl class="dw-facts" data-draw="facts" data-source="items"></dl>
+      <div class="dw-chart" data-draw="chart" data-source="history items"></div>
+    </div>
+  </section>
+
+  <section class="dw-section" id="log">
+    <div>
+      <h2 class="dw-h2">Scan log</h2>
+      <p class="dw-sub">The last 14 scans. Open one for what it noticed and what it couldn't read.</p>
+    </div>
+    <div class="dw-panel dw-log" data-draw="log" data-source="runs"></div>
+  </section>
+
+  <div class="dw-folds">
+    <details class="dw-fold" id="removed">
+      <summary>Removed items</summary>
+      <p class="dw-sub">The daily scan skips these. Restore puts one back, and the next scan checks its price again.</p>
+      <ul class="dw-removed" data-draw="removedlist" data-source="removed"></ul>
+    </details>
+    <details class="dw-fold" id="rules">
+      <summary>How deals are judged</summary>
+      <dl>
+        <dt>Wants and gifts</dt><dd>A deal is at or under your target price, and close is within <span data-draw="rule-wclose">—</span> of it. With no target, any real sale below the regular price is a deal.</dd>
+        <dt>Groceries</dt><dd>Compared per ounce, pound or piece. A deal is at least <span data-draw="rule-gdeal">—</span> below the usual price, and close is at least <span data-draw="rule-gclose">—</span> below.</dd>
+        <dt>Usual price</dt><dd>The price you gave for the item, or else the regular price on the shelf.</dd>
+        <dt>When a deal drops off</dt><dd>When its end date passes, or when scans haven't seen it for 3 days.</dd>
+        <dt>Sources</dt><dd>Kroger and Whole Foods prices, store product pages, weekly ads, the Costco savings book and real Slickdeals posts. Walmart prices come from search results, so check them before a trip.</dd>
+      </dl>
+    </details>
+  </div>
+</div>
+
+<script>
+  // Shared by the scripts below, on window.dw: each script runs in its own scope.
+  const RULES = { wantClose: 0.10, groceryDeal: 0.15, groceryClose: 0.05 };  // watchlist.json settings
+  const DAY = 864e5;
+  const money = (v) => v == null ? '' : '$' + d3.format(v >= 1000 ? ',.0f' : ',.2f')(v);
+  const perUnit = (v, unit) => v == null ? '' : unit === 'item' ? money(v) : '$' + d3.format(v < 1 ? '.3f' : '.2f')(v) + '/' + unit;
+  const utc = (s) => new Date(s + 'T00:00:00Z');
+  const day = (s) => s ? d3.utcFormat('%b %-d')(utc(s)) : '';
+  const pct = d3.format('.0%');
+  const isDeal = (r) => r.status === 'Deal' || r.status === 'Close';
+  const STATUS_CLASS = { Deal: 'is-deal', Close: 'is-close', 'No price yet': 'is-none' };
+  const statusClass = (s) => STATUS_CLASS[s] || '';
+  const mk = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids.filter((k) => k != null && k !== '')); return n; };
+  const each = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+
+  // End dates in words, counted from the reader's own day.
+  const daysLeft = (s) => { const n = new Date(); return Math.round((utc(s) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / DAY); };
+  const endsIn = (s) => { const n = daysLeft(s); return n < 0 ? 'Ended ' + day(s) : n === 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : 'Ends ' + day(s); };
+
+  // The items on show: all but the ones taken off with Remove.
+  const removedIds = () => { const r = dash.data('removed'); return new Set(r.status === 'ok' ? r.data.map((d) => d.item) : []); };
+  const shown = () => { const items = dash.data('items'), gone = removedIds(); return items.status === 'ok' ? items.data.filter((r) => !gone.has(r.id)) : null; };
+  const picked = () => { const rows = (shown() || []).filter((r) => r.observations > 0), id = dash.params().item; return rows.find((r) => r.id === id) || rows[0] || null; };
+
+  async function setRemoved(item, on) {
+    let saved = true;
+    try {
+      const db = await claude.use('db');
+      const ref = db.doc('data/watch/removed/' + item.id.replace(/[^A-Za-z0-9_\-.~:@+]/g, '_'));
+      if (on) await ref.set({ item: item.id, name: item.name, variant: item.variant || '', removed_on: d3.timeFormat('%Y-%m-%d')(new Date()) });
+      else await ref.delete();
+    } catch (e) {
+      saved = false;
+      // Thrown later so the dashboard's error log records why, without stopping the page.
+      setTimeout(() => { throw new Error('Remove/Restore save failed: ' + (e && e.message || e)); });
+    }
+    each('.dw-unsaved', (p) => { p.hidden = saved; });
+    if (saved) { try { dash.refresh('removed'); } catch {} }
+    return saved;
+  }
+  window.dw = { DAY, money, perUnit, utc, day, pct, isDeal, statusClass, mk, each, daysLeft, endsIn, shown, picked, setRemoved };
+
+  dash.calc('status_counts', {
+    title: 'Items by status',
+    description: 'How many watched items are in each status, leaving out items you removed.',
+    inputs: ['items', 'removed'],
+    fn: (items, removed) => {
+      const gone = new Set(removed.map((d) => d.item));
+      const live = items.filter((r) => !gone.has(r.id));
+      return ['Deal', 'Close', 'Watching', 'No price yet'].map((status) => ({ status, n: live.filter((r) => r.status === status).length }));
+    },
+  });
+
+  // Filters: a kind (Groceries, Wants, Gifts) and a status, which a second tap clears.
+  each('.dw-filter', (b) => b.addEventListener('click', () => dash.setParams({ kind: b.dataset.kind || null })));
+  each('.dw-count', (b) => b.addEventListener('click', () => {
+    const on = dash.params().status === b.dataset.status;
+    dash.setParams({ status: on ? null : b.dataset.status });
+    if (!on) each('#watchlist', (s) => s.scrollIntoView({ block: 'start' }));
+  }));
+
+  dash.onData(() => {
+    const { kind, status } = dash.params(), rows = shown();
+    each('.dw-filter', (b) => b.setAttribute('aria-pressed', String(b.dataset.kind === (kind || ''))));
+    each('.dw-count', (b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
+    each('.dw-no-deals', (p) => { p.hidden = !rows || rows.some(isDeal); });
+    each('.dw-no-ending', (p) => { p.hidden = !rows || rows.some((r) => r.status === 'Deal' && r.ends && daysLeft(r.ends) >= 0); });
+    each('.dw-no-rows', (p) => { p.hidden = !rows || rows.some((r) => (!kind || r.kind === kind) && (!status || r.status === status)); });
+  });
+
+  const firstRun = (field, fmt = String) => (el) => {
+    const r = dash.data('runs');
+    el.textContent = r.status === 'ok' && r.data.length ? fmt(r.data[0][field]) : '—';
+  };
+  dash.draw('headline', firstRun('headline'));
+  dash.draw('lastscan', firstRun('date', day));
+  dash.draw('checked', firstRun('prices_checked'));
+
+  Object.entries({ 'n-deal': 'Deal', 'n-close': 'Close', 'n-watch': 'Watching', 'n-none': 'No price yet' }).forEach(([name, status]) =>
+    dash.draw(name, (el) => {
+      const c = dash.data('status_counts'), row = c.status === 'ok' && c.data.find((r) => r.status === status);
+      el.textContent = row ? String(row.n) : '—';
+    }));
+
+  Object.entries({ 'rule-wclose': 'wantClose', 'rule-gdeal': 'groceryDeal', 'rule-gclose': 'groceryClose' }).forEach(([name, rule]) =>
+    dash.draw(name, (el) => { el.textContent = pct(RULES[rule]); }));
+</script>
+
+<script>
+  const { money, perUnit, day, pct, isDeal, statusClass, mk, each, daysLeft, endsIn, shown, picked, setRemoved } = window.dw;
+  const unitPrice = (r) => r.unit === 'item' ? '' : perUnit(r.unit_price, r.unit);
+
+  // Coupon stub: the deals that run out first.
+  dash.draw('ending', (ul) => {
+    const rows = (shown() || []).filter((r) => r.status === 'Deal' && r.ends && daysLeft(r.ends) >= 0)
+      .sort((a, b) => d3.ascending(a.ends, b.ends)).slice(0, 4);
+    ul.replaceChildren(...rows.map((r) => mk('li', '', mk('b', '', r.name), mk('b', '', money(r.price)), mk('span', '', `${endsIn(r.ends)} at ${r.store}`))));
+  });
+
+  // Price tags. Details someone opened stay open when the data redraws.
+  dash.draw('tags', (el) => {
+    const rows = shown();
+    const open = new Set([...el.querySelectorAll('details[open]')].map((d) => d.closest('article').dataset.key));
+    if (!rows) { el.textContent = '—'; return; }
+    el.replaceChildren(...rows.filter(isDeal).map((r) => {
+      const card = mk('article', 'dw-tag ' + statusClass(r.status),
+        mk('div', 'dw-tag-top', mk('span', 'dw-name', r.name), r.pct_off > 0 ? mk('span', 'dw-off', pct(r.pct_off) + ' off') : ''),
+        mk('div', 'dw-pay', mk('b', '', money(r.price)), r.usual_price > r.price ? mk('s', '', money(r.usual_price)) : ''),
+        mk('span', '', [`At ${r.store}`, unitPrice(r), r.target != null ? `your target is ${money(r.target)}` : ''].filter(Boolean).join(', ')));
+      card.dataset.key = r.id;
+      if (r.code) card.append(mk('span', 'dw-how', r.code));
+      if (r.final_sale) card.append(mk('span', 'dw-ends is-soon', 'Final sale'));
+      if (r.ends) card.append(mk('span', 'dw-ends' + (daysLeft(r.ends) <= 2 ? ' is-soon' : ''), endsIn(r.ends)));
+      const details = mk('details', '', mk('summary', '', 'Details'),
+        mk('p', 'dw-muted', [r.variant, r.note, `Seen ${day(r.last_seen)}.`].filter(Boolean).map((s) => /[.!?)]$/.test(s) ? s : s + '.').join(' ')));
+      details.open = open.has(r.id);
+      const foot = mk('div', 'dw-tag-foot', details);
+      if (/^https?:\/\//.test(r.url)) {
+        const a = mk('a', 'dw-go', 'Open');
+        a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `Open ${r.name} at ${r.store}`);
+        foot.append(a);
+      }
+      card.append(foot);
+      return card;
+    }));
+  });
+
+  // Remove asks "Confirm?" first. What was tapped is kept outside the drawing, so a redraw
+  // doesn't forget it, and taps right after a removal are ignored so a quick extra tap can't
+  // hit the row that moves up.
+  let armed = null, lastRemoval = 0;
+  function removeButton(r) {
+    const b = mk('button', 'dw-x');
+    b.type = 'button';
+    const show = () => {
+      const on = armed && armed.id === r.id && Date.now() - armed.at < 5000;
+      b.classList.toggle('is-armed', !!on);
+      b.textContent = on ? 'Confirm?' : 'Remove';
+      b.setAttribute('aria-label', (on ? 'Confirm removing ' : 'Remove ') + r.name);
+      return on;
+    };
+    show();
+    b.onclick = async () => {
+      if (Date.now() - lastRemoval < 1200) return;
+      if (!show()) {
+        armed = { id: r.id, at: Date.now() };
+        dash.draw('list');
+        setTimeout(() => dash.draw('list'), 5100);
+        return;
+      }
+      armed = null;
+      lastRemoval = Date.now();
+      b.disabled = true;
+      b.textContent = 'Removing…';
+      if (!await setRemoved(r, true)) { b.disabled = false; show(); }
+    };
+    return b;
+  }
+
+  // The watchlist.
+  dash.draw('list', (tbody) => {
+    const { kind, status } = dash.params(), now = picked();
+    const focused = document.activeElement && tbody.contains(document.activeElement) && document.activeElement;
+    const back = focused && { key: focused.closest('tr').dataset.key, button: focused.matches('.dw-x') };
+    const rows = (shown() || []).filter((r) => (!kind || r.kind === kind) && (!status || r.status === status));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = mk('tr', now && r.id === now.id ? 'is-picked' : '',
+        mk('td', 'c-name', mk('div', 'dw-name', r.name), mk('div', 'dw-muted dw-small', r.variant)),
+        mk('td', 'c-where', mk('span', 'dw-pill ' + statusClass(r.status), r.status), r.store ? ' ' + r.store : ''),
+        mk('td', 'c-price num', mk('b', '', money(r.price)), mk('div', 'dw-muted dw-small', unitPrice(r))),
+        mk('td', 'c-wide num', r.usual_price ? money(r.usual_price) : r.target != null ? money(r.target) + ' target' : ''),
+        mk('td', 'c-wide num', perUnit(r.lowest_unit_price, r.unit)),
+        mk('td', 'c-act', removeButton(r)));
+      tr.dataset.key = r.id;
+      tr.tabIndex = 0;
+      return tr;
+    }));
+    if (back) { const tr = [...tbody.rows].find((t) => t.dataset.key === back.key), to = tr && (back.button ? tr.querySelector('.dw-x') : tr); if (to) to.focus({ preventScroll: true }); }
+    const choose = (e) => {
+      const tr = !e.target.closest('.dw-x') && e.target.closest('tr[data-key]');
+      if (!tr) return;
+      e.preventDefault();
+      dash.setParams({ item: tr.dataset.key });
+      each('#history', (s) => s.scrollIntoView({ block: 'nearest' }));
+    };
+    tbody.onclick = choose;
+    tbody.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') choose(e); };
+  });
+
+  // Scan log: one line per scan, with its notes folded away.
+  dash.draw('log', (el) => {
+    const runs = dash.data('runs');
+    if (runs.status !== 'ok') { el.textContent = '—'; return; }
+    const open = new Set([...el.querySelectorAll('details[open]')].map((d) => d.dataset.key));
+    const part = (title, text) => text ? [mk('h4', '', title), mk('ul', '', ...text.split(' • ').map((t) => mk('li', '', t)))] : [];
+    el.replaceChildren(...runs.data.slice(0, 14).map((r) => {
+      const d = mk('details', '',
+        mk('summary', '', mk('span', 'dw-log-day', day(r.date)), mk('span', 'dw-log-line', r.headline),
+          mk('span', 'dw-log-n dw-muted dw-small', `${r.prices_checked} prices` + (r.run === 'daily' ? '' : `, ${r.run}`))),
+        mk('div', 'dw-log-body', ...part('Noticed', r.notes), ...part("Couldn't check", r.gaps)));
+      d.dataset.key = `${r.date} ${r.run}`;
+      d.open = open.has(d.dataset.key);
+      return d;
+    }));
+  });
+
+  dash.draw('removedlist', (ul) => {
+    const r = dash.data('removed');
+    if (r.status !== 'ok') { ul.textContent = '—'; return; }
+    if (!r.data.length) { ul.replaceChildren(mk('li', 'dw-muted', 'Nothing removed.')); return; }
+    ul.replaceChildren(...[...r.data].sort((a, b) => d3.descending(a.removed_on, b.removed_on)).map((d) => {
+      const b = mk('button', 'dw-x', 'Restore');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Restore ' + (d.name || d.item));
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = 'Restoring…';
+        if (!await setRemoved({ id: d.item }, false)) { b.disabled = false; b.textContent = 'Restore'; }
+      };
+      return mk('li', '', mk('span', '', mk('div', 'dw-name', d.name || d.item), mk('div', 'dw-muted dw-small', d.removed_on ? 'Removed ' + day(d.removed_on) : '')), b);
+    }));
+  });
+</script>
+
+<script>
+  const { DAY, money, perUnit, utc, day, mk, shown, picked } = window.dw;
+  const COLORS = ['#f0552f', '#0fae7a', '#2f8fff', '#e09a00', '#d93a86', '#7a5cff', '#00a5b8', '#8a6d3b'];
+
+  dash.draw('itempick', (sel) => {
+    const now = picked();
+    sel.replaceChildren(...(shown() || []).filter((r) => r.observations > 0).sort((a, b) => d3.ascending(a.name, b.name)).map((r) => new Option(r.name, r.id)));
+    sel.value = now ? now.id : '';
+    sel.onchange = () => dash.setParams({ item: sel.value || null });
+  });
+
+  // For the chart's item: the reference line is the target, or else the usual price.
+  const reference = (r) => r.target != null ? { v: r.target, label: 'Target' }
+    : r.usual_price && r.price ? { v: r.usual_price * r.unit_price / r.price, label: 'Usual' } : null;
+
+  dash.draw('facts', (dl) => {
+    const r = picked(), ref = r && reference(r);
+    const fact = (k, v) => mk('div', '', mk('dt', '', k), mk('dd', '', v));
+    dl.replaceChildren(...(r ? [fact('Now', perUnit(r.unit_price, r.unit)), ref && fact(ref.label, perUnit(ref.v, r.unit)), fact('Lowest seen', perUnit(r.lowest_unit_price, r.unit))].filter(Boolean) : []));
+  });
+
+  let focusStore = null;
+  dash.draw('chart', (el) => {
+    const h = dash.data('history'), item = picked();
+    el.replaceChildren();
+    if (h.status !== 'ok') { el.textContent = '—'; return; }
+    const all = item ? h.data.filter((r) => r.item === item.id) : [];
+    if (!all.length) { el.append(mk('p', 'dw-muted', 'No prices recorded for this item yet.')); return; }
+
+    // Stores seen most come first; past the color list, the rest share one line-less group.
+    const stores = d3.rollups(all, (v) => v.length, (r) => r.store).sort((a, b) => d3.descending(a[1], b[1])).map((s) => s[0]).slice(0, COLORS.length);
+    if (!stores.includes(focusStore)) focusStore = null;
+    const color = (s) => COLORS[stores.indexOf(s)];
+    const pts = all.filter((r) => stores.includes(r.store)).map((r) => ({ ...r, d: utc(r.date) }));
+    const ref = reference(item), W = Math.max(260, el.clientWidth || 600), H = 260;
+    const [lo, hi] = d3.extent([...pts.map((p) => p.unit_price), ...(ref ? [ref.v] : [])]);
+    const pad = (hi - lo) * 0.12 || hi * 0.1;
+    const y = d3.scaleLinear([Math.max(0, lo - pad), hi + pad], [H - 28, 16]).nice(4), ticks = y.ticks(4);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `Price history of ${item.name} at ${stores.join(', ')}`);
+    const labels = svg.append('g').selectAll('text').data(ticks).join('text').text((v) => perUnit(v, item.unit)).attr('text-anchor', 'end').attr('dominant-baseline', 'middle').attr('y', y);
+    const left = d3.max(labels.nodes(), (n) => n.getComputedTextLength()) + 10;
+    labels.attr('x', left - 8);
+    svg.insert('g', ':first-child').selectAll('line').data(ticks).join('line').attr('x1', left).attr('x2', W - 6).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    let span = d3.extent(pts, (p) => p.d);
+    if (+span[0] === +span[1]) span = [d3.utcDay.offset(span[0], -3), d3.utcDay.offset(span[0], 3)];
+    const x = d3.scaleUtc(span, [left + 10, W - 24]);
+    // Evenly spaced dates, as many as fit.
+    const step = Math.max(1, Math.ceil(d3.utcDay.count(...span) / Math.min(7, Math.floor((W - left) / 75))));
+    const dates = d3.utcDay.range(span[0], d3.utcDay.offset(span[1], 1), step);
+    svg.append('g').selectAll('text').data(dates).join('text').text(d3.utcFormat('%b %-d')).attr('x', x).attr('y', H - 6).attr('text-anchor', 'middle');
+    if (ref) {
+      svg.append('line').attr('x1', left).attr('x2', W - 6).attr('y1', y(ref.v)).attr('y2', y(ref.v)).style('stroke', 'var(--color-fg)').attr('stroke-dasharray', '5 5').attr('opacity', 0.55);
+      svg.append('text').text(ref.label).attr('x', W - 6).attr('y', y(ref.v) - 6).attr('text-anchor', 'end');
+    }
+    const lines = d3.groups(pts, (p) => p.store).map(([store, list]) => ({ store, list: list.sort((a, b) => a.d - b.d) }));
+    const groups = svg.append('g').selectAll('g').data(lines).join('g');
+    // A price holds until the next scan sees another one, so lines are steps. They break where
+    // no scan saw the store for over a week.
+    const runs = (list) => list.reduce((out, p, i) => { if (!i || p.d - list[i - 1].d > 7 * DAY) out.push([]); out[out.length - 1].push(p); return out; }, []);
+    groups.append('path').attr('class', 'dw-line').style('stroke', (g) => color(g.store)).attr('d', (g) => runs(g.list).map(d3.line((p) => x(p.d), (p) => y(p.unit_price)).curve(d3.curveStepAfter)).join(''));
+    groups.append('g').selectAll('circle').data((g) => g.list).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.unit_price)).attr('r', W < 500 ? 2.2 : 3.2).style('fill', (p) => color(p.store));
+
+    const tip = mk('div', 'dw-tip');
+    tip.hidden = true;
+    el.append(tip);
+    const legend = mk('div', 'dw-stores');
+    const highlight = (s) => groups.classed('dw-fade', (g) => s && g.store !== s);
+    stores.forEach((s) => {
+      const dot = mk('i'); dot.style.background = color(s);
+      const b = mk('button', 'dw-store', dot, s);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(focusStore === s));
+      b.onclick = () => { focusStore = focusStore === s ? null : s; [...legend.children].forEach((c, i) => c.setAttribute('aria-pressed', String(stores[i] === focusStore))); highlight(focusStore); };
+      legend.append(b);
+    });
+    el.append(legend);
+    highlight(focusStore);
+
+    // Point or tap anywhere: the nearest price is named.
+    svg.on('pointermove pointerdown', (event) => {
+      const [mx, my] = d3.pointer(event), near = focusStore ? pts.filter((p) => p.store === focusStore) : pts;
+      const p = d3.least(near, (q) => Math.hypot(x(q.d) - mx, y(q.unit_price) - my));
+      tip.replaceChildren(mk('div', 'dw-muted', day(p.date)), mk('b', '', p.store), mk('div', '', money(p.price) + (item.unit === 'item' ? '' : ` (${perUnit(p.unit_price, item.unit)})`)));
+      tip.hidden = false;
+      const k = el.clientWidth / W, tx = x(p.d) * k, ty = y(p.unit_price) * k;
+      tip.style.left = Math.max(0, Math.min(tx - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth)) + 'px';
+      tip.style.top = (ty > tip.offsetHeight + 14 ? ty - tip.offsetHeight - 12 : ty + 14) + 'px';
+    }).on('pointerleave', () => { tip.hidden = true; });
+  });
+</script>

@@ -1,1775 +1,716 @@
 {
-  "settings": {
-    "timezone": "America/New_York",
-    "default_student_discount": 0.2,
-    "grocery_deal_pct": 0.15,
-    "grocery_close_pct": 0.05,
-    "want_close_margin": 0.1,
-    "deal_stale_days": 3,
-    "dashboard_url": "https://claude.ai/artifact/E4gmQ9GaoJxnwuKJBM5qW7",
-    "postal_code": "30152",
-    "slickdeals_days": 14,
-    "wholefoods_store": {
-      "id": "10590",
-      "name": "Kennesaw"
-    },
-    "prime_member": true
+ "settings": {
+   "grocery_deal_pct": 0.15,
+   "grocery_close_pct": 0.05,
+   "want_close_margin": 0.1,
+   "deal_stale_days": 3,
+   "dashboard_url": "https://claude.ai/artifact/E4gmQ9GaoJxnwuKJBM5qW7",
+   "postal_code": "30152",
+   "slickdeals_days": 14,
+   "wholefoods_store": {
+     "id": "10590",
+     "name": "Kennesaw"
+   },
+   "prime_member": true
+ },
+ "items": [
+  {
+   "id": "rothys-casual-clog",
+   "name": "Rothy's The Casual Clog",
+   "variant": "Chestnut, women's 10",
+   "kind": "want",
+   "unit": "item",
+   "regular_price": 160,
+   "target_price": 127,
+   "target_reason": "Beats the 20% student discount ($128)",
+   "stores": ["rothys.com", "Anthropologie", "Nordstrom", "Slickdeals"],
+   "notes": "Say if the sale is final sale. Only Chestnut counts.",
+   "sources": {
+     "shopify": {"store": "rothys.com", "handle": "womens-casual-clog-chestnut", "variant": ["Chestnut", "10"]},
+     "slickdeals": "rothys casual clog"
+   },
+   "active": false
   },
-  "items": [
-    {
-      "id": "rothys-casual-clog",
-      "name": "Rothy's The Casual Clog",
-      "variant": "Chestnut, women's 10",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": 160,
-      "target_price": 127,
-      "target_reason": "Beats the 20% student discount ($128)",
-      "stores": [
-        "rothys.com",
-        "Anthropologie",
-        "Nordstrom",
-        "Slickdeals"
-      ],
-      "notes": "Say if the sale is final sale. Only Chestnut counts.",
-      "sources": {
-        "shopify": {
-          "store": "rothys.com",
-          "handle": "womens-casual-clog-chestnut",
-          "variant": [
-            "Chestnut",
-            "10"
-          ]
-        },
-        "slickdeals": "rothys casual clog"
-      },
-      "active": false
-    },
-    {
-      "id": "wolaco-distance-half-tight",
-      "name": "Wolaco Distance Half Tight",
-      "variant": "Men's, black, L, 8\" inseam",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "No student discount: any real sale below regular price",
-      "stores": [
-        "wolaco.com",
-        "Retailers",
-        "Slickdeals"
-      ],
-      "notes": "",
-      "sources": {
-        "shopify": {
-          "store": "wolaco.com",
-          "handle": "distance-half-tight-black",
-          "variant": [
-            "Black",
-            "L",
-            "8 Inch Inseam"
-          ]
-        },
-        "slickdeals": "wolaco"
-      },
-      "active": false
-    },
-    {
-      "id": "fitcamx-p6000",
-      "name": "FitcamX 4K front dash cam",
-      "variant": "Hyundai Santa Fe 2024–2026, part P6000",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": 189,
-      "target_price": 160,
-      "target_reason": "Your alert price",
-      "stores": [
-        "Amazon",
-        "Walmart",
-        "Newegg",
-        "fitcamx.com",
-        "Slickdeals"
-      ],
-      "notes": "Front-only 4K. Dual front+rear bundles do not count.",
-      "sources": {
-        "shopify": {
-          "store": "fitcamx.com",
-          "handle": "fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
-          "variant": [
-            "Front: 4K*"
-          ]
-        },
-        "slickdeals": "fitcamx"
-      }
-    },
-    {
-      "id": "janji-trail-half-tight-lined",
-      "name": "Janji Trail Half Tight, lined",
-      "variant": "Men's, black, L, 8\" inseam",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": 112,
-      "target_price": 90,
-      "target_reason": "Your alert price (beats 20% student discount)",
-      "stores": [
-        "janji.com",
-        "REI",
-        "Running retailers"
-      ],
-      "notes": "Must be the LINED version. REI's unlined version does not count.",
-      "sources": {
-        "shopify": {
-          "store": "janji.com",
-          "handle": "ms-8-trail-half-tight-lined",
-          "variant": [
-            "Carbon|Midnight",
-            "L"
-          ]
-        },
-        "slickdeals": "janji"
-      },
-      "active": false
-    },
-    {
-      "id": "dyson-v15-detect",
-      "name": "Dyson V15 Detect",
-      "variant": "New, base V15 Detect or Detect Plus",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "No verified US student offer: any real sale below dyson.com regular price",
-      "stores": [
-        "dyson.com",
-        "Amazon",
-        "Best Buy",
-        "Target",
-        "Walmart",
-        "Costco",
-        "Kohl's",
-        "Slickdeals"
-      ],
-      "notes": "Not refurbished/open-box; not Absolute, Extra or Submarine. Re-check Student Beans US / UNiDAYS US each run; if a V15 student offer is confirmed, only flag deals that beat it. Note model and included attachments.",
-      "sources": {
-        "slickdeals": "dyson v15 detect",
-        "flipp": {
-          "query": "dyson v15",
-          "match": [
-            "dyson"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "id": "bissell-powerclean-dualbrush-4196k",
-      "name": "BISSELL PowerClean DualBrush 280W cordless stick vacuum",
-      "variant": "Model 4196K (Target's 4196T is the same vacuum)",
-      "kind": "want",
-      "unit": "item",
-      "regular_price": 259.99,
-      "target_price": 189.99,
-      "target_reason": "Under $190: beats the ~$199 that Amazon, Walmart and bissell.com all charge now",
-      "stores": [
-        "Amazon",
-        "Walmart",
-        "bissell.com",
-        "Target",
-        "Kohl's",
-        "Best Buy",
-        "Costco",
-        "Slickdeals"
-      ],
-      "notes": "New only, not refurbished/open-box. 4196T (Target) counts. Try bissell.com code SAVEPETS ($20 off $100+ with a $10 Pet Foundation donation, ends 12/31) — fine print says sale items are excluded, so note if it works.",
-      "sources": {
-        "slickdeals": "bissell powerclean dualbrush",
-        "flipp": {
-          "query": "bissell powerclean",
-          "match": [
-            "bissell",
-            "dualbrush"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "id": "kerrygold-butter",
-      "name": "Kerrygold salted butter",
-      "variant": "Any size, compare per oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Costco",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "kerrygold butter",
-          "match": [
-            "kerrygold"
-          ]
-        },
-        "slickdeals": "kerrygold",
-        "kroger": {
-          "term": "kerrygold salted butter",
-          "match": [
-            "kerrygold",
-            "salted"
-          ]
-        },
-        "wholefoods": {
-          "query": "kerrygold salted butter",
-          "match": [
-            "kerrygold",
-            "salted"
-          ]
-        }
-      }
-    },
-    {
-      "id": "stonyfield-vanilla-yogurt",
-      "name": "Stonyfield low-fat vanilla yogurt",
-      "variant": "32 oz tub",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "stonyfield yogurt",
-          "match": [
-            "stonyfield"
-          ]
-        },
-        "kroger": {
-          "term": "stonyfield lowfat vanilla yogurt",
-          "match": [
-            "stonyfield",
-            "vanilla"
-          ],
-          "size": 32
-        },
-        "wholefoods": {
-          "query": "stonyfield vanilla low fat yogurt",
-          "match": [
-            "stonyfield",
-            "vanilla",
-            "low fat"
-          ],
-          "size": 32
-        }
-      }
-    },
-    {
-      "id": "natural-bliss-sweet-cream",
-      "name": "Natural Bliss Sweet Cream creamer",
-      "variant": "32 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "natural bliss creamer",
-          "match": [
-            "natural bliss"
-          ]
-        },
-        "kroger": {
-          "term": "natural bliss sweet cream creamer",
-          "match": [
-            "natural bliss",
-            "sweet cream"
-          ],
-          "size": 32
-        },
-        "wholefoods": {
-          "query": "natural bliss sweet cream",
-          "match": [
-            "natural bliss",
-            "sweet cream"
-          ],
-          "size": 32
-        }
-      }
-    },
-    {
-      "id": "califia-toasted-coconut",
-      "name": "Califia Toasted Coconut almondmilk",
-      "variant": "48 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "califia",
-          "match": [
-            "califia"
-          ]
-        },
-        "kroger": {
-          "term": "califia toasted coconut almondmilk",
-          "match": [
-            "califia",
-            "toasted coconut"
-          ],
-          "size": 48
-        },
-        "wholefoods": {
-          "query": "califia toasted coconut",
-          "match": [
-            "califia",
-            "toasted coconut"
-          ],
-          "size": 48
-        }
-      }
-    },
-    {
-      "id": "simply-lemonade",
-      "name": "Simply Lemonade",
-      "variant": "52 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "simply lemonade",
-          "match": [
-            "simply"
-          ],
-          "exclude": [
-            "strawberry",
-            "raspberry",
-            "mango",
-            "peach",
-            "blueberry",
-            "watermelon",
-            "cherry",
-            "pink",
-            "light",
-            "spiked",
-            "tea",
-            "mint",
-            "ginger",
-            "cranberry",
-            "pineapple",
-            "zero"
-          ]
-        },
-        "kroger": {
-          "term": "simply lemonade",
-          "match": [
-            "simply",
-            "lemonade"
-          ],
-          "size": 52,
-          "exclude": [
-            "strawberry",
-            "raspberry",
-            "mango",
-            "peach",
-            "blueberry",
-            "watermelon",
-            "cherry",
-            "pink",
-            "light",
-            "spiked",
-            "tea",
-            "mint",
-            "ginger",
-            "cranberry",
-            "pineapple",
-            "zero"
-          ]
-        },
-        "wholefoods": {
-          "query": "simply lemonade",
-          "match": [
-            "simply",
-            "lemonade"
-          ],
-          "size": 52,
-          "exclude": [
-            "strawberry",
-            "raspberry",
-            "mango",
-            "peach",
-            "blueberry",
-            "watermelon",
-            "cherry",
-            "pink",
-            "light",
-            "spiked",
-            "tea",
-            "mint",
-            "ginger",
-            "cranberry",
-            "pineapple",
-            "zero"
-          ]
-        }
-      }
-    },
-    {
-      "id": "cedars-hommus",
-      "name": "Cedar's organic hommus",
-      "variant": "10 oz: Hot Honey, Original, Garlic",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "cedars hummus",
-          "match": [
-            "cedars"
-          ]
-        },
-        "kroger": {
-          "term": "cedar's organic hommus",
-          "match": [],
-          "size": 10,
-          "any": [
-            "hot honey",
-            "original",
-            "garlic"
-          ],
-          "exclude": [
-            "reserve",
-            "snack",
-            "roasted red pepper"
-          ]
-        },
-        "wholefoods": {
-          "query": "cedars hommus",
-          "match": [
-            "cedars"
-          ],
-          "any": [
-            "hot honey",
-            "original",
-            "garlic"
-          ],
-          "exclude": [
-            "reserve",
-            "snack pack",
-            "roasted red pepper"
-          ],
-          "size": 10
-        }
-      }
-    },
-    {
-      "id": "just-bare-chunks",
-      "name": "Just Bare Lightly Breaded Chicken Chunks",
-      "variant": "Original, compare per oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Costco",
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "just bare chicken",
-          "match": [
-            "just bare"
-          ]
-        },
-        "slickdeals": "just bare chicken",
-        "kroger": {
-          "term": "just bare lightly breaded chicken chunks",
-          "match": [
-            "just bare",
-            "chunks"
-          ]
-        },
-        "wholefoods": {
-          "query": "just bare chicken chunks",
-          "match": [
-            "just bare",
-            "chunks"
-          ]
-        }
-      }
-    },
-    {
-      "id": "simple-truth-pb",
-      "name": "Simple Truth Organic Creamy Peanut Butter",
-      "variant": "40 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "simple truth peanut butter",
-          "match": [
-            "peanut butter"
-          ]
-        },
-        "kroger": {
-          "term": "simple truth organic creamy peanut butter",
-          "match": [
-            "simple truth",
-            "creamy peanut butter"
-          ],
-          "size": 40
-        }
-      }
-    },
-    {
-      "id": "smash-kitchen-chips",
-      "name": "Smash Kitchen Organic Yellow Corn Tortilla Chips",
-      "variant": "10 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "smash kitchen",
-          "match": [
-            "smash"
-          ]
-        }
-      }
-    },
-    {
-      "id": "back-to-nature-crackers",
-      "name": "Back to Nature Classic Round Crackers",
-      "variant": "6.5 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "back to nature crackers",
-          "match": [
-            "back to nature"
-          ]
-        },
-        "kroger": {
-          "term": "back to nature classic round crackers",
-          "match": [
-            "back to nature",
-            "round"
-          ],
-          "size": 6.5
-        },
-        "wholefoods": {
-          "query": "back to nature classic round crackers",
-          "match": [
-            "back to nature",
-            "round"
-          ],
-          "size": 6.5
-        }
-      }
-    },
-    {
-      "id": "aloha-pb-cup-bars",
-      "name": "ALOHA Peanut Butter Cup protein bars",
-      "variant": "12-pack, compare per bar",
-      "kind": "grocery",
-      "unit": "bar",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart",
-        "Amazon",
-        "Costco",
-        "Target",
-        "aloha.com"
-      ],
-      "sources": {
-        "shopify": {
-          "store": "aloha.com",
-          "handle": "peanut-butter-cup-protein-bar",
-          "variant": [
-            "12-Bar Box"
-          ],
-          "size_from_variant": true
-        },
-        "flipp": {
-          "query": "aloha protein bar",
-          "match": [
-            "aloha"
-          ]
-        },
-        "slickdeals": "aloha protein bar",
-        "kroger": {
-          "term": "aloha peanut butter cup protein bar",
-          "match": [
-            "aloha",
-            "peanut butter cup"
-          ],
-          "size": 12,
-          "unit_oz": 1.98
-        },
-        "wholefoods": {
-          "query": "aloha peanut butter cup",
-          "match": [
-            "aloha",
-            "peanut butter cup"
-          ],
-          "size": 12
-        }
-      },
-      "active": false
-    },
-    {
-      "id": "love-crunch-granola",
-      "name": "Nature's Path Love Crunch Dark Choc & PB granola",
-      "variant": "11.5 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Walmart",
-        "Amazon",
-        "Costco",
-        "Target"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "love crunch granola",
-          "match": [
-            "love crunch"
-          ]
-        },
-        "slickdeals": "love crunch granola",
-        "kroger": {
-          "term": "nature's path love crunch dark chocolate peanut butter",
-          "match": [
-            "love crunch",
-            "peanut butter"
-          ],
-          "size": 11.5
-        },
-        "wholefoods": {
-          "query": "love crunch peanut butter",
-          "match": [
-            "love crunch",
-            "peanut butter"
-          ],
-          "size": 11.5
-        }
-      }
-    },
-    {
-      "id": "kirkland-mixed-nuts",
-      "name": "Kirkland Extra Fancy Salted Mixed Nuts",
-      "variant": "40 oz",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Costco"
-      ],
-      "sources": {
-        "slickdeals": "kirkland mixed nuts",
-        "flipp": {
-          "query": "kirkland mixed nuts",
-          "match": [
-            "kirkland",
-            "nuts"
-          ]
-        }
-      }
-    },
-    {
-      "id": "wf365-coffee",
-      "name": "365 Whole Foods ground coffee",
-      "variant": "24 oz: Buzz Free Decaf, Pacific Rim",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": null,
-      "stores": [
-        "Whole Foods",
-        "Amazon"
-      ],
-      "sources": {
-        "slickdeals": "365 whole foods coffee",
-        "wholefoods": {
-          "query": "365 ground coffee",
-          "match": [
-            "ground coffee"
-          ],
-          "size": 24
-        }
-      }
-    },
-    {
-      "id": "chomps-original",
-      "name": "Chomps Original Beef Sticks",
-      "variant": "Mild, 1.15 oz sticks, compare per stick (usual: 12 for $16.99, $1.42/stick)",
-      "kind": "grocery",
-      "unit": "stick",
-      "typical_unit_price": 1.4158,
-      "stores": [
-        "Costco",
-        "Amazon",
-        "Walmart",
-        "Target",
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "chomps.com"
-      ],
-      "sources": {
-        "shopify": {
-          "store": "chomps.com",
-          "handle": "original-beef-sticks",
-          "variant": [
-            "10 Pack|24 Pack"
-          ],
-          "size_from_variant": true
-        },
-        "flipp": {
-          "query": "chomps",
-          "match": [
-            "chomps"
-          ],
-          "exclude": [
-            "chomplings",
-            "mini",
-            "turkey"
-          ]
-        },
-        "slickdeals": "chomps beef sticks",
-        "kroger": {
-          "term": "chomps original beef stick",
-          "match": [
-            "chomps",
-            "original"
-          ],
-          "exclude": [
-            "chomplings",
-            "mini",
-            "turkey"
-          ],
-          "unit_oz": 1.15
-        },
-        "wholefoods": {
-          "query": "chomps original beef stick",
-          "match": [
-            "chomps",
-            "original beef"
-          ],
-          "exclude": [
-            "chomplings",
-            "mini",
-            "turkey"
-          ]
-        }
-      }
-    },
-    {
-      "id": "wf365-vanilla-yogurt",
-      "name": "365 Organic Lowfat Vanilla Yogurt",
-      "variant": "32 oz tub, 1% milkfat (usual: $4.79 at Whole Foods)",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": 0.1497,
-      "stores": [
-        "Whole Foods",
-        "Amazon"
-      ],
-      "sources": {
-        "wholefoods": {
-          "query": "365 organic vanilla low fat yogurt",
-          "match": [
-            "365",
-            "vanilla",
-            "low fat"
-          ],
-          "size": 32
-        }
-      }
-    },
-    {
-      "id": "scoop-away-litter",
-      "name": "Scoop Away Complete Performance Plus cat litter",
-      "variant": "Clumping, compare per lb (usual: 42 lb 4-pack for $16.79, $0.40/lb)",
-      "kind": "grocery",
-      "unit": "lb",
-      "typical_unit_price": 0.3998,
-      "stores": [
-        "Walmart",
-        "Target",
-        "Kroger",
-        "Publix",
-        "Amazon",
-        "Costco",
-        "Sam's Club"
-      ],
-      "sources": {
-        "kroger": {
-          "term": "scoop away complete performance cat litter",
-          "match": [
-            "scoop away"
-          ],
-          "any": [
-            "complete performance",
-            "complete"
-          ]
-        },
-        "flipp": {
-          "query": "scoop away",
-          "match": [
-            "scoop away"
-          ]
-        },
-        "slickdeals": "scoop away litter"
-      }
-    },
-    {
-      "id": "arm-hammer-oxiclean-max",
-      "name": "Arm & Hammer Plus OxiClean Max HE detergent",
-      "variant": "Liquid, Fresh Scent; compare per fl oz (usual: 200 fl oz / 200 loads for $14.99 at Costco, item #1626431)",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": 0.075,
-      "stores": [
-        "Costco",
-        "Walmart",
-        "Target",
-        "Kroger",
-        "Publix",
-        "Sam's Club",
-        "Amazon"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "arm & hammer detergent",
-          "match": [
-            "arm & hammer"
-          ],
-          "any": [
-            "detergent",
-            "oxiclean"
-          ]
-        },
-        "kroger": {
-          "term": "arm & hammer plus oxiclean max laundry detergent",
-          "match": [
-            "arm & hammer",
-            "oxiclean"
-          ],
-          "exclude": [
-            "pods",
-            "power paks",
-            "powder"
-          ]
-        },
-        "slickdeals": {
-          "query": "arm hammer detergent",
-          "match": [
-            "arm & hammer"
-          ]
-        }
-      }
-    },
-    {
-      "id": "cascade-dish-detergent",
-      "name": "Cascade dishwasher detergent (any variety)",
-      "variant": "Liquid, gel or powder, any Cascade line; compare per oz (usual: Platinum Fresh Scent 125 oz for $14.99 at Costco)",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": 0.1199,
-      "stores": [
-        "Costco",
-        "Walmart",
-        "Target",
-        "Kroger",
-        "Publix",
-        "Sam's Club",
-        "Amazon"
-      ],
-      "sources": {
-        "flipp": {
-          "query": "cascade dishwasher detergent",
-          "match": [
-            "cascade"
-          ],
-          "exclude": [
-            "pods",
-            "pacs",
-            "actionpacs",
-            "action pacs",
-            "tabs",
-            "tablets",
-            "rinse",
-            "jet-dry",
-            "booster",
-            "cleaner",
-            "freshener",
-            "dish soap",
-            "hand",
-            "actionpac",
-            "pac",
-            "pod",
-            "ct"
-          ]
-        },
-        "kroger": {
-          "term": "cascade dishwasher detergent gel",
-          "match": [
-            "cascade"
-          ],
-          "exclude": [
-            "pods",
-            "pacs",
-            "actionpacs",
-            "action pacs",
-            "tabs",
-            "tablets",
-            "rinse",
-            "jet-dry",
-            "booster",
-            "cleaner",
-            "freshener",
-            "dish soap",
-            "hand",
-            "actionpac",
-            "pac",
-            "pod",
-            "ct"
-          ]
-        },
-        "slickdeals": {
-          "query": "cascade dishwasher",
-          "match": [
-            "cascade"
-          ],
-          "exclude": [
-            "pods",
-            "pacs",
-            "actionpacs",
-            "action pacs",
-            "tabs",
-            "tablets",
-            "rinse",
-            "jet-dry",
-            "booster",
-            "cleaner",
-            "freshener",
-            "dish soap",
-            "hand",
-            "actionpac",
-            "pac",
-            "pod",
-            "ct"
-          ]
-        }
-      }
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-fleece-vest",
-      "name": "Sara: Hoktown-style fleece vest",
-      "variant": "American Vintage Hoktown or a look-alike; burgundy, green, pink or brown; women's M",
-      "regular_price": 265,
-      "target_price": null,
-      "target_reason": "Any real sale on the American Vintage original; look-alikes from $25 are fine too",
-      "stores": [
-        "American Vintage",
-        "Nordstrom",
-        "eBay",
-        "Poshmark",
-        "Look-alikes"
-      ],
-      "notes": "Sara says cheaper look-alikes are totally fine; eBay/Poshmark worth a look for the original.",
-      "sources": {
-        "slickdeals": {
-          "query": "american vintage hoktown",
-          "match": [
-            "hoktown"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-duluth-overalls",
-      "name": "Sara: Duluth Heirloom Gardening Bib Overalls",
-      "variant": "Women's, Roasted Clove or Brick, M",
-      "regular_price": 99.5,
-      "target_price": null,
-      "target_reason": "Duluth runs frequent sales: any real sale",
-      "stores": [
-        "duluthtrading.com"
-      ],
-      "notes": "Only the women's Heirloom Gardening Bib Overalls; color Roasted Clove or Brick; size M.",
-      "sources": {
-        "slickdeals": {
-          "query": "duluth overalls",
-          "match": [
-            "duluth"
-          ]
-        }
-      }
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-monki-scarf",
-      "name": "Sara: Monki chunky knit scarf",
-      "variant": "Burgundy and pink plaid (alt: JJXX tassel scarf, baby pink)",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale (ASOS)",
-      "stores": [
-        "ASOS",
-        "Monki"
-      ],
-      "notes": "Alternative: JJXX tassel scarf in baby pink at ASOS.",
-      "sources": {},
-      "active": false
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-llbean-wellie-clogs",
-      "name": "Sara: L.L.Bean Bean Light Wellie Garden Clogs",
-      "variant": "Women's, Warm Gold, 9.5",
-      "regular_price": 79,
-      "target_price": null,
-      "target_reason": "Any real sale or L.L.Bean code",
-      "stores": [
-        "llbean.com"
-      ],
-      "notes": "Color Warm Gold only; size 9.5.",
-      "sources": {
-        "slickdeals": {
-          "query": "l.l.bean wellie clog",
-          "match": [
-            "wellie"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-salomon-xt6",
-      "name": "Sara: Salomon XT-6 sneakers",
-      "variant": "Size 9.5 women's (XT-6 is unisex: check the size chart); any colorway",
-      "regular_price": 190,
-      "target_price": 140,
-      "target_reason": "Older colorways sell around $110-135 (e.g. Kith)",
-      "stores": [
-        "salomon.com",
-        "Kith",
-        "END.",
-        "REI",
-        "Zappos",
-        "Nordstrom",
-        "Slickdeals"
-      ],
-      "notes": "Any colorway she'd like; confirm 9.5 women's is available. Kith's $100 sale is sold out in her size (checked 11/23), so Kith is skipped; tell Claude if it restocks.",
-      "sources": {
-        "slickdeals": {
-          "query": "salomon xt-6",
-          "match": [
-            "xt-6"
-          ]
-        },
-        "flipp": {
-          "query": "salomon xt-6",
-          "match": [
-            "salomon"
-          ]
-        }
-      },
-      "skip_stores": [
-        "Kith"
-      ],
-      "active": false
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-rhode",
-      "name": "Sara: rhode products",
-      "variant": "Pocket Blush ($25), Glazing Milk ($48 / mini $20), peptide lip tints, Barrier Butter",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any discount, value set or gift-with-purchase at Sephora or rhodeskin.com",
-      "stores": [
-        "Sephora",
-        "rhodeskin.com"
-      ],
-      "notes": "rhode rarely discounts; flag Sephora Savings Event eligibility, holiday sets or gifts with purchase.",
-      "sources": {
-        "slickdeals": {
-          "query": "rhode skin",
-          "match": [
-            "rhode"
-          ]
-        }
-      }
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-candle-rack",
-      "name": "Sara: Candle Dipping Rack Carousel",
-      "variant": "Kline Honey Bee Farm, Large (15 pairs); extension rod sold separately",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any sale or code at Kline Honey Bee Farm",
-      "stores": [
-        "Kline Honey Bee Farm"
-      ],
-      "notes": "For dipping beeswax candles; the large holds 15 pairs.",
-      "sources": {}
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-seed-to-bloom",
-      "name": "Sara: From Seed to Bloom (Milli Proust)",
-      "variant": "Hardcover",
-      "regular_price": 30,
-      "target_price": 22,
-      "target_reason": "Usually $23-30",
-      "stores": [
-        "ThriftBooks",
-        "Target",
-        "Amazon",
-        "Barnes & Noble",
-        "Bookshop.org"
-      ],
-      "notes": "Hardcover only.",
-      "sources": {
-        "flipp": {
-          "query": "from seed to bloom",
-          "match": [
-            "seed to bloom"
-          ]
-        }
-      }
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-treasures-dark",
-      "name": "Sara: Treasures in the Dark (Katherine Wolf)",
-      "variant": "Hardcover",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Lowest new hardcover price; any real sale",
-      "stores": [
-        "Barnes & Noble",
-        "Amazon",
-        "Target",
-        "Bookshop.org"
-      ],
-      "notes": "Hardcover only.",
-      "sources": {}
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-hobonichi-2027",
-      "name": "Sara: Hobonichi Techo 2027 Original",
-      "variant": "A6, English, book only (covers sold separately)",
-      "regular_price": 20,
-      "target_price": null,
-      "target_reason": "Any real sale; also note stock, since 2027 books sell out",
-      "stores": [
-        "hobonichi.com",
-        "Amazon",
-        "JetPens",
-        "Etsy"
-      ],
-      "notes": "Book only. Flag low stock.",
-      "sources": {}
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-photo-printer",
-      "name": "Sara: Canon IVY 2 mini photo printer",
-      "variant": "Canon IVY 2 only (Kodak Step Slim no longer wanted); any color",
-      "regular_price": 99.99,
-      "target_price": null,
-      "target_reason": "Any real sale below Canon's $99.99 list price",
-      "stores": [
-        "Walmart",
-        "Target",
-        "Best Buy",
-        "Amazon",
-        "usa.canon.com",
-        "Staples"
-      ],
-      "notes": "Only the Canon IVY 2. Must arrive by Christmas.",
-      "sources": {
-        "flipp": {
-          "query": "canon ivy",
-          "match": [
-            "canon"
-          ],
-          "any": [
-            "ivy"
-          ]
-        },
-        "slickdeals": {
-          "query": "canon ivy 2",
-          "match": [
-            "ivy"
-          ]
-        }
-      },
-      "must_mention": [
-        "ivy"
-      ],
-      "active": false
-    },
-    {
-      "kind": "gift",
-      "unit": "item",
-      "id": "sara-flower-supplies",
-      "name": "Sara: Flower arranging supplies",
-      "variant": "Velvet ribbon, flower vessels, ceramic flower frogs, frog glue, green floral tape, bouquet wrapping paper",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Sitewide sales or codes at her favorite shops",
-      "stores": [
-        "Oh Flora Store",
-        "Camilia Supply",
-        "The Floral Society"
-      ],
-      "notes": "Favorites: Oh Flora Store and Camilia Supply (ships from Canada). Any store is fine.",
-      "sources": {}
-    },
-    {
-      "id": "gift-quince-wallet",
-      "name": "Mala: Quince Italian Pebbled Leather Continental Wallet",
-      "variant": "Cognac, women's (zip-around continental)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": 52.0,
-      "target_price": null,
-      "target_reason": "Any real sale or sitewide code at quince.com",
-      "stores": [
-        "quince.com"
-      ],
-      "notes": "Gift for Mala; must arrive by Christmas. Cognac only (other colors sometimes $49.90).",
-      "sources": {
-        "slickdeals": {
-          "query": "quince",
-          "match": [
-            "quince"
-          ]
-        }
-      },
-      "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women",
-      "active": false
-    },
-    {
-      "id": "sara-red-sox-dad-hat",
-      "name": "Sara: Mitchell & Ness Red Sox dad hat",
-      "variant": "Navy, unstructured 'Dad Hat' (Late Night 1904 Dad line), red sock 'BOSTON' logo",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": 30.0,
-      "target_price": null,
-      "target_reason": "Any price at or under $30 new; resale only if new or like-new",
-      "stores": [
-        "mitchellandness.com",
-        "Lids",
-        "Fanatics",
-        "eBay",
-        "Mercari",
-        "Poshmark"
-      ],
-      "notes": "Must be the navy dad hat with the red sock 'BOSTON' logo (photo from Sara). Report whether it's in stock anywhere, even at full price. A 2013 World Series Champions Red Sox cap is a welcome alternative. Known listing: eBay item 157850800206 (eBay blocks automated page reads; use search results).",
-      "sources": {
-        "slickdeals": {
-          "query": "mitchell ness red sox",
-          "match": [
-            "red sox"
-          ]
-        }
-      },
-      "url": "https://www.ebay.com/itm/157850800206",
-      "active": false
-    },
-    {
-      "id": "sara-athleta-clouds-vest",
-      "name": "Sara: Athleta In the Clouds Vest (Hoktown alternative)",
-      "variant": "Women's M; the color in your link (Athleta product 1174538022, color code 802)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": 129.0,
-      "target_price": null,
-      "target_reason": "Any real sale below the $129 list price; best price wins",
-      "stores": [
-        "athleta.gap.com",
-        "Gap Inc. sites",
-        "eBay",
-        "Poshmark"
-      ],
-      "url": "https://athleta.gap.com/browse/product.do?pid=1174538022&vid=2",
-      "notes": "Alternative to the Hoktown fleece vest; buy one or the other. Athleta stacks extra % off codes on sale items: report the final price with any code. Size M; confirm the color matches the link.",
-      "sources": {
-        "slickdeals": {
-          "query": "athleta",
-          "match": [
-            "athleta"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "id": "caroline-hoka-bondi-9",
-      "name": "Caroline: Hoka Bondi 9",
-      "variant": "Women's, Rose Latte/Rose Cream (RLTT), Regular width, size 9",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale below Hoka's list price",
-      "stores": [
-        "hoka.com",
-        "Zappos",
-        "REI",
-        "Running Warehouse",
-        "Dick's",
-        "Fleet Feet",
-        "Amazon",
-        "Slickdeals"
-      ],
-      "notes": "Gift for Caroline. Only color RLTT, regular (B) width, women's 9; confirm the size is in stock.",
-      "sources": {
-        "slickdeals": {
-          "query": "hoka bondi 9",
-          "match": [
-            "bondi"
-          ]
-        }
-      },
-      "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html",
-      "active": false
-    },
-    {
-      "id": "caroline-zink-paper-100",
-      "name": "Caroline: Canon Zink photo sticker paper",
-      "variant": "100 sheets, 2x3 (for the Canon mini printer)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale below Canon's list price",
-      "stores": [
-        "usa.canon.com",
-        "Amazon",
-        "Walmart",
-        "Target",
-        "Best Buy"
-      ],
-      "notes": "Gift for Caroline. 100-sheet pack only; compare price per sheet if only other pack sizes are on sale.",
-      "sources": {
-        "slickdeals": {
-          "query": "zink paper",
-          "match": [
-            "zink"
-          ]
-        }
-      },
-      "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets"
-    },
-    {
-      "id": "caroline-little-seed-deodorant",
-      "name": "Caroline: Little Seed Farm charcoal deodorant",
-      "variant": "Activated charcoal deodorant (any size/scent)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any sale or sitewide code",
-      "stores": [
-        "littleseedfarm.com",
-        "Amazon"
-      ],
-      "notes": "Gift for Caroline. Report sitewide Black Friday codes at littleseedfarm.com.",
-      "sources": {},
-      "url": "https://littleseedfarm.com"
-    },
-    {
-      "id": "caroline-hair-dryer-brush",
-      "name": "Caroline: hair dryer / straightener brush",
-      "variant": "Amazon ASIN B0971Q5X3G (exact product in the link)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale below Amazon's usual price",
-      "stores": [
-        "Amazon",
-        "Slickdeals"
-      ],
-      "notes": "Gift for Caroline. Exact product only; note any clip-on coupon.",
-      "sources": {},
-      "url": "https://www.amazon.com/dp/B0971Q5X3G"
-    },
-    {
-      "id": "caroline-workout-bands",
-      "name": "Caroline: workout bands",
-      "variant": "Either Amazon ASIN B07DWSPQQY or B08DLXZKF7",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale below Amazon's usual price",
-      "stores": [
-        "Amazon"
-      ],
-      "notes": "Gift for Caroline. Two acceptable options; record each with its ASIN in the note. Second link: https://www.amazon.com/dp/B08DLXZKF7",
-      "sources": {},
-      "url": "https://www.amazon.com/dp/B07DWSPQQY"
-    },
-    {
-      "id": "caroline-hand-mixer",
-      "name": "Caroline: kitchen hand mixer",
-      "variant": "Any brand; well-reviewed (e.g. KitchenAid, Cuisinart, Breville, Hamilton Beach)",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "A well-reviewed model at a real sale price (scan's assessment decides)",
-      "stores": [
-        "Amazon",
-        "Target",
-        "Walmart",
-        "Kohl's",
-        "Best Buy",
-        "Macy's",
-        "Costco",
-        "Slickdeals"
-      ],
-      "notes": "Gift for Caroline. Flag well-reviewed hand mixers at a good sale price; note brand, model and the usual price.",
-      "sources": {
-        "slickdeals": {
-          "query": "hand mixer",
-          "match": [
-            "hand mixer"
-          ]
-        },
-        "flipp": {
-          "query": "hand mixer",
-          "match": [
-            "mixer"
-          ]
-        }
-      },
-      "active": false
-    },
-    {
-      "id": "caroline-decaf-whole-bean",
-      "name": "Caroline: decaf whole-bean coffee",
-      "variant": "Any well-reviewed brand, whole bean",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "A well-reviewed decaf at a real sale price (scan's assessment decides)",
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Costco",
-        "Walmart",
-        "Amazon"
-      ],
-      "notes": "Gift for Caroline. Whole bean only (not ground or pods).",
-      "sources": {
-        "flipp": {
-          "query": "decaf whole bean coffee",
-          "match": [
-            "decaf"
-          ]
-        }
-      }
-    },
-    {
-      "id": "caroline-decaf-espresso",
-      "name": "Caroline: decaf espresso beans",
-      "variant": "Any well-reviewed brand, whole-bean decaf espresso",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "A well-reviewed decaf espresso at a real sale price (scan's assessment decides)",
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Costco",
-        "Walmart",
-        "Amazon"
-      ],
-      "notes": "Gift for Caroline. Whole-bean decaf espresso roast.",
-      "sources": {
-        "flipp": {
-          "query": "decaf espresso",
-          "match": [
-            "decaf"
-          ]
-        }
-      }
-    },
-    {
-      "id": "caroline-dark-chocolate-62",
-      "name": "Caroline: 62% dark chocolate",
-      "variant": "Any brand, 62% cacao",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Any real sale (scan's assessment decides)",
-      "stores": [
-        "Kroger",
-        "Publix",
-        "Whole Foods",
-        "Costco",
-        "Walmart",
-        "Amazon"
-      ],
-      "notes": "Gift for Caroline. 62% cacao specifically.",
-      "sources": {
-        "flipp": {
-          "query": "dark chocolate",
-          "match": [
-            "dark chocolate"
-          ]
-        }
-      }
-    },
-    {
-      "id": "caroline-gift-cards",
-      "name": "Caroline: gift-card bonus offers",
-      "variant": "Texas Roadhouse, Starbucks, Aleia, Amada (tapas), 2nd American, NNH thrift store",
-      "kind": "gift",
-      "unit": "item",
-      "regular_price": null,
-      "target_price": null,
-      "target_reason": "Current bonus or discount offer only (scan's assessment decides)",
-      "stores": [
-        "Texas Roadhouse",
-        "Starbucks",
-        "Aleia",
-        "Amada",
-        "2nd American",
-        "NNH thrift store",
-        "Costco"
-      ],
-      "notes": "Gift for Caroline. No price to track: report only a current bonus-card offer (e.g. buy $50 get $10) or discounted gift cards (e.g. Costco). Record in notes, or as an observation with price = what you pay and regular_price = card value.",
-      "sources": {}
-    },
-    {
-      "id": "hello-toothpaste",
-      "name": "Hello toothpaste (any variety)",
-      "variant": "Any adult Hello toothpaste; compare per oz (usual: 4.7 oz tube about $4.99, $1.06/oz; multi-packs count)",
-      "kind": "grocery",
-      "unit": "oz",
-      "typical_unit_price": 1.06,
-      "stores": [
-        "Target",
-        "Walmart",
-        "Kroger",
-        "Publix",
-        "CVS",
-        "Walgreens",
-        "Amazon",
-        "Costco"
-      ],
-      "sources": {
-        "kroger": {
-          "term": "hello toothpaste",
-          "match": [
-            "hello"
-          ],
-          "any": [
-            "toothpaste"
-          ],
-          "exclude": [
-            "kids",
-            "floss",
-            "mouthwash",
-            "toothbrush",
-            "brush",
-            "rinse",
-            "deodorant",
-            "mint strips",
-            "colgate",
-            "optic white"
-          ]
-        },
-        "flipp": {
-          "query": "hello toothpaste",
-          "match": [
-            "hello"
-          ],
-          "any": [
-            "toothpaste",
-            "oral care"
-          ],
-          "exclude": [
-            "kids",
-            "floss",
-            "mouthwash",
-            "toothbrush",
-            "brush",
-            "rinse",
-            "deodorant",
-            "mint strips",
-            "colgate",
-            "optic white"
-          ]
-        },
-        "slickdeals": {
-          "query": "hello toothpaste",
-          "match": [
-            "hello",
-            "toothpaste"
-          ]
-        }
-      }
-    },
-    {
-      "id": "blue-buffalo-tastefuls-sensitive",
-      "name": "Blue Buffalo Tastefuls Sensitive Stomach dry cat food",
-      "variant": "Adult, Chicken & Brown Rice, dry; compare per lb, any bag size (usual: 3 lb bag $13.48 at Amazon, $4.49/lb)",
-      "kind": "grocery",
-      "unit": "lb",
-      "typical_unit_price": 4.4933,
-      "stores": [
-        "Target",
-        "Walmart",
-        "Kroger",
-        "Publix",
-        "PetSmart",
-        "Petco",
-        "Chewy",
-        "Amazon",
-        "Costco"
-      ],
-      "sources": {
-        "kroger": {
-          "term": "blue buffalo tastefuls sensitive stomach cat food",
-          "match": [
-            "blue buffalo",
-            "sensitive stomach"
-          ],
-          "exclude": [
-            "wet",
-            "canned",
-            "can",
-            "pate",
-            "kitten",
-            "indoor",
-            "weight",
-            "hairball",
-            "treats",
-            "tastefuls cups",
-            "senior",
-            "mature",
-            "dog",
-            "salmon",
-            "turkey",
-            "fish",
-            "pouch"
-          ]
-        },
-        "flipp": {
-          "query": "blue buffalo cat food",
-          "match": [
-            "blue buffalo"
-          ],
-          "any": [
-            "cat food",
-            "cat",
-            "tastefuls"
-          ],
-          "exclude": [
-            "dog",
-            "puppy",
-            "wet",
-            "canned",
-            "treats"
-          ]
-        },
-        "slickdeals": {
-          "query": "blue buffalo cat food",
-          "match": [
-            "blue buffalo",
-            "cat"
-          ],
-          "exclude": [
-            "dog",
-            "puppy"
-          ]
-        }
-      }
-    }
-  ]
+  {
+   "id": "wolaco-distance-half-tight",
+   "name": "Wolaco Distance Half Tight",
+   "variant": "Men's, black, L, 8\" inseam",
+   "kind": "want",
+   "unit": "item",
+   "target_reason": "No student discount: any real sale below regular price",
+   "stores": ["wolaco.com", "Retailers", "Slickdeals"],
+   "sources": {
+     "shopify": {"store": "wolaco.com", "handle": "distance-half-tight-black", "variant": ["Black", "L", "8 Inch Inseam"]},
+     "slickdeals": "wolaco"
+   },
+   "active": false
+  },
+  {
+   "id": "fitcamx-p6000",
+   "name": "FitcamX 4K front dash cam",
+   "variant": "Hyundai Santa Fe 2024–2026, part P6000",
+   "kind": "want",
+   "unit": "item",
+   "regular_price": 189,
+   "target_price": 160,
+   "target_reason": "Your alert price",
+   "stores": ["Amazon", "Walmart", "Newegg", "fitcamx.com", "Slickdeals"],
+   "notes": "Front-only 4K. Dual front+rear bundles do not count.",
+   "sources": {
+     "shopify": {"store": "fitcamx.com", "handle": "fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000", "variant": ["Front: 4K*"]},
+     "slickdeals": "fitcamx"
+   }
+  },
+  {
+   "id": "janji-trail-half-tight-lined",
+   "name": "Janji Trail Half Tight, lined",
+   "variant": "Men's, black, L, 8\" inseam",
+   "kind": "want",
+   "unit": "item",
+   "regular_price": 112,
+   "target_price": 90,
+   "target_reason": "Your alert price (beats 20% student discount)",
+   "stores": ["janji.com", "REI", "Running retailers"],
+   "notes": "Must be the LINED version. REI's unlined version does not count.",
+   "sources": {
+     "shopify": {"store": "janji.com", "handle": "ms-8-trail-half-tight-lined", "variant": ["Carbon|Midnight", "L"]},
+     "slickdeals": "janji"
+   }
+  },
+  {
+   "id": "dyson-v15-detect",
+   "name": "Dyson V15 Detect",
+   "variant": "New, base V15 Detect or Detect Plus",
+   "kind": "want",
+   "unit": "item",
+   "target_reason": "No verified US student offer: any real sale below dyson.com regular price",
+   "stores": ["dyson.com", "Amazon", "Best Buy", "Target", "Walmart", "Costco", "Kohl's", "Slickdeals"],
+   "notes": "Not refurbished/open-box; not Absolute, Extra or Submarine. Re-check Student Beans US / UNiDAYS US each run; if a V15 student offer is confirmed, only flag deals that beat it. Note model and included attachments.",
+   "sources": {
+     "slickdeals": "dyson v15 detect",
+     "flipp": {"query": "dyson v15", "match": ["dyson"]}
+   }
+  },
+  {
+   "id": "bissell-powerclean-dualbrush-4196k",
+   "name": "BISSELL PowerClean DualBrush 280W cordless stick vacuum",
+   "variant": "Model 4196K (Target's 4196T is the same vacuum)",
+   "kind": "want",
+   "unit": "item",
+   "regular_price": 259.99,
+   "target_price": 189.99,
+   "target_reason": "Under $190: beats the ~$199 that Amazon, Walmart and bissell.com all charge now",
+   "stores": ["Amazon", "Walmart", "bissell.com", "Target", "Kohl's", "Best Buy", "Costco", "Slickdeals"],
+   "notes": "New only, not refurbished/open-box. 4196T (Target) counts. Try bissell.com code SAVEPETS ($20 off $100+ with a $10 Pet Foundation donation, ends 12/31) — fine print says sale items are excluded, so note if it works.",
+   "sources": {
+     "slickdeals": "bissell powerclean dualbrush",
+     "flipp": {"query": "bissell powerclean", "match": ["bissell", "dualbrush"]}
+   },
+   "active": false
+  },
+  {
+   "id": "kerrygold-butter",
+   "name": "Kerrygold salted butter",
+   "variant": "Any size, compare per oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Costco", "Walmart"],
+   "sources": {
+     "flipp": {"query": "kerrygold butter", "match": ["kerrygold"]},
+     "slickdeals": "kerrygold",
+     "kroger": {"term": "kerrygold salted butter", "match": ["kerrygold", "salted"]},
+     "wholefoods": {"query": "kerrygold salted butter", "match": ["kerrygold", "salted"]}
+   }
+  },
+  {
+   "id": "stonyfield-vanilla-yogurt",
+   "name": "Stonyfield low-fat vanilla yogurt",
+   "variant": "32 oz tub",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "stonyfield yogurt", "match": ["stonyfield"]},
+     "kroger": {"term": "stonyfield lowfat vanilla yogurt", "match": ["stonyfield", "vanilla"], "size": 32},
+     "wholefoods": {"query": "stonyfield vanilla low fat yogurt", "match": ["stonyfield", "vanilla", "low fat"], "size": 32}
+   }
+  },
+  {
+   "id": "natural-bliss-sweet-cream",
+   "name": "Natural Bliss Sweet Cream creamer",
+   "variant": "32 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "natural bliss creamer", "match": ["natural bliss"]},
+     "kroger": {"term": "natural bliss sweet cream creamer", "match": ["natural bliss", "sweet cream"], "size": 32},
+     "wholefoods": {"query": "natural bliss sweet cream", "match": ["natural bliss", "sweet cream"], "size": 32}
+   }
+  },
+  {
+   "id": "califia-toasted-coconut",
+   "name": "Califia Toasted Coconut almondmilk",
+   "variant": "48 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "califia", "match": ["califia"]},
+     "kroger": {"term": "califia toasted coconut almondmilk", "match": ["califia", "toasted coconut"], "size": 48},
+     "wholefoods": {"query": "califia toasted coconut", "match": ["califia", "toasted coconut"], "size": 48}
+   }
+  },
+  {
+   "id": "simply-lemonade",
+   "name": "Simply Lemonade",
+   "variant": "52 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "simply lemonade", "match": ["simply"], "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]},
+     "kroger": {"term": "simply lemonade", "match": ["simply", "lemonade"], "size": 52, "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]},
+     "wholefoods": {"query": "simply lemonade", "match": ["simply", "lemonade"], "size": 52, "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]}
+   }
+  },
+  {
+   "id": "cedars-hommus",
+   "name": "Cedar's organic hommus",
+   "variant": "10 oz: Hot Honey, Original, Garlic",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "cedars hummus", "match": ["cedars"]},
+     "kroger": {"term": "cedar's organic hommus", "match": [], "size": 10, "any": ["hot honey", "original", "garlic"], "exclude": ["reserve", "snack", "roasted red pepper"]},
+     "wholefoods": {"query": "cedars hommus", "match": ["cedars"], "any": ["hot honey", "original", "garlic"], "exclude": ["reserve", "snack pack", "roasted red pepper"], "size": 10}
+   }
+  },
+  {
+   "id": "just-bare-chunks",
+   "name": "Just Bare Lightly Breaded Chicken Chunks",
+   "variant": "Original, compare per oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Costco", "Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "just bare chicken", "match": ["just bare"]},
+     "slickdeals": "just bare chicken",
+     "kroger": {"term": "just bare lightly breaded chicken chunks", "match": ["just bare", "chunks"]},
+     "wholefoods": {"query": "just bare chicken chunks", "match": ["just bare", "chunks"]}
+   }
+  },
+  {
+   "id": "simple-truth-pb",
+   "name": "Simple Truth Organic Creamy Peanut Butter",
+   "variant": "40 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger"],
+   "sources": {
+     "flipp": {"query": "simple truth peanut butter", "match": ["peanut butter"]},
+     "kroger": {"term": "simple truth organic creamy peanut butter", "match": ["simple truth", "creamy peanut butter"], "size": 40}
+   }
+  },
+  {
+   "id": "smash-kitchen-chips",
+   "name": "Smash Kitchen Organic Yellow Corn Tortilla Chips",
+   "variant": "10 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Walmart"],
+   "sources": {
+     "flipp": {"query": "smash kitchen", "match": ["smash"]}
+   }
+  },
+  {
+   "id": "back-to-nature-crackers",
+   "name": "Back to Nature Classic Round Crackers",
+   "variant": "6.5 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
+   "sources": {
+     "flipp": {"query": "back to nature crackers", "match": ["back to nature"]},
+     "kroger": {"term": "back to nature classic round crackers", "match": ["back to nature", "round"], "size": 6.5},
+     "wholefoods": {"query": "back to nature classic round crackers", "match": ["back to nature", "round"], "size": 6.5}
+   }
+  },
+  {
+   "id": "aloha-pb-cup-bars",
+   "name": "ALOHA Peanut Butter Cup protein bars",
+   "variant": "12-pack, compare per bar",
+   "kind": "grocery",
+   "unit": "bar",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart", "Amazon", "Costco", "Target", "aloha.com"],
+   "sources": {
+     "shopify": {"store": "aloha.com", "handle": "peanut-butter-cup-protein-bar", "variant": ["12-Bar Box"], "size_from_variant": true},
+     "flipp": {"query": "aloha protein bar", "match": ["aloha"]},
+     "slickdeals": "aloha protein bar",
+     "kroger": {"term": "aloha peanut butter cup protein bar", "match": ["aloha", "peanut butter cup"], "size": 12, "unit_oz": 1.98},
+     "wholefoods": {"query": "aloha peanut butter cup", "match": ["aloha", "peanut butter cup"], "size": 12}
+   }
+  },
+  {
+   "id": "love-crunch-granola",
+   "name": "Nature's Path Love Crunch Dark Choc & PB granola",
+   "variant": "11.5 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Walmart", "Amazon", "Costco", "Target"],
+   "sources": {
+     "flipp": {"query": "love crunch granola", "match": ["love crunch"]},
+     "slickdeals": "love crunch granola",
+     "kroger": {"term": "nature's path love crunch dark chocolate peanut butter", "match": ["love crunch", "peanut butter"], "size": 11.5},
+     "wholefoods": {"query": "love crunch peanut butter", "match": ["love crunch", "peanut butter"], "size": 11.5}
+   }
+  },
+  {
+   "id": "kirkland-mixed-nuts",
+   "name": "Kirkland Extra Fancy Salted Mixed Nuts",
+   "variant": "40 oz",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Costco"],
+   "sources": {
+     "slickdeals": "kirkland mixed nuts",
+     "flipp": {"query": "kirkland mixed nuts", "match": ["kirkland", "nuts"]}
+   }
+  },
+  {
+   "id": "wf365-coffee",
+   "name": "365 Whole Foods ground coffee",
+   "variant": "24 oz: Buzz Free Decaf, Pacific Rim",
+   "kind": "grocery",
+   "unit": "oz",
+   "stores": ["Whole Foods", "Amazon"],
+   "sources": {
+     "slickdeals": "365 whole foods coffee",
+     "wholefoods": {"query": "365 ground coffee", "match": ["ground coffee"], "size": 24}
+   }
+  },
+  {
+   "id": "chomps-original",
+   "name": "Chomps Original Beef Sticks",
+   "variant": "Mild, 1.15 oz sticks, compare per stick (usual: 12 for $16.99, $1.42/stick)",
+   "kind": "grocery",
+   "unit": "stick",
+   "typical_unit_price": 1.4158,
+   "stores": ["Costco", "Amazon", "Walmart", "Target", "Kroger", "Publix", "Whole Foods", "chomps.com"],
+   "sources": {
+     "shopify": {"store": "chomps.com", "handle": "original-beef-sticks", "variant": ["10 Pack|24 Pack"], "size_from_variant": true},
+     "flipp": {"query": "chomps", "match": ["chomps"], "exclude": ["chomplings", "mini", "turkey"]},
+     "slickdeals": "chomps beef sticks",
+     "kroger": {"term": "chomps original beef stick", "match": ["chomps", "original"], "exclude": ["chomplings", "mini", "turkey"], "unit_oz": 1.15},
+     "wholefoods": {"query": "chomps original beef stick", "match": ["chomps", "original beef"], "exclude": ["chomplings", "mini", "turkey"]}
+   }
+  },
+  {
+   "id": "wf365-vanilla-yogurt",
+   "name": "365 Organic Lowfat Vanilla Yogurt",
+   "variant": "32 oz tub, 1% milkfat (usual: $4.79 at Whole Foods)",
+   "kind": "grocery",
+   "unit": "oz",
+   "typical_unit_price": 0.1497,
+   "stores": ["Whole Foods", "Amazon"],
+   "sources": {
+     "wholefoods": {"query": "365 organic vanilla low fat yogurt", "match": ["365", "vanilla", "low fat"], "size": 32}
+   }
+  },
+  {
+   "id": "scoop-away-litter",
+   "name": "Scoop Away Complete Performance Plus cat litter",
+   "variant": "Clumping, compare per lb (usual: 42 lb 4-pack for $16.79, $0.40/lb)",
+   "kind": "grocery",
+   "unit": "lb",
+   "typical_unit_price": 0.3998,
+   "stores": ["Walmart", "Target", "Kroger", "Publix", "Amazon", "Costco", "Sam's Club"],
+   "sources": {
+     "kroger": {"term": "scoop away complete performance cat litter", "match": ["scoop away"], "any": ["complete performance", "complete"]},
+     "flipp": {"query": "scoop away", "match": ["scoop away"]},
+     "slickdeals": "scoop away litter"
+   }
+  },
+  {
+   "id": "arm-hammer-oxiclean-max",
+   "name": "Arm & Hammer Plus OxiClean Max HE detergent",
+   "variant": "Liquid, Fresh Scent; compare per fl oz (usual: 200 fl oz / 200 loads for $14.99 at Costco, item #1626431)",
+   "kind": "grocery",
+   "unit": "oz",
+   "typical_unit_price": 0.075,
+   "stores": ["Costco", "Walmart", "Target", "Kroger", "Publix", "Sam's Club", "Amazon"],
+   "sources": {
+     "flipp": {"query": "arm & hammer detergent", "match": ["arm & hammer"], "any": ["detergent", "oxiclean"]},
+     "kroger": {"term": "arm & hammer plus oxiclean max laundry detergent", "match": ["arm & hammer", "oxiclean"], "exclude": ["pods", "power paks", "powder"]},
+     "slickdeals": {"query": "arm hammer detergent", "match": ["arm & hammer"]}
+   }
+  },
+  {
+   "id": "cascade-dish-detergent",
+   "name": "Cascade dishwasher detergent (any variety)",
+   "variant": "Liquid, gel or powder, any Cascade line; compare per oz (usual: Platinum Fresh Scent 125 oz for $14.99 at Costco)",
+   "kind": "grocery",
+   "unit": "oz",
+   "typical_unit_price": 0.1199,
+   "stores": ["Costco", "Walmart", "Target", "Kroger", "Publix", "Sam's Club", "Amazon"],
+   "sources": {
+     "flipp": {"query": "cascade dishwasher detergent", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]},
+     "kroger": {"term": "cascade dishwasher detergent gel", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]},
+     "slickdeals": {"query": "cascade dishwasher", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-fleece-vest",
+   "name": "Sara: Hoktown-style fleece vest",
+   "variant": "American Vintage Hoktown or a look-alike; burgundy, green, pink or brown; women's M",
+   "regular_price": 265,
+   "target_reason": "Any real sale on the American Vintage original; look-alikes from $25 are fine too",
+   "stores": ["American Vintage", "Nordstrom", "eBay", "Poshmark", "Look-alikes"],
+   "notes": "Sara says cheaper look-alikes are totally fine; eBay/Poshmark worth a look for the original.",
+   "sources": {
+     "slickdeals": {"query": "american vintage hoktown", "match": ["hoktown"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-duluth-overalls",
+   "name": "Sara: Duluth Heirloom Gardening Bib Overalls",
+   "variant": "Women's, Roasted Clove or Brick, M",
+   "regular_price": 99.5,
+   "target_reason": "Duluth runs frequent sales: any real sale",
+   "stores": ["duluthtrading.com"],
+   "notes": "Only the women's Heirloom Gardening Bib Overalls; color Roasted Clove or Brick; size M.",
+   "sources": {
+     "slickdeals": {"query": "duluth overalls", "match": ["duluth"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-monki-scarf",
+   "name": "Sara: Monki chunky knit scarf",
+   "variant": "Burgundy and pink plaid (alt: JJXX tassel scarf, baby pink)",
+   "target_reason": "Any real sale (ASOS)",
+   "stores": ["ASOS", "Monki"],
+   "notes": "Alternative: JJXX tassel scarf in baby pink at ASOS."
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-llbean-wellie-clogs",
+   "name": "Sara: L.L.Bean Bean Light Wellie Garden Clogs",
+   "variant": "Women's, Warm Gold, 9.5",
+   "regular_price": 79,
+   "target_reason": "Any real sale or L.L.Bean code",
+   "stores": ["llbean.com"],
+   "notes": "Color Warm Gold only; size 9.5.",
+   "sources": {
+     "slickdeals": {"query": "l.l.bean wellie clog", "match": ["wellie"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-salomon-xt6",
+   "name": "Sara: Salomon XT-6 sneakers",
+   "variant": "Size 9.5 women's (XT-6 is unisex: check the size chart); any colorway",
+   "regular_price": 190,
+   "target_price": 140,
+   "target_reason": "Older colorways sell around $110-135 (e.g. Kith)",
+   "stores": ["salomon.com", "Kith", "END.", "REI", "Zappos", "Nordstrom", "Slickdeals"],
+   "notes": "Any colorway she'd like; confirm 9.5 women's is available. Kith's $100 sale is sold out in her size (checked 11/23), so Kith is skipped; tell Claude if it restocks.",
+   "sources": {
+     "slickdeals": {"query": "salomon xt-6", "match": ["xt-6"]},
+     "flipp": {"query": "salomon xt-6", "match": ["salomon"]}
+   },
+   "skip_stores": ["Kith"]
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-rhode",
+   "name": "Sara: rhode products",
+   "variant": "Pocket Blush ($25), Glazing Milk ($48 / mini $20), peptide lip tints, Barrier Butter",
+   "target_reason": "Any discount, value set or gift-with-purchase at Sephora or rhodeskin.com",
+   "stores": ["Sephora", "rhodeskin.com"],
+   "notes": "rhode rarely discounts; flag Sephora Savings Event eligibility, holiday sets or gifts with purchase.",
+   "sources": {
+     "slickdeals": {"query": "rhode skin", "match": ["rhode"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-candle-rack",
+   "name": "Sara: Candle Dipping Rack Carousel",
+   "variant": "Kline Honey Bee Farm, Large (15 pairs); extension rod sold separately",
+   "target_reason": "Any sale or code at Kline Honey Bee Farm",
+   "stores": ["Kline Honey Bee Farm"],
+   "notes": "For dipping beeswax candles; the large holds 15 pairs."
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-seed-to-bloom",
+   "name": "Sara: From Seed to Bloom (Milli Proust)",
+   "variant": "Hardcover",
+   "regular_price": 30,
+   "target_price": 22,
+   "target_reason": "Usually $23-30",
+   "stores": ["ThriftBooks", "Target", "Amazon", "Barnes & Noble", "Bookshop.org"],
+   "notes": "Hardcover only.",
+   "sources": {
+     "flipp": {"query": "from seed to bloom", "match": ["seed to bloom"]}
+   }
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-treasures-dark",
+   "name": "Sara: Treasures in the Dark (Katherine Wolf)",
+   "variant": "Hardcover",
+   "target_reason": "Lowest new hardcover price; any real sale",
+   "stores": ["Barnes & Noble", "Amazon", "Target", "Bookshop.org"],
+   "notes": "Hardcover only."
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-hobonichi-2027",
+   "name": "Sara: Hobonichi Techo 2027 Original",
+   "variant": "A6, English, book only (covers sold separately)",
+   "regular_price": 20,
+   "target_reason": "Any real sale; also note stock, since 2027 books sell out",
+   "stores": ["hobonichi.com", "Amazon", "JetPens", "Etsy"],
+   "notes": "Book only. Flag low stock."
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-photo-printer",
+   "name": "Sara: Canon IVY 2 mini photo printer",
+   "variant": "Canon IVY 2 only (Kodak Step Slim no longer wanted); any color",
+   "regular_price": 99.99,
+   "target_reason": "Any real sale below Canon's $99.99 list price",
+   "stores": ["Walmart", "Target", "Best Buy", "Amazon", "usa.canon.com", "Staples"],
+   "notes": "Only the Canon IVY 2. Must arrive by Christmas.",
+   "sources": {
+     "flipp": {"query": "canon ivy", "match": ["canon"], "any": ["ivy"]},
+     "slickdeals": {"query": "canon ivy 2", "match": ["ivy"]}
+   },
+   "must_mention": ["ivy"],
+   "active": false
+  },
+  {
+   "kind": "gift",
+   "unit": "item",
+   "id": "sara-flower-supplies",
+   "name": "Sara: Flower arranging supplies",
+   "variant": "Velvet ribbon, flower vessels, ceramic flower frogs, frog glue, green floral tape, bouquet wrapping paper",
+   "target_reason": "Sitewide sales or codes at her favorite shops",
+   "stores": ["Oh Flora Store", "Camilia Supply", "The Floral Society"],
+   "notes": "Favorites: Oh Flora Store and Camilia Supply (ships from Canada). Any store is fine."
+  },
+  {
+   "id": "gift-quince-wallet",
+   "name": "Mala: Quince Italian Pebbled Leather Continental Wallet",
+   "variant": "Cognac, women's (zip-around continental)",
+   "kind": "gift",
+   "unit": "item",
+   "regular_price": 52.0,
+   "target_reason": "Any real sale or sitewide code at quince.com",
+   "stores": ["quince.com"],
+   "notes": "Gift for Mala; must arrive by Christmas. Cognac only (other colors sometimes $49.90).",
+   "sources": {
+     "slickdeals": {"query": "quince", "match": ["quince"]}
+   },
+   "url": "https://www.quince.com/women/italian-pebbled-leather-continental-wallet?color=cognac&gender=women"
+  },
+  {
+   "id": "sara-red-sox-dad-hat",
+   "name": "Sara: Mitchell & Ness Red Sox dad hat",
+   "variant": "Navy, unstructured 'Dad Hat' (Late Night 1904 Dad line), red sock 'BOSTON' logo",
+   "kind": "gift",
+   "unit": "item",
+   "regular_price": 30.0,
+   "target_reason": "Any price at or under $30 new; resale only if new or like-new",
+   "stores": ["mitchellandness.com", "Lids", "Fanatics", "eBay", "Mercari", "Poshmark"],
+   "notes": "Must be the navy dad hat with the red sock 'BOSTON' logo (photo from Sara). Report whether it's in stock anywhere, even at full price. A 2013 World Series Champions Red Sox cap is a welcome alternative. Known listing: eBay item 157850800206 (eBay blocks automated page reads; use search results).",
+   "sources": {
+     "slickdeals": {"query": "mitchell ness red sox", "match": ["red sox"]}
+   },
+   "url": "https://www.ebay.com/itm/157850800206"
+  },
+  {
+   "id": "sara-athleta-clouds-vest",
+   "name": "Sara: Athleta In the Clouds Vest (Hoktown alternative)",
+   "variant": "Women's M; the color in your link (Athleta product 1174538022, color code 802)",
+   "kind": "gift",
+   "unit": "item",
+   "regular_price": 129.0,
+   "target_reason": "Any real sale below the $129 list price; best price wins",
+   "stores": ["athleta.gap.com", "Gap Inc. sites", "eBay", "Poshmark"],
+   "url": "https://athleta.gap.com/browse/product.do?pid=1174538022&vid=2",
+   "notes": "Alternative to the Hoktown fleece vest; buy one or the other. Athleta stacks extra % off codes on sale items: report the final price with any code. Size M; confirm the color matches the link.",
+   "sources": {
+     "slickdeals": {"query": "athleta", "match": ["athleta"]}
+   }
+  },
+  {
+   "id": "caroline-hoka-bondi-9",
+   "name": "Caroline: Hoka Bondi 9",
+   "variant": "Women's, Rose Latte/Rose Cream (RLTT), Regular width, size 9",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any real sale below Hoka's list price",
+   "stores": ["hoka.com", "Zappos", "REI", "Running Warehouse", "Dick's", "Fleet Feet", "Amazon", "Slickdeals"],
+   "notes": "Gift for Caroline. Only color RLTT, regular (B) width, women's 9; confirm the size is in stock.",
+   "sources": {
+     "slickdeals": {"query": "hoka bondi 9", "match": ["bondi"]}
+   },
+   "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/bondi-9/1162012.html"
+  },
+  {
+   "id": "caroline-zink-paper-100",
+   "name": "Caroline: Canon Zink photo sticker paper",
+   "variant": "100 sheets, 2x3 (for the Canon mini printer)",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any real sale below Canon's list price",
+   "stores": ["usa.canon.com", "Amazon", "Walmart", "Target", "Best Buy"],
+   "notes": "Gift for Caroline. 100-sheet pack only; compare price per sheet if only other pack sizes are on sale.",
+   "sources": {
+     "slickdeals": {"query": "zink paper", "match": ["zink"]}
+   },
+   "url": "https://www.usa.canon.com/shop/p/zink-photo-sticker-paper-100-sheets"
+  },
+  {
+   "id": "caroline-little-seed-deodorant",
+   "name": "Caroline: Little Seed Farm charcoal deodorant",
+   "variant": "Activated charcoal deodorant (any size/scent)",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any sale or sitewide code",
+   "stores": ["littleseedfarm.com", "Amazon"],
+   "notes": "Gift for Caroline. Report sitewide Black Friday codes at littleseedfarm.com.",
+   "url": "https://littleseedfarm.com"
+  },
+  {
+   "id": "caroline-hair-dryer-brush",
+   "name": "Caroline: hair dryer / straightener brush",
+   "variant": "Amazon ASIN B0971Q5X3G (exact product in the link)",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any real sale below Amazon's usual price",
+   "stores": ["Amazon", "Slickdeals"],
+   "notes": "Gift for Caroline. Exact product only; note any clip-on coupon.",
+   "url": "https://www.amazon.com/dp/B0971Q5X3G"
+  },
+  {
+   "id": "caroline-workout-bands",
+   "name": "Caroline: workout bands",
+   "variant": "Either Amazon ASIN B07DWSPQQY or B08DLXZKF7",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any real sale below Amazon's usual price",
+   "stores": ["Amazon"],
+   "notes": "Gift for Caroline. Two acceptable options; record each with its ASIN in the note. Second link: https://www.amazon.com/dp/B08DLXZKF7",
+   "url": "https://www.amazon.com/dp/B07DWSPQQY"
+  },
+  {
+   "id": "caroline-hand-mixer",
+   "name": "Caroline: kitchen hand mixer",
+   "variant": "Any brand; well-reviewed (e.g. KitchenAid, Cuisinart, Breville, Hamilton Beach)",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "A well-reviewed model at a real sale price (scan's assessment decides)",
+   "stores": ["Amazon", "Target", "Walmart", "Kohl's", "Best Buy", "Macy's", "Costco", "Slickdeals"],
+   "notes": "Gift for Caroline. Flag well-reviewed hand mixers at a good sale price; note brand, model and the usual price.",
+   "sources": {
+     "slickdeals": {"query": "hand mixer", "match": ["hand mixer"]},
+     "flipp": {"query": "hand mixer", "match": ["mixer"]}
+   }
+  },
+  {
+   "id": "caroline-decaf-whole-bean",
+   "name": "Caroline: decaf whole-bean coffee",
+   "variant": "Any well-reviewed brand, whole bean",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "A well-reviewed decaf at a real sale price (scan's assessment decides)",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Costco", "Walmart", "Amazon"],
+   "notes": "Gift for Caroline. Whole bean only (not ground or pods).",
+   "sources": {
+     "flipp": {"query": "decaf whole bean coffee", "match": ["decaf"]}
+   }
+  },
+  {
+   "id": "caroline-decaf-espresso",
+   "name": "Caroline: decaf espresso beans",
+   "variant": "Any well-reviewed brand, whole-bean decaf espresso",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "A well-reviewed decaf espresso at a real sale price (scan's assessment decides)",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Costco", "Walmart", "Amazon"],
+   "notes": "Gift for Caroline. Whole-bean decaf espresso roast.",
+   "sources": {
+     "flipp": {"query": "decaf espresso", "match": ["decaf"]}
+   }
+  },
+  {
+   "id": "caroline-dark-chocolate-62",
+   "name": "Caroline: 62% dark chocolate",
+   "variant": "Any brand, 62% cacao",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Any real sale (scan's assessment decides)",
+   "stores": ["Kroger", "Publix", "Whole Foods", "Costco", "Walmart", "Amazon"],
+   "notes": "Gift for Caroline. 62% cacao specifically.",
+   "sources": {
+     "flipp": {"query": "dark chocolate", "match": ["dark chocolate"]}
+   }
+  },
+  {
+   "id": "caroline-gift-cards",
+   "name": "Caroline: gift-card bonus offers",
+   "variant": "Texas Roadhouse, Starbucks, Aleia, Amada (tapas), 2nd American, NNH thrift store",
+   "kind": "gift",
+   "unit": "item",
+   "target_reason": "Current bonus or discount offer only (scan's assessment decides)",
+   "stores": ["Texas Roadhouse", "Starbucks", "Aleia", "Amada", "2nd American", "NNH thrift store", "Costco"],
+   "notes": "Gift for Caroline. No price to track: report only a current bonus-card offer (e.g. buy $50 get $10) or discounted gift cards (e.g. Costco). Record in notes, or as an observation with price = what you pay and regular_price = card value."
+  },
+  {
+   "id": "hello-toothpaste",
+   "name": "Hello toothpaste (any variety)",
+   "variant": "Any adult Hello toothpaste; compare per oz (usual: 4.7 oz tube about $4.99, $1.06/oz; multi-packs count)",
+   "kind": "grocery",
+   "unit": "oz",
+   "typical_unit_price": 1.06,
+   "stores": ["Target", "Walmart", "Kroger", "Publix", "CVS", "Walgreens", "Amazon", "Costco"],
+   "sources": {
+     "kroger": {"term": "hello toothpaste", "match": ["hello"], "any": ["toothpaste"], "exclude": ["kids", "floss", "mouthwash", "toothbrush", "brush", "rinse", "deodorant", "mint strips", "colgate", "optic white"]},
+     "flipp": {"query": "hello toothpaste", "match": ["hello"], "any": ["toothpaste", "oral care"], "exclude": ["kids", "floss", "mouthwash", "toothbrush", "brush", "rinse", "deodorant", "mint strips", "colgate", "optic white"]},
+     "slickdeals": {"query": "hello toothpaste", "match": ["hello", "toothpaste"]}
+   }
+  },
+  {
+   "id": "blue-buffalo-tastefuls-sensitive",
+   "name": "Blue Buffalo Tastefuls Sensitive Stomach dry cat food",
+   "variant": "Adult, Chicken & Brown Rice, dry; compare per lb, any bag size (usual: 3 lb bag $13.48 at Amazon, $4.49/lb)",
+   "kind": "grocery",
+   "unit": "lb",
+   "typical_unit_price": 4.4933,
+   "stores": ["Target", "Walmart", "Kroger", "Publix", "PetSmart", "Petco", "Chewy", "Amazon", "Costco"],
+   "sources": {
+     "kroger": {"term": "blue buffalo tastefuls sensitive stomach cat food", "match": ["blue buffalo", "sensitive stomach"], "exclude": ["wet", "canned", "can", "pate", "kitten", "indoor", "weight", "hairball", "treats", "tastefuls cups", "senior", "mature", "dog", "salmon", "turkey", "fish", "pouch"]},
+     "flipp": {"query": "blue buffalo cat food", "match": ["blue buffalo"], "any": ["cat food", "cat", "tastefuls"], "exclude": ["dog", "puppy", "wet", "canned", "treats"]},
+     "slickdeals": {"query": "blue buffalo cat food", "match": ["blue buffalo", "cat"], "exclude": ["dog", "puppy"]}
+   }
+  }
+ ]
 }

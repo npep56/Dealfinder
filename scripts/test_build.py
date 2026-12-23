@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import build
+import watchlist
 
 SETTINGS = {
     "want_close_margin": 0.1,
@@ -61,6 +62,11 @@ class JudgeTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
+    def build(self, *scans, items=ITEMS):
+        for s in scans:
+            s["label"] = s["run"]
+        return build.build(SETTINGS, items, list(scans))
+
     def test_best_sighting_wins_and_history_kept(self):
         scans = [scan("2026-11-08", {"item": "clog", "store": "A", "price": 160}),
                  scan("2026-11-09", {"item": "clog", "store": "A", "price": 160},
@@ -77,9 +83,24 @@ class BuildTests(unittest.TestCase):
         items = dict(ITEMS, clog=dict(CLOG, active=False))
         scans = [scan("2026-11-09", {"item": "clog", "store": "A", "price": 120})]
         scans[0]["label"] = "daily"
-        rows, history, _ = build.build(SETTINGS, items, scans)
+        rows, history, runs = build.build(SETTINGS, items, scans)
         self.assertNotIn("clog", [r["id"] for r in rows])
-        self.assertEqual(len(history), 1)
+        self.assertEqual((history, runs[0]["deals"]), ([], 1))
+
+    def test_history_keeps_the_best_price_per_store(self):
+        kroger = "Kroger (3600 Dallas Hwy SW, Marietta)"
+        rows, history, _ = self.build(scan("2026-11-09", {"item": "butter", "store": kroger, "price": 5, "size": 8},
+                                           {"item": "butter", "store": kroger, "price": 8, "size": 16}))
+        self.assertEqual([(h["store"], h["price"]) for h in history], [("Kroger", 8)])
+
+    def test_deal_ends_with_its_end_date(self):
+        rows, _, _ = self.build(scan("2026-12-20", {"item": "clog", "store": "A", "price": 100, "ends": "2026-12-20"},
+                                     {"item": "tight", "store": "A", "price": 90, "regular_price": 128, "ends": "2026-12-20"},
+                                     {"item": "tight", "store": "B", "price": 100, "regular_price": 128}),
+                                scan("2026-12-21"))
+        rows = {r["id"]: r for r in rows}
+        self.assertEqual((rows["clog"]["status"], rows["clog"]["note"]), ("Watching", "Ended 12/20."))
+        self.assertEqual((rows["tight"]["status"], rows["tight"]["store"]), ("Deal", "B"))
 
     def test_skip_stores_are_ignored(self):
         items = dict(ITEMS, clog=dict(CLOG, skip_stores=["Kith"]))
@@ -153,8 +174,27 @@ class SummaryTests(unittest.TestCase):
     def test_deal_line(self):
         rows = [dict(build.blank_row(CLOG), status="Deal", price=120, store="rothys.com", pct_off=0.25,
                      code="FORYOU26", last_seen="2026-11-09")]
-        text = build.summary(SETTINGS, rows, [{"date": "2026-11-09"}])
+        text = build.summary(SETTINGS, ITEMS, rows, [{"date": "2026-11-09"}])
         self.assertEqual(text.splitlines()[:2], ["1 deal today:", "• Clog $120 at rothys.com, 25% off, code FORYOU26"])
+
+    def test_removed_items_and_extra_deals(self):
+        row = dict(build.blank_row(CLOG), status="Deal", price=120, store="A", last_seen="2026-11-09")
+        scans = [{"date": "2026-11-09"}]
+        text = build.summary(SETTINGS, {"clog": dict(CLOG, removed=True)}, [row], scans)
+        self.assertEqual(text.splitlines()[0], "No notable deals today.")
+        text = build.summary(SETTINGS, ITEMS, [row] * (build.SUMMARY_DEALS + 2), scans)
+        self.assertIn("+ 2 more on the dashboard", text)
+
+
+class WatchlistTests(unittest.TestCase):
+    def test_removed_list_round_trip(self):
+        folder = Path(tempfile.mkdtemp())
+        (folder / "w.json").write_text(json.dumps({"settings": {}, "items": [CLOG, dict(TIGHT, active=False), BUTTER]}))
+        watchlist.save_removed(["clog"], ITEMS, folder / "r.json")
+        _, items = watchlist.load(folder / "w.json", folder / "r.json")
+        self.assertEqual([i for i, item in items.items() if watchlist.is_watched(item)], ["butter"])
+        with self.assertRaises(watchlist.DataError):
+            watchlist.save_removed(["nope"], ITEMS, folder / "r.json")
 
 
 if __name__ == "__main__":

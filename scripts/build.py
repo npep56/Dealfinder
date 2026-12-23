@@ -2,9 +2,10 @@
 """Turn watchlist.json and data/scans/*.json into dashboard data and a phone summary.
 
 Writes to out/:
-  items.json    one row per watched item, with its current verdict
-  history.json  one row per price sighting, across all scans
-  runs.json     one row per scan run, newest first
+  items.json    one row per item, with its current verdict (also items taken off with the
+                dashboard's Remove button, so Restore works at once; the page hides them)
+  history.json  the best price per item, store and scan
+  runs.json     one row per scan run, newest first, for the last RUNS_KEPT runs
   summary.txt   the push-notification text for the latest run
 
 Every run judges deals by the same fixed rules (thresholds live in watchlist.json):
@@ -16,29 +17,27 @@ Every run judges deals by the same fixed rules (thresholds live in watchlist.jso
            median regular unit price seen in past scans.
 When no target or normal price is known, the scan's own "assessment" decides.
 Sightings that are sold out (in_stock false) or expired (ends before the scan date) are
-skipped. A Deal or Close not seen again within deal_stale_days drops to Watching.
+skipped. A Deal or Close drops to Watching once its end date passes, or when it isn't seen
+again within deal_stale_days.
 
 Usage: python3 scripts/build.py [--check]    --check validates the data and writes nothing
 """
 import json
+import re
 import statistics
 import sys
 from collections import Counter
 from datetime import date
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
+import watchlist
+from watchlist import OUT, ROOT, DataError
 
 STATUSES = ("Deal", "Close", "Watching", "No price yet")
 RANK = {status: i for i, status in enumerate(STATUSES)}
 ASSESSMENT_STATUS = {"deal": "Deal", "close": "Close", "none": "Watching"}
-KINDS = ("want", "gift", "grocery")
+RUNS_KEPT = 30      # scans shown in the dashboard's log
+SUMMARY_DEALS = 6   # deals spelled out in the notification
 KIND_LABEL = {"want": "Want", "gift": "Gift", "grocery": "Grocery"}
-
-
-class DataError(Exception):
-    """A watchlist or scan file that breaks the format described in SCAN.md."""
 
 
 # ---------------------------------------------------------------- loading
@@ -53,21 +52,6 @@ def parse_day(value, where):
         return date.fromisoformat(value)
     except (TypeError, ValueError):
         raise DataError(f"{where}: {value!r} is not a YYYY-MM-DD date") from None
-
-
-def load_watchlist(path):
-    data = json.loads(path.read_text())
-    settings, items = data["settings"], {}
-    for item in data["items"]:
-        where = f"watchlist.json: {item.get('id')!r}"
-        if item.get("id") in items:
-            raise DataError(f"{where}: duplicate item id")
-        if item.get("kind") not in KINDS:
-            raise DataError(f"{where}: kind must be one of {', '.join(KINDS)}")
-        if not item.get("unit"):
-            raise DataError(f"{where}: needs a unit (item, oz, bar, stick)")
-        items[item["id"]] = item
-    return settings, items
 
 
 def check_observation(o, items, where):
@@ -182,17 +166,15 @@ def blank_row(item):
         "variant": item.get("variant", ""),
         "kind": KIND_LABEL[item["kind"]],
         "unit": item["unit"],
-        "stores": ", ".join(item.get("stores", [])),
         "target": item.get("target_price"),
-        "target_reason": item.get("target_reason", ""),
         "status": "No price yet",
         "status_rank": RANK["No price yet"],
         "price": None,
         "unit_price": None,
+        "usual_price": None,
+        "pct_off": None,
         "store": "",
         "url": "",
-        "pct_off": None,
-        "compare_to": None,
         "ends": "",
         "code": "",
         "final_sale": False,
@@ -201,6 +183,11 @@ def blank_row(item):
         "lowest_unit_price": None,
         "observations": 0,
     }
+
+
+def store_label(store):
+    """The Kroger API names the exact shop, "Kroger (3600 Dallas Hwy SW, Marietta)"; show "Kroger"."""
+    return re.sub(r"^Kroger \(.*\)$", "Kroger", store)
 
 
 def skipped_store(item, o):
@@ -218,93 +205,102 @@ def usable(o, scan):
     return o.get("in_stock") is not False and not (o.get("ends") and o["ends"] < scan["date"])
 
 
-def build(settings, items, scans):
+def usual_price(item, o, compare):
+    """What this package normally costs, for showing next to the price."""
+    if item["kind"] == "grocery":
+        return round(compare * (o.get("size") or 1), 2) if compare else None
+    return o.get("regular_price") or item.get("regular_price")
+
+
+def judged_sightings(settings, items, scans):
+    """Yield (scan, item, observation, status, pct_off, compared_to) for every sighting that counts."""
     regulars = {}
     for s in scans:
         for o in s.get("observations", []):
             rup = regular_unit_price(o)
             if rup and items[o["item"]]["kind"] == "grocery":
                 regulars.setdefault(o["item"], []).append(rup)
-
-    history, latest = [], {}
     for s in scans:
-        this_run = {}
         for o in s.get("observations", []):
-            if not usable(o, s) or skipped_store(items[o["item"]], o):
-                continue
             item = items[o["item"]]
-            status, pct, compare = judge(item, o, settings, regulars.get(o["item"], []))
-            history.append({
-                "date": s["date"],
-                "run": s["label"],
-                "item": o["item"],
-                "name": item["name"],
-                "store": o["store"],
-                "price": o["price"],
-                "unit_price": unit_price(o),
-                "unit": item["unit"],
-                "status": status,
-            })
-            this_run.setdefault(o["item"], []).append((o, status, pct, compare))
-        for item_id, sightings in this_run.items():
-            latest[item_id] = (s["date"], sightings)
+            if usable(o, s) and not skipped_store(item, o):
+                yield s, item, o, *judge(item, o, settings, regulars.get(item["id"], []))
 
-    last_scan = date.fromisoformat(scans[-1]["date"]) if scans else None
-    stale_days = settings.get("deal_stale_days", 3)
-    rows = []
-    for item in items.values():
+
+def item_row(item, sightings, past, today, stale_days):
+    """One dashboard row from an item's latest sightings [(day, o, status, pct, compare)]."""
+    row = blank_row(item)
+    if not sightings:
+        return row
+    # Best sighting: still running, then best status, then cheapest per unit.
+    ended = lambda o: bool(o.get("ends")) and o["ends"] < today
+    day, o, status, pct, compare = min(sightings, key=lambda t: (ended(t[1]), RANK[t[2]], unit_price(t[1])))
+    note = o.get("note") or ""
+    if status in ("Deal", "Close"):
+        age = (date.fromisoformat(today) - date.fromisoformat(day)).days
+        if ended(o):
+            status, note = "Watching", f"Ended {short_day(o['ends'])}. {note}".strip()
+        elif age > stale_days:
+            status, note = "Watching", f"Not seen in the last {age} days. {note}".strip()
+    row.update({
+        "status": status,
+        "status_rank": RANK[status],
+        "price": o["price"],
+        "unit_price": unit_price(o),
+        "usual_price": usual_price(item, o, compare),
+        "pct_off": pct,
+        "store": store_label(o["store"]),
+        "url": o.get("url") or "",
+        "ends": o.get("ends") or "",
+        "code": o.get("code") or "",
+        "final_sale": bool(o.get("final_sale")),
+        "note": note,
+        "last_seen": day,
+        "lowest_unit_price": min(past),
+        "observations": len(past),
+    })
+    return row
+
+
+def run_row(scan, statuses):
+    sources = scan.get("sources", [])
+    return {
+        "date": scan["date"],
+        "run": scan["label"],
+        "headline": scan.get("headline", ""),
+        "deals": statuses["Deal"],
+        "close": statuses["Close"],
+        "prices_checked": sum(statuses.values()),
+        "sources_failed": ", ".join(x.get("name", "?") for x in sources if not x.get("ok")),
+        "notes": " • ".join(scan.get("notes", [])),
+        "gaps": " • ".join(scan.get("gaps", [])),
+    }
+
+
+def build(settings, items, scans):
+    """Return the dashboard's (item rows, history rows, run rows)."""
+    best, latest, past, counts = {}, {}, {}, {}
+    for s, item, o, status, pct, compare in judged_sightings(settings, items, scans):
+        run = (s["date"], s["label"])
+        counts.setdefault(run, Counter())[status] += 1
         if item.get("active") is False:
-            continue  # removed from the watchlist; its history stays
-        row = blank_row(item)
-        past = [h["unit_price"] for h in history if h["item"] == item["id"]]
-        if past:
-            row["lowest_unit_price"] = min(past)
-            row["observations"] = len(past)
-        if item["id"] in latest:
-            day, sightings = latest[item["id"]]
-            # Best sighting: best status first, then cheapest per unit.
-            o, status, pct, compare = min(sightings, key=lambda t: (RANK[t[1]], unit_price(t[0])))
-            row.update({
-                "status": status,
-                "status_rank": RANK[status],
-                "price": o["price"],
-                "unit_price": unit_price(o),
-                "store": o["store"],
-                "url": o.get("url") or "",
-                "pct_off": pct,
-                "compare_to": compare,
-                "ends": o.get("ends") or "",
-                "code": o.get("code") or "",
-                "final_sale": bool(o.get("final_sale")),
-                "note": o.get("note") or "",
-                "last_seen": day,
-            })
-            age = (last_scan - date.fromisoformat(day)).days
-            if status in ("Deal", "Close") and age > stale_days:
-                row["status"], row["status_rank"] = "Watching", RANK["Watching"]
-                row["note"] = f"Not seen in the last {age} days. {row['note']}".strip()
-        rows.append(row)
-    rows.sort(key=lambda r: (r["status_rank"], -(r["pct_off"] or 0), r["name"]))
+            continue  # gone for good: only the run's counts remember it
+        past.setdefault(item["id"], []).append(unit_price(o))
+        if latest.get(item["id"], (None,))[0] != run:
+            latest[item["id"]] = (run, [])
+        latest[item["id"]][1].append((s["date"], o, status, pct, compare))
+        point = {"date": s["date"], "item": item["id"], "store": store_label(o["store"]),
+                 "price": o["price"], "unit_price": unit_price(o), "status": status}
+        key = (*run, item["id"], point["store"])
+        if key not in best or point["unit_price"] < best[key]["unit_price"]:
+            best[key] = point
 
-    runs = []
-    for s in scans:
-        statuses = [h["status"] for h in history if h["date"] == s["date"] and h["run"] == s["label"]]
-        sources = s.get("sources", [])
-        runs.append({
-            "date": s["date"],
-            "run": s["label"],
-            "time": s.get("time", ""),
-            "headline": s.get("headline", ""),
-            "deals": statuses.count("Deal"),
-            "close": statuses.count("Close"),
-            "prices_checked": len(statuses),
-            "sources_ok": sum(1 for x in sources if x.get("ok")),
-            "sources_failed": ", ".join(x.get("name", "?") for x in sources if not x.get("ok")),
-            "notes": " • ".join(s.get("notes", [])),
-            "gaps": " • ".join(s.get("gaps", [])),
-        })
-    runs.reverse()  # newest first
-    return rows, history, runs
+    today = scans[-1]["date"] if scans else None
+    rows = [item_row(item, latest.get(i, (None, []))[1], past.get(i), today, settings.get("deal_stale_days", 3))
+            for i, item in items.items() if item.get("active") is not False]
+    rows.sort(key=lambda r: (r["status_rank"], -(r["pct_off"] or 0), r["name"]))
+    runs = [run_row(s, counts.get((s["date"], s["label"]), Counter())) for s in reversed(scans[-RUNS_KEPT:])]
+    return rows, list(best.values()), runs
 
 
 # ---------------------------------------------------------------- summary
@@ -318,27 +314,34 @@ def unit_money(v):
     return f"${v:.3f}".rstrip("0").rstrip(".") if v < 1 else f"${v:.2f}"
 
 
+def short_day(day):
+    return date.fromisoformat(day).strftime("%-m/%-d")
+
+
 def describe_deal(r):
     bits = [f"{r['name']} {money(r['price'])} at {r['store']}"]
     if r["pct_off"] and r["pct_off"] > 0:
         bits.append(f"{round(r['pct_off'] * 100)}% off")
     if r["unit"] != "item" and r["unit_price"]:
         bits.append(f"{unit_money(r['unit_price'])}/{r['unit']}")
-    if r["code"]:
-        bits.append(f"code {r['code']}")
+    if r["code"]:  # a promo code is one word; anything longer explains the offer
+        bits.append(r["code"] if " " in r["code"] else f"code {r['code']}")
     if r["ends"]:
-        bits.append("ends " + date.fromisoformat(r["ends"]).strftime("%-m/%-d"))
+        bits.append(f"ends {short_day(r['ends'])}")
     return "• " + ", ".join(bits)
 
 
-def summary(settings, rows, scans):
+def summary(settings, items, rows, scans):
+    """The notification text: deals seen in the latest scan, for items still being watched."""
     latest = scans[-1]["date"] if scans else None
-    fresh = [r for r in rows if latest and r["last_seen"] == latest]
+    fresh = [r for r in rows if latest and r["last_seen"] == latest and watchlist.is_watched(items[r["id"]])]
     deals = [r for r in fresh if r["status"] == "Deal"]
     close = [r for r in fresh if r["status"] == "Close"]
     if deals:
         lines = [f"{len(deals)} deal{'s' if len(deals) > 1 else ''} today:"]
-        lines += [describe_deal(r) for r in deals[:5]]
+        lines += [describe_deal(r) for r in deals[:SUMMARY_DEALS]]
+        if len(deals) > SUMMARY_DEALS:
+            lines.append(f"+ {len(deals) - SUMMARY_DEALS} more on the dashboard")
     else:
         lines = ["No notable deals today."]
         if close:
@@ -353,18 +356,19 @@ def summary(settings, rows, scans):
 
 def main(argv):
     try:
-        settings, items = load_watchlist(ROOT / "watchlist.json")
+        settings, items = watchlist.load()
         scans = load_scans(ROOT / "data" / "scans", items)
     except (DataError, json.JSONDecodeError, KeyError) as e:
         sys.exit(f"build.py: {e}")
     rows, history, runs = build(settings, items, scans)
     if "--check" in argv:
-        print(f"OK: {len(items)} items, {len(scans)} scans, {len(history)} sightings")
+        watched = sum(map(watchlist.is_watched, items.values()))
+        print(f"OK: {watched} of {len(items)} items watched, {len(scans)} scans, {len(history)} prices")
         return
     OUT.mkdir(exist_ok=True)
     for name, data in (("items", rows), ("history", history), ("runs", runs)):
-        (OUT / f"{name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-    text = summary(settings, rows, scans)
+        (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    text = summary(settings, items, rows, scans)
     (OUT / "summary.txt").write_text(text + "\n")
     print(text)
 

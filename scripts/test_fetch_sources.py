@@ -1,4 +1,5 @@
 """Tests for fetch_sources.py that need no network. Run: python3 -m unittest discover scripts"""
+import json
 import unittest
 from unittest import mock
 
@@ -56,17 +57,17 @@ class FlippTests(unittest.TestCase):
             {"id": 2, "merchant_name": "Kroger", "name": "Land O Lakes Butter", "valid_to": "2026-11-18"},
             {"id": 3, "merchant_name": "Target", "name": "Kerrygold butter", "valid_to": "2026-11-01"},
         ]}
-        with mock.patch.object(fs, "get", return_value=__import__("json").dumps(ads)):
+        with mock.patch.object(fs, "get", return_value=json.dumps(ads)):
             leads = fs.from_flipp({"id": "kg"}, {"query": "kerrygold", "match": ["kerrygold"]}, "30303", "2026-11-11")
         self.assertEqual([(l["store"], l["deal"]) for l in leads], [("Publix", "Buy 1 Get 1 FREE")])
 
 
-class RunItemTests(unittest.TestCase):
+class FetchTests(unittest.TestCase):
     def test_one_failing_source_does_not_stop_the_others(self):
         item = {"id": "x", "sources": {"shopify": {"store": "s", "handle": "h"}, "slickdeals": "x"}}
         with mock.patch.object(fs, "from_shopify", side_effect=OSError("blocked")), \
              mock.patch.object(fs, "from_slickdeals", return_value=[{"item": "x"}]):
-            obs, leads, errors = fs.run_item(item, {}, "2026-11-11")
+            obs, leads, errors = fs.fetch([item], {}, "2026-11-11")
         self.assertEqual((obs, len(leads), len(errors)), ([], 1, 1))
 
 
@@ -103,12 +104,21 @@ class KrogerTests(unittest.TestCase):
         self.assertEqual(fs.kroger_size("Chomps Original Beef Sticks", "9.2 oz", "stick", {"unit_oz": 1.15}), 8)
         self.assertEqual(fs.kroger_size("Chomps Original Beef Stick", "1.15 oz", "stick", {"unit_oz": 1.15}), 1)
         self.assertEqual(fs.kroger_size("Scoop Away Litter", "42 lb", "lb", {}), 42)
+        self.assertEqual(fs.kroger_size("Cat Food", "48 oz", "lb", {}), 3)
 
-    def test_duplicate_products_are_listed_once(self):
+    def test_same_price_and_size_is_listed_once(self):
         k = self.kroger()
         k.search.return_value = self.PRODUCTS[:1] * 3
-        obs = fs.from_kroger({"id": "kg", "kind": "grocery", "unit": "oz"}, {"term": "k", "match": ["salted"]}, k, "d")
-        self.assertEqual(len(obs), 1)
+        item = {"id": "kg", "kind": "grocery", "unit": "oz", "sources": {"kroger": {"term": "k", "match": ["salted"]}}}
+        obs, _, errors = fs.fetch([item], {}, "2026-11-11", k)
+        self.assertEqual((len(obs), errors), (1, []))
+
+    def test_groceries_without_a_size_are_left_out(self):
+        k = self.kroger()
+        k.search.return_value = [{"productId": "9", "brand": "Kerrygold", "description": "Salted Butter",
+                                  "items": [{"size": "each", "price": {"regular": 4.99}}]}]
+        item = {"id": "kg", "kind": "grocery", "unit": "oz"}
+        self.assertEqual(fs.from_kroger(item, {"term": "k", "match": ["salted"]}, k, "d"), [])
 
     def test_quoted_keys_are_cleaned(self):
         env = {"KROGER_CLIENT_ID": '<app-123>', "KROGER_CLIENT_SECRET": " 'sec' "}
@@ -137,6 +147,10 @@ class MatchAndSizeTests(unittest.TestCase):
         self.assertFalse(fs.matches("Cedars Organic Cedar's Reserve Olive Hommus, 10 OZ", cfg))
         self.assertFalse(fs.matches("Cedars Reserve Original Hommus", cfg))
 
+    def test_brand_is_not_repeated(self):
+        self.assertEqual(fs.product_text("Kerrygold", "Kerrygold Butter"), "Kerrygold Butter")
+        self.assertEqual(fs.product_text("Cedars", "Hommus"), "Cedars Hommus")
+
     def test_package_size(self):
         self.assertEqual(fs.package_size("Salted Irish Butter, 8 OZ", "oz"), 8)
         self.assertEqual(fs.package_size("Protein Bar 12pk, 1.98 OZ", "bar"), 12)
@@ -157,7 +171,7 @@ class WholeFoodsTests(unittest.TestCase):
 
     def run_wf(self, settings, cfg):
         item = {"id": "kg", "kind": "grocery", "unit": "oz"}
-        with mock.patch.object(fs, "get", return_value=__import__("json").dumps(self.RESULTS)):
+        with mock.patch.object(fs, "get", return_value=json.dumps(self.RESULTS)):
             return fs.from_wholefoods(item, cfg, settings, "2026-11-11")
 
     def test_sale_price_and_expired_sale(self):

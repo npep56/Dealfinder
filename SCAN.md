@@ -4,10 +4,23 @@ This file is the playbook for every scheduled deal scan (daily 8:44am ET, plus t
 Black Friday extra scans). The scheduled task's prompt only says *which* scan to run;
 everything about *how* lives here, so improving the scan means editing this file.
 
-What to watch lives in `watchlist.json`. Each run's findings go in
+What to watch lives in `watchlist.json`; `python3 scripts/watchlist.py` prints the items to
+scan in short form, so there is no need to read the whole file. Each run's findings go in
 `data/scans/YYYY-MM-DD.json`. `scripts/build.py` turns them into verdicts, the
 dashboard data and the notification text, so deals are judged by fixed rules
 instead of by feel.
+
+## 0. Read the dashboard's removed list
+
+The user takes items off with the dashboard's Remove button. Before scanning, list the
+`data/watch/removed` collection of the dashboard (see "Dashboard tools" in step 3) and save
+every `item` id in it:
+
+    python3 scripts/watchlist.py removed <id> <id> ...     # or: removed --none
+
+This rewrites `data/removed.json`; commit it with the scan. Items on it are not scanned,
+reported or put in `notes`. If the list can't be read, keep the file as it is and say so in
+`gaps`. Then run `python3 scripts/watchlist.py` and scan only the items it prints.
 
 ## 1. Gather prices
 
@@ -16,8 +29,8 @@ instead of by feel.
 Run `python3 scripts/fetch_sources.py` first (about 5 seconds). It reads the sources
 listed under each item's `"sources"` in `watchlist.json` and writes `out/sources.json`:
 
-- `observations`: exact prices and stock from the store's own product feed (Rothy's,
-  Wolaco, FitcamX, Janji, ALOHA, Chomps), shelf and sale prices from the Kroger nearest
+- `observations`: exact prices and stock from the store's own product feed (FitcamX,
+  Chomps), shelf and sale prices from the Kroger nearest
   `settings.postal_code` (Kroger API), and regular, sale and Prime prices at the Whole
   Foods in `settings.wholefoods_store`. Copy them into the scan file as they are.
 - `leads`: this week's printed store ads from Flipp (Kroger, Publix, Target, Walmart,
@@ -27,19 +40,19 @@ listed under each item's `"sources"` in `watchlist.json` and writes `out/sources
   not the Lightly Breaded Chunks). Note leads that don't match in `notes`.
 - `errors`: sources that failed. Fill those in by hand below and list them in `gaps`.
 
-Then use web search only for what the sources don't cover: Dyson, Costco (beyond its
-Flipp ad), Amazon, items with no lead, and stores an item lists that the sources skipped. Kroger
-digital coupons are not in the Kroger API; Southern Savers' Kroger post still lists them.
+Then use web search only for what the sources don't cover: Costco (beyond its Flipp ad),
+Amazon, items with no lead, and stores an item lists that the sources skipped. Kroger digital
+coupons are not in the Kroger API; Southern Savers' Kroger post still lists them.
 
 ### Search the web
 
 Search the web (including slickdeals.net) for current sales, price drops, coupons,
-digital coupons and promo codes on every item in `watchlist.json`, at the stores
+digital coupons and promo codes on every watched item, at the stores
 listed for it. Also check Walmart for every item Walmart carries (except store brands
 sold elsewhere).
 
 Read pages with WebFetch and WebSearch rather than curl: direct downloads from Bash
-may be blocked. Open the actual retailer pages and Southern Savers posts; a search
+may be blocked. Don't retry a site that an earlier run's `gaps` lists as blocked. Open the actual retailer pages and Southern Savers posts; a search
 snippet alone is not enough to record a price unless the page can't be read (say so in
 the note). Use subagents in parallel where available (e.g. one for Kroger/Publix ads, one for
 Costco, one for the "want" items, one for Amazon/Target/Slickdeals groceries).
@@ -72,8 +85,8 @@ it says in `data/costco-books/<valid_from>.json`. Daily scans reuse that file.
 2. **When to look for a new book:** every run, check the newest file in
    `data/costco-books/`. If its `valid_to` is less than 10 days away (or there is no file),
    look for the next book (the one starting the day after that `valid_to`). Keep looking on
-   every run until it's found. Don't go back for books that have already started. Search the web (`Costco coupon book <Month> <year>`) for its dates, then
-   find the Slickdeals post for it, titled like "Costco Coupon Book - Nov 16 - Dec 20, 2026".
+   every run until it's found. Don't go back for books that have already started. Search
+   the web (`Costco coupon book <Month> <year>`) for its dates, then find the Slickdeals post for it, titled like "Costco Coupon Book - Nov 16 - Dec 20, 2026".
    Costco97, CostcoInsider, Costrefund, Costcoguides, Krazy Coupon Lady and
    daily.slickdeals.net can't be reached from this environment. The Slickdeals post can.
 3. **Reading the book:** the Slickdeals post holds the pages as image attachments.
@@ -100,22 +113,21 @@ it says in `data/costco-books/<valid_from>.json`. Daily scans reuse that file.
   in each item's `variant`.
 - Gifts must arrive by Christmas: note in each observation whether standard shipping
   arrives by Dec 20 if the store says so, and flag any deal that won't.
-- Look-alikes and secondhand are fine where the item says so (the fleece vest:
-  eBay/Poshmark); record those with the listing condition in the note.
+- Look-alikes and secondhand are fine only where the item says so; record those with the
+  listing condition in the note.
 - No student-discount rule applies to gifts.
 
 ### Rules
-- Skip items with `"active": false`: they were removed from the watchlist.
 - Don't record prices from a store listed in an item's `skip_stores` (sold out there).
 - If an item has `must_mention`, only record products whose name includes one of those
-  words, and put the product name in the note (e.g. Sara's printer: Canon IVY 2 only).
+  words, and put the product name in the note (e.g. only the Canon IVY 2).
 - Match the exact product, variant and size (Califia Cold Brew is not Toasted Coconut;
   Chomplings minis are not Original 1.15 oz sticks).
 - Only record prices you can see on a retailer page, a store weekly ad (including the
   Southern Savers posts), the Costco savings book, or a real Slickdeals post. Ignore
   coupon-aggregator sites with unverified codes.
 - Student discount: for non-grocery items the target prices in `watchlist.json` already
-  account for it. Wolaco and Dyson have no verified student rate (see their notes).
+  account for it.
 - Check that a Slickdeals post is recent and not marked expired before using it.
 
 ## 2. Record the run
@@ -171,25 +183,33 @@ When you learn an item's normal price with confidence, you may set
 1. `python3 scripts/build.py` — validates the scan and writes `out/items.json`,
    `out/history.json`, `out/runs.json` and `out/summary.txt`. Fix any error it reports.
 2. Update the dashboard (`settings.dashboard_url` in `watchlist.json`):
-   - Upload each of the three JSON files with the Artifact tool, one call each:
-     `action: publish, url: <dashboard_url>, asset: true, file_path: out/<name>.json`.
-     Keep each returned `url` (`/_blob/…`).
-   - With ArtifactData, `get` `datasets/items`, `datasets/history`, `datasets/runs` to
-     read their versions, then one `batch` of three `update` writes (each with its
-     `if_version`) setting:
+   - Upload `out/items.json`, `out/history.json` and `out/runs.json` as assets of the
+     dashboard. Keep each returned `url` (`/_blob/…`).
+   - Read `datasets/items`, `datasets/history` and `datasets/runs` for their versions, then
+     update all three in one call, each with its version, setting:
      `source: {kind: "file", url: <returned url>, name: "<name>.json", format: "json"}`,
      `updated: {at: <UTC ISO now>, by: "Daily deal scan"}`,
      `edit: {via: "claude", at: <UTC ISO now>}`.
    - Do not delete the old files or change the dashboard page or anything else in it.
      (Deletes need a person's approval and would stall an unattended run.)
-3. Commit `data/scans/…` (and any `watchlist.json` change) with message
+
+   **Dashboard tools.** Sessions have one of two sets; load them with ToolSearch:
+
+   | Step | `claude-artifacts` connector | Built-in tools |
+   |---|---|---|
+   | Address | `slug: 69ca8a4d-d407-4bb7-a091-272296f4f6b8` | `url: <dashboard_url>` |
+   | Read a collection | `db_list` | `ArtifactData` `list` |
+   | Upload | `upload_asset` (all three files) | `Artifact` `publish`, `asset: true`, one file each |
+   | Update datasets | `db_write`, three `update` ops with `ifVersion` | `ArtifactData` `batch`, with `if_version` |
+3. Commit `data/scans/…`, `data/removed.json` (and any `watchlist.json` change) with message
    `Deal scan <date>` on top of `claude/deal-checks-interface-rz1xgl` (the branch that
    holds every scan) and push it there:
    `git push origin HEAD:claude/deal-checks-interface-rz1xgl`. If that push is refused,
    push to the branch the session started on instead and say which branch in the
    notification.
 4. Send one PushNotification with the text of `out/summary.txt` (it already ends with the
-   dashboard link), plus the new-Costco-book line if this run saved one. Final reply: the same summary plus any gaps.
+   dashboard link), plus the new-Costco-book line if this run saved one. Final reply: the
+   same summary plus any gaps.
 
 If the dashboard or git step fails, still send the notification and say in one line
 what failed.

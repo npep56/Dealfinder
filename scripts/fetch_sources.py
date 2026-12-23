@@ -1,36 +1,30 @@
 #!/usr/bin/env python3
 """Pull prices from structured sources before the web search part of a deal scan.
 
-Each watchlist item can name its sources under "sources" in watchlist.json:
+Each watchlist item names its sources under "sources" in watchlist.json.
 
-  "shopify":    {"store": "rothys.com", "handle": "womens-casual-clog-chestnut",
-                 "variant": ["Chestnut", "10"], "size_from_variant": false}
-                Exact price, compare-at price and stock for the matching variant, read
-                from the store's own product feed. Each entry in "variant" must equal one
-                of the variant's option values; "A|B" accepts either, "Front: 4K*" is a
-                prefix match. With size_from_variant, the first number in the variant
-                title is the pack size (e.g. "24 Pack").
-  "flipp":      {"query": "kerrygold", "match": ["kerrygold"]}
-                (Every source's "match" may be joined by "any": [...] (at least one, e.g.
-                flavors) and "exclude": [...] (none of these words).)
-                This week's printed store ads near settings.postal_code (Kroger, Publix,
-                Target, Walmart and more). "match" words must all appear in the ad title.
-  "slickdeals": "kerrygold butter"  or  {"query": "...", "match": ["arm & hammer"]}
-                Slickdeals posts from the last settings.slickdeals_days days; the object
-                form keeps only posts whose title fits the match rules.
+Exact prices, ready to copy into the scan as observations:
+  "shopify":    {"store": "chomps.com", "handle": "original-beef", "variant": ["24 Pack"],
+                 "size_from_variant": true}
+                Price, compare-at price and stock from the store's own product feed. Each
+                entry in "variant" must equal one of the variant's option values; "A|B"
+                accepts either and "Front: 4K*" is a prefix match. With size_from_variant,
+                the first number in the variant title is the pack size.
   "kroger":     {"term": "kerrygold butter", "match": ["kerrygold", "salted"], "size": 8}
-                Shelf and sale price at the Kroger nearest settings.postal_code, from
-                Kroger's API (needs KROGER_CLIENT_ID and KROGER_CLIENT_SECRET). "match"
-                words must all appear in the brand and description; "size" keeps only
-                that package size.
-
+                Shelf and sale price at the Kroger nearest settings.postal_code (needs
+                KROGER_CLIENT_ID and KROGER_CLIENT_SECRET).
   "wholefoods": {"query": "kerrygold butter", "match": ["kerrygold", "salted"], "size": 8}
-                Regular, sale and Prime member prices at settings.wholefoods_store, from the
-                Whole Foods website's product search. The sale price is used, or the Prime
-                price when settings.prime_member is true.
+                Regular, sale and Prime prices at settings.wholefoods_store. The Prime price
+                counts when settings.prime_member is true.
 
-Shopify, Kroger and Whole Foods results are exact and become ready-made observations. Flipp and Slickdeals
-results are leads: the scan still confirms the product, size and price.
+Leads, where the scan still confirms the product, size and price:
+  "flipp":      {"query": "kerrygold", "match": ["kerrygold"]}
+                This week's printed store ads near settings.postal_code.
+  "slickdeals": "kerrygold butter"  or  {"query": "...", "match": ["arm & hammer"]}
+                Posts from the last settings.slickdeals_days days.
+
+Every source but shopify filters product titles by whole words: all of "match", at least
+one of "any" and none of "exclude". "size" keeps one package size.
 
 Writes out/sources.json ({"observations", "leads", "errors"}) and prints a short report.
 Usage: python3 scripts/fetch_sources.py [item-id ...]
@@ -47,17 +41,63 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
+import watchlist
+from watchlist import OUT
+
 UA = {"User-Agent": "Mozilla/5.0 (deal scan; personal use)"}
 
 
-def get(url, timeout=25):
-    req = urllib.request.Request(url, headers=UA)
+def request(url, headers=None, data=None, timeout=25):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
+
+
+def get(url, params=None):
+    return request(f"{url}?{urllib.parse.urlencode(params)}" if params else url)
+
+
+# ---------------------------------------------------------------- matching products
+
+
+def has_words(text, words):
+    """True when every word or phrase appears in text as a whole word ("salted" is not in "unsalted")."""
+    return all(re.search(rf"(?<![\w']){re.escape(w.lower())}(?![\w'])", text.lower()) for w in words)
+
+
+def matches(text, cfg):
+    """A product title fits an item's source config: every "match" word, at least one of
+    "any" (e.g. flavors) when given, and none of "exclude"."""
+    return (has_words(text, cfg.get("match", []))
+            and (not cfg.get("any") or any(has_words(text, [w]) for w in cfg["any"]))
+            and not any(has_words(text, [w]) for w in cfg.get("exclude", [])))
+
+
+def product_text(brand, name):
+    """"Kerrygold Salted Butter", without repeating a brand the name already starts with."""
+    brand, name = (brand or "").strip(), (name or "").strip()
+    return name if name.lower().startswith(brand.lower()) else f"{brand} {name}"
+
+
+OUNCES = r"(\d+(?:\.\d+)?)\s*(?:fl\.?\s*)?oz\b"
+POUNDS = r"(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b"
+PIECES = r"(\d+)\s*(?:count|ct|pk|pack|-pack|bars?|sticks?)\b"
+
+
+def package_size(text, unit):
+    """Size in the watchlist unit from text like "Salted Butter, 8 OZ", "1 lb" or "8 Count";
+    None when an oz or lb size isn't given, 1 when a piece count isn't."""
+    def number(pattern):
+        m = re.search(pattern, text, re.I)
+        return float(m.group(1)) if m else None
+
+    oz, lb = number(OUNCES), number(POUNDS)
+    if unit == "oz":
+        return oz or (lb * 16 if lb else None)
+    if unit == "lb":
+        return lb or (oz / 16 if oz else None)
+    return number(PIECES) or 1
 
 
 # ---------------------------------------------------------------- shopify
@@ -126,8 +166,8 @@ def from_shopify(item, cfg, today):
 
 
 def from_flipp(item, cfg, postal_code, today):
-    q = urllib.parse.urlencode({"locale": "en-us", "postal_code": postal_code, "q": cfg["query"]})
-    data = json.loads(get(f"https://backflipp.wishabi.com/flipp/items/search?{q}"))
+    data = json.loads(get("https://backflipp.wishabi.com/flipp/items/search",
+                          {"locale": "en-us", "postal_code": postal_code, "q": cfg["query"]}))
     leads = []
     for ad in data.get("items", []):
         name = ad.get("name") or ""
@@ -152,13 +192,12 @@ def from_flipp(item, cfg, postal_code, today):
 # ---------------------------------------------------------------- slickdeals
 
 
-def from_slickdeals(item, cfg, days, today):
+def from_slickdeals(item, cfg, days):
     """cfg is a search string, or {"query": ..., "match"/"any"/"exclude": ...} to filter post titles."""
     if isinstance(cfg, str):
         cfg = {"query": cfg}
-    q = urllib.parse.urlencode({"mode": "frontpage", "searcharea": "deals", "searchin": "first", "rss": 1,
-                                "q": cfg["query"]})
-    root = ET.fromstring(get(f"https://slickdeals.net/newsearch.php?{q}"))
+    root = ET.fromstring(get("https://slickdeals.net/newsearch.php", {
+        "mode": "frontpage", "searcharea": "deals", "searchin": "first", "rss": 1, "q": cfg["query"]}))
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     leads = []
     for post in root.iter("item"):
@@ -166,13 +205,14 @@ def from_slickdeals(item, cfg, days, today):
             posted = parsedate_to_datetime(post.findtext("pubDate"))
         except (TypeError, ValueError):
             continue
-        if posted < cutoff or not matches(post.findtext("title") or "", cfg):
+        title = post.findtext("title") or ""
+        if posted < cutoff or not matches(title, cfg):
             continue
         leads.append({
             "item": item["id"],
             "source": "Slickdeals",
             "store": "",
-            "title": post.findtext("title") or "",
+            "title": title,
             "deal": "",
             "valid": f"posted {posted.date()}",
             "url": post.findtext("link") or "",
@@ -197,14 +237,10 @@ class Kroger:
         if not (cid and secret):
             raise RuntimeError("KROGER_CLIENT_ID / KROGER_CLIENT_SECRET not set")
         basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
-        req = urllib.request.Request(
-            f"{self.API}/connect/oauth2/token", method="POST",
-            data=b"grant_type=client_credentials&scope=product.compact",
-            headers={**UA, "Authorization": f"Basic {basic}",
-                     "Content-Type": "application/x-www-form-urlencoded"})
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
-                self.token = json.loads(r.read())["access_token"]
+            self.token = json.loads(request(
+                f"{self.API}/connect/oauth2/token", {"Authorization": f"Basic {basic}"},
+                b"grant_type=client_credentials&scope=product.compact"))["access_token"]
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"Kroger sign-in refused (HTTP {e.code}): check KROGER_CLIENT_ID "
                                "and KROGER_CLIENT_SECRET") from None
@@ -220,58 +256,32 @@ class Kroger:
         self.store_name = f"Kroger ({s['address']['addressLine1']}, {s['address']['city']})"
 
     def call(self, path, params):
-        req = urllib.request.Request(f"{self.API}/{path}?{urllib.parse.urlencode(params)}",
-                                     headers={**UA, "Authorization": f"Bearer {self.token}"})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return json.loads(r.read())
+        return json.loads(request(f"{self.API}/{path}?{urllib.parse.urlencode(params)}",
+                                  {"Authorization": f"Bearer {self.token}"}))
 
     def search(self, term):
         return self.call("products", {"filter.term": term, "filter.locationId": self.location_id,
                                       "filter.limit": 20})["data"]
 
 
-def has_words(text, words):
-    """True when every word or phrase appears in text as a whole word ("salted" is not in "unsalted")."""
-    return all(re.search(rf"(?<![\w']){re.escape(w.lower())}(?![\w'])", text.lower()) for w in words)
-
-
-def matches(text, cfg):
-    """A product title fits an item's source config: every "match" word, at least one of
-    "any" (e.g. flavors) when given, and none of "exclude"."""
-    return (has_words(text, cfg.get("match", []))
-            and (not cfg.get("any") or any(has_words(text, [w]) for w in cfg["any"]))
-            and not any(has_words(text, [w]) for w in cfg.get("exclude", [])))
-
-
-def size_number(text):
-    m = re.search(r"\d+(?:\.\d+)?", text or "")
-    return float(m.group()) if m else None
-
-
-def kroger_size(text, size_text, unit, cfg):
-    """Package size in the watchlist unit from Kroger's size text ("8 oz", "4 ct / 16 oz", "9.2 oz").
+def kroger_size(name, size_text, unit, cfg):
+    """Package size in the watchlist unit from Kroger's size text ("8 oz", "4 ct / 16 oz").
     Kroger's ounces are the package total, also when a count is given."""
-    if unit == "oz":
-        oz = package_size(size_text or "", "oz")
-        lb = package_size(size_text or "", "lb")
-        return oz or (lb * 16 if lb else None)
-    if unit == "lb":
-        return package_size(size_text or "", "lb") or size_number(size_text)
-    # Sticks and bars: a pack count in the name or size, else total ounces / ounces per piece.
-    n = package_size(f"{text} {size_text or ''}", unit)
-    if n and n > 1:
-        return n
-    oz = package_size(size_text or "", "oz")
-    if oz and cfg.get("unit_oz"):
+    size_text = size_text or ""
+    if unit in ("oz", "lb"):
+        return package_size(size_text, unit)
+    count = package_size(f"{name} {size_text}", unit)
+    oz = package_size(size_text, "oz")
+    if count == 1 and oz and cfg.get("unit_oz"):  # sticks and bars sold by weight
         return max(1, round(oz / cfg["unit_oz"]))
-    return n or 1
+    return count
 
 
 def from_kroger(item, cfg, kroger, today):
     """Products whose description fits the item's rules, priced at the nearest Kroger."""
-    observations, seen = [], set()
+    observations = []
     for p in kroger.search(cfg["term"]):
-        text = f"{p.get('brand', '')} {p.get('description', '')}"
+        text = product_text(p.get("brand"), p.get("description"))
         if not matches(text, cfg):
             continue
         for it in p.get("items", []):
@@ -280,19 +290,15 @@ def from_kroger(item, cfg, kroger, today):
             if not regular:
                 continue
             size = kroger_size(text, it.get("size"), item["unit"], cfg) if item["kind"] == "grocery" else None
-            if cfg.get("size") and size != cfg["size"]:
-                continue  # a different package size
-            key = (p.get("productId"), it.get("size"))
-            if key in seen:
-                continue
-            seen.add(key)
+            if (item["kind"] == "grocery" and not size) or (cfg.get("size") and size != cfg["size"]):
+                continue  # no size to compare by, or a different package size
             o = {
                 "item": item["id"],
                 "store": kroger.store_name,
                 "price": promo if promo and 0 < promo < regular else regular,
                 "regular_price": regular,
                 "url": f"https://www.kroger.com/p/-/{p.get('productId')}",
-                "note": f"{text.strip()} {it.get('size', '')} (Kroger API, {today}).".replace("  ", " "),
+                "note": f"{text} {it.get('size') or ''} (Kroger API, {today}).".replace("  ", " "),
             }
             if size:
                 o["size"] = size
@@ -303,31 +309,18 @@ def from_kroger(item, cfg, kroger, today):
 # ---------------------------------------------------------------- whole foods
 
 
-def package_size(name, unit):
-    """Size in the watchlist unit from a product name like "Salted Butter, 8 OZ" or "8 Count"."""
-    if unit == "oz":
-        m = re.search(r"(\d+(?:\.\d+)?)\s*(?:fl\.?\s*)?oz\b", name, re.I)
-    elif unit == "lb":
-        m = re.search(r"(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\b", name, re.I)
-    else:  # stick, bar: a pack count, else a single
-        m = re.search(r"(\d+)\s*(?:count|ct|pk|pack|-pack|bars?|sticks?)\b", name, re.I)
-        if not m:
-            return 1
-    return float(m.group(1)) if m else None
-
-
 def from_wholefoods(item, cfg, settings, today):
     """Regular, sale and Prime member prices at the Whole Foods in settings.wholefoods_store."""
     store = settings["wholefoods_store"]
-    q = urllib.parse.urlencode({"text": cfg["query"], "store": store["id"], "limit": 60})
-    results = json.loads(get(f"https://www.wholefoodsmarket.com/api/search?{q}")).get("results", [])
+    results = json.loads(get("https://www.wholefoodsmarket.com/api/search",
+                             {"text": cfg["query"], "store": store["id"], "limit": 60})).get("results", [])
     observations = []
     for p in results:
-        text = f"{p.get('brand', '')} {p.get('name', '')}"
+        text = product_text(p.get("brand"), p.get("name"))
         if not matches(text, cfg) or not p.get("regularPrice"):
             continue
         size = package_size(p["name"], item["unit"]) if item["kind"] == "grocery" else None
-        if cfg.get("size") and size != cfg["size"]:
+        if (item["kind"] == "grocery" and not size) or (cfg.get("size") and size != cfg["size"]):
             continue
         regular, sale, prime = p["regularPrice"], p.get("salePrice"), p.get("incrementalSalePrice")
         on_sale = sale and sale < regular and (p.get("saleEndDate") or "9999")[:10] >= today
@@ -338,7 +331,7 @@ def from_wholefoods(item, cfg, settings, today):
             "price": price,
             "regular_price": regular,
             "url": f"https://www.wholefoodsmarket.com/product/{p.get('slug')}",
-            "note": f"{text.strip()} (Whole Foods site, {today}).",
+            "note": f"{text} (Whole Foods site, {today}).",
         }
         if on_sale:
             o["ends"] = p["saleEndDate"][:10]
@@ -353,63 +346,83 @@ def from_wholefoods(item, cfg, settings, today):
 # ---------------------------------------------------------------- main
 
 
-def run_item(item, settings, today, kroger=None):
+EXACT = ("shopify", "kroger", "wholefoods")  # the others give leads
+
+
+def jobs_for(item, settings, today, kroger):
+    """[(source name, function returning its results)] for one item, for the sources set up."""
     src = item.get("sources") or {}
-    observations, leads, errors = [], [], []
-    jobs = []
-    if "kroger" in src and kroger:
-        jobs.append(("kroger", lambda: observations.extend(from_kroger(item, src["kroger"], kroger, today))))
-    if "wholefoods" in src and settings.get("wholefoods_store"):
-        jobs.append(("wholefoods", lambda: observations.extend(
-            from_wholefoods(item, src["wholefoods"], settings, today))))
-    if "shopify" in src:
-        jobs.append(("shopify", lambda: observations.extend(from_shopify(item, src["shopify"], today))))
-    if "flipp" in src and settings.get("postal_code"):
-        jobs.append(("flipp", lambda: leads.extend(from_flipp(item, src["flipp"], settings["postal_code"], today))))
-    if "slickdeals" in src:
-        jobs.append(("slickdeals", lambda: leads.extend(
-            from_slickdeals(item, src["slickdeals"], settings.get("slickdeals_days", 14), today))))
-    for name, job in jobs:
+    postal, store = settings.get("postal_code"), settings.get("wholefoods_store")
+    jobs = {
+        "shopify": lambda: from_shopify(item, src["shopify"], today),
+        "kroger": kroger and (lambda: from_kroger(item, src["kroger"], kroger, today)),
+        "wholefoods": store and (lambda: from_wholefoods(item, src["wholefoods"], settings, today)),
+        "flipp": postal and (lambda: from_flipp(item, src["flipp"], postal, today)),
+        "slickdeals": lambda: from_slickdeals(item, src["slickdeals"], settings.get("slickdeals_days", 14)),
+    }
+    return [(name, job) for name, job in jobs.items() if name in src and job]
+
+
+def unique(observations):
+    """Drop repeats: flavors or duplicate listings of one item at the same store, size and price."""
+    seen = {}
+    for o in observations:
+        seen.setdefault(tuple(o.get(k) for k in ("item", "store", "price", "regular_price", "size", "in_stock")), o)
+    return list(seen.values())
+
+
+def fetch(items, settings, today, kroger=None):
+    """Run every item's sources at once. One failing source doesn't stop the others."""
+    def run(job):
+        item, name, fn = job
         try:
-            job()
-        except Exception as e:  # one failing source must not stop the others
-            errors.append(f"{item['id']} {name}: {type(e).__name__}: {e}")
-    return observations, leads, errors
+            return name, fn(), None
+        except Exception as e:
+            return name, [], f"{item['id']} {name}: {type(e).__name__}: {e}"
+
+    jobs = [(item, name, fn) for item in items for name, fn in jobs_for(item, settings, today, kroger)]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results = list(pool.map(run, jobs))
+    observations = unique(o for name, found, _ in results if name in EXACT for o in found)
+    leads = [lead for name, found, _ in results if name not in EXACT for lead in found]
+    return observations, leads, [error for _, _, error in results if error]
+
+
+def report(observations, leads, errors):
+    print(f"{len(observations)} exact prices, {len(leads)} leads, {len(errors)} errors -> out/sources.json")
+    for o in observations:
+        stock = {True: ", in stock", False: ", SOLD OUT", None: ""}[o.get("in_stock")]
+        size = f" (size {o['size']:g})" if "size" in o else ""
+        print(f"  = {o['item']}: ${o['price']:g}{size} at {o['store']}{stock}")
+    for d in leads:
+        print(f"  ? {d['item']}: {d['source']} {d['store']} | {d['title'][:70]} | {d['deal']} | {d['valid']}")
+    for e in errors:
+        print(f"  ! {e}")
 
 
 def main(argv):
-    wl = json.loads((ROOT / "watchlist.json").read_text())
-    settings = wl["settings"]
-    items = [i for i in wl["items"] if i.get("active") is not False and (not argv or i["id"] in argv)]
+    settings, items = watchlist.load()
+    unknown = [a for a in argv if a not in items]
+    if unknown:
+        sys.exit(f"fetch_sources.py: unknown item ids: {', '.join(unknown)}")
+    wanted = [i for i in items.values() if (i["id"] in argv if argv else watchlist.is_watched(i))]
     today = date.today().isoformat()
     kroger, setup_errors = None, []
-    if any("kroger" in (i.get("sources") or {}) for i in items):
+    if any("kroger" in (i.get("sources") or {}) for i in wanted):
         try:
             kroger = Kroger(settings.get("postal_code"))
         except Exception as e:
             setup_errors.append(f"Kroger skipped: {type(e).__name__}: {e}")
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda i: run_item(i, settings, today, kroger), items))
-    observations = [o for r in results for o in r[0]]
-    leads = [lead for r in results for lead in r[1]]
-    errors = setup_errors + [e for r in results for e in r[2]]
     if not settings.get("postal_code"):
-        errors.append("Flipp skipped: set settings.postal_code in watchlist.json")
+        setup_errors.append("Flipp skipped: set settings.postal_code in watchlist.json")
+    observations, leads, errors = fetch(wanted, settings, today, kroger)
+    errors = setup_errors + errors
 
     OUT.mkdir(exist_ok=True)
     (OUT / "sources.json").write_text(json.dumps(
         {"date": today, "observations": observations, "leads": leads, "errors": errors},
         indent=1, ensure_ascii=False) + "\n")
-
-    print(f"{len(observations)} exact prices, {len(leads)} leads, {len(errors)} errors -> out/sources.json")
-    for o in observations:
-        stock = {True: "in stock", False: "SOLD OUT", None: "stock unknown"}[o.get("in_stock")]
-        size = f" (size {o['size']:g})" if "size" in o else ""
-        print(f"  = {o['item']}: ${o['price']:g}{size} at {o['store']}, {stock}")
-    for lead in leads:
-        print(f"  ? {lead['item']}: {lead['source']} {lead['store']} | {lead['title'][:70]} | {lead['deal']} | {lead['valid']}")
-    for e in errors:
-        print(f"  ! {e}")
+    report(observations, leads, errors)
 
 
 if __name__ == "__main__":
