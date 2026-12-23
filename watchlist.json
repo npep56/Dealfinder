@@ -465,11 +465,12 @@
    "unit": "item",
    "id": "sara-rhode",
    "name": "Sara: rhode products",
-   "variant": "Pocket Blush ($25), Glazing Milk ($48 / mini $20), peptide lip tints, Barrier Butter",
+   "variant": "Pocket Blush ($25), Glazing Milk ($32 / mini $20), peptide lip tints, Barrier Butter",
    "target_reason": "Any discount, value set or gift-with-purchase at Sephora or rhodeskin.com",
    "stores": ["Sephora", "rhodeskin.com"],
    "notes": "rhode rarely discounts; flag Sephora Savings Event eligibility, holiday sets or gifts with purchase.",
    "sources": {
+     "shopify": {"store": "rhodeskin.com", "handle": "glazing-milk", "variant": []},
      "slickdeals": {"query": "rhode skin", "match": ["rhode"], "exclude": ["island"]},
      "flipp": {"query": "rhode skin", "match": ["rhode"], "exclude": ["island"]}
    }

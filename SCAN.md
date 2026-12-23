@@ -75,6 +75,13 @@ A quiet day is only quiet if everything was checked. Go through the watched item
   with the steps in `code`.
 - For groceries, compare the unit price of every size on the shelf, not only the usual one.
 
+### Store sites (tried 2026-12-23)
+- Readable: petsmart.com (prices), rhodeskin.com (in `fetch_sources.py`), dollargeneral.com
+  (no item prices found yet), target.com, costco.com's savings page.
+- Refuse automated visits, so use ads, posts and search results instead, and don't work
+  around it: cvs.com, walgreens.com, samsclub.com, chewy.com, petco.com, sephora.com,
+  jetpens.com. publix.com opens, but its prices load with JavaScript.
+
 ### Weekly ad sources (Kroger & Publix)
 - kroger.com and publix.com weekly ads load prices with JavaScript and can't be read.
   Read Southern Savers' item-by-item weekly ad posts instead (ad prices, digital
