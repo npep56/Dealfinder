@@ -185,5 +185,33 @@ class WholeFoodsTests(unittest.TestCase):
         self.assertEqual([o["price"] for o in obs], [4.39])
 
 
+
+class AdAndAmazonTests(unittest.TestCase):
+    def test_ad_end(self):
+        self.assertEqual(fs.ad_end("Publix Ad: 12/16-12/24 or 12/17-12/24", "2026-12-23"), "2026-12-24")
+        self.assertEqual(fs.ad_end("Publix Weekly Ad: 12/26-1/1", "2026-12-23"), "2027-01-01")
+        self.assertIsNone(fs.ad_end("$1.79 Poppi at Kroger", "2026-12-23"))
+
+    def test_southernsavers_keeps_local_current_ads(self):
+        def post(title, body):
+            return {"title": {"rendered": title}, "link": "L", "modified": "2026-12-20T00:00:00", "content": {"rendered": body}}
+        posts = [post("Publix Ad: 12/16-12/24", "<ul><li>Scoop Away Cat Litter, 25 lbs, <b>$7.49</b></li><li>Tidy Cats</li></ul>"),
+                 post("Publix Ad: 12/9-12/15", "<li>Scoop Away old</li>"), post("Harris Teeter Ad", "<li>Scoop Away far</li>")]
+        with mock.patch.object(fs, "get", return_value=json.dumps(posts)):
+            lines = fs.southernsavers_lines(14, "2026-12-23", ["Publix"])
+        leads = fs.from_southernsavers({"id": "x"}, {"match": ["scoop away"]}, lines)
+        self.assertEqual([lead["title"] for lead in leads], ["Scoop Away Cat Litter, 25 lbs, $7.49"])
+
+    def test_amazon_stops_after_a_refusal(self):
+        amazon = fs.Amazon(pause=0)
+        page = '<span id="productTitle"> Granola </span>"priceAmount":4.97 <div id="availability"><span> In Stock </span>'
+        with mock.patch.object(fs, "get", side_effect=[page, "validateCaptcha"]) as get:
+            obs = fs.from_amazon({"id": "g"}, {"A1": 11.5}, amazon, "d")
+            with self.assertRaises(RuntimeError):
+                fs.from_amazon({"id": "g"}, {"A2": 1}, amazon, "d")
+            self.assertEqual(fs.from_amazon({"id": "g"}, {"A3": 1}, amazon, "d"), [])
+        self.assertEqual((obs[0]["price"], obs[0]["size"], obs[0]["in_stock"], get.call_count), (4.97, 11.5, True, 2))
+
+
 if __name__ == "__main__":
     unittest.main()

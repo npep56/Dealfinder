@@ -16,12 +16,18 @@ Exact prices, ready to copy into the scan as observations:
   "wholefoods": {"query": "kerrygold butter", "match": ["kerrygold", "salted"], "size": 8}
                 Regular, sale and Prime prices at settings.wholefoods_store. The Prime price
                 counts when settings.prime_member is true.
+  "amazon":     {"B01B395DDA": 11.5}
+                Price and stock on Amazon product pages: {ASIN: package size}. Pages are read
+                slowly, and Amazon is left alone for the rest of the run once it refuses one.
 
 Leads, where the scan still confirms the product, size and price:
   "flipp":      {"query": "kerrygold", "match": ["kerrygold"]}
-                This week's printed store ads near settings.postal_code.
+                This week's printed store ads near settings.postal_code, and every current
+                Southern Savers post (store ads with coupons matched, unadvertised deals,
+                next week's ads) for stores in settings.ad_stores.
   "slickdeals": "kerrygold butter"  or  {"query": "...", "match": ["arm & hammer"]}
-                Posts from the last settings.slickdeals_days days.
+                All posts, popular or not, from the last settings.slickdeals_days days. A plain
+                string must have all its words in the title.
 
 Every source but shopify filters product titles by whole words: all of "match", at least
 one of "any" and none of "exclude". "size" keeps one package size.
@@ -30,9 +36,13 @@ Writes out/sources.json ({"observations", "leads", "errors"}) and prints a short
 Usage: python3 scripts/fetch_sources.py [item-id ...]
 """
 import base64
+import gzip
+import html
 import json
 import os
 import re
+import threading
+import time
 import sys
 import urllib.error
 import urllib.parse
@@ -49,9 +59,12 @@ UA = {"User-Agent": "Mozilla/5.0 (deal scan; personal use)"}
 
 
 def request(url, headers=None, data=None, timeout=25):
-    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
+    req = urllib.request.Request(url, data=data, headers={**UA, "Accept-Encoding": "gzip", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+        body = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            body = gzip.decompress(body)
+        return body.decode("utf-8", "replace")
 
 
 def get(url, params=None):
@@ -195,9 +208,9 @@ def from_flipp(item, cfg, postal_code, today):
 def from_slickdeals(item, cfg, days):
     """cfg is a search string, or {"query": ..., "match"/"any"/"exclude": ...} to filter post titles."""
     if isinstance(cfg, str):
-        cfg = {"query": cfg}
+        cfg = {"query": cfg, "match": cfg.split()}
     root = ET.fromstring(get("https://slickdeals.net/newsearch.php", {
-        "mode": "frontpage", "searcharea": "deals", "searchin": "first", "rss": 1, "q": cfg["query"]}))
+        "mode": "search", "searcharea": "deals", "searchin": "first", "rss": 1, "q": cfg["query"]}))
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     leads = []
     for post in root.iter("item"):
@@ -218,6 +231,102 @@ def from_slickdeals(item, cfg, days):
             "url": post.findtext("link") or "",
         })
     return leads
+
+
+# ---------------------------------------------------------------- southern savers
+
+
+def southernsavers_lines(days, today, ad_stores):
+    """[(post title, link, valid, line)] for each line of the site's posts changed in the last
+    `days` days that name one of ad_stores, leaving out ads that are over."""
+    since = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    lines, page = [], 1
+    while page <= 5:
+        posts = json.loads(get("https://www.southernsavers.com/wp-json/wp/v2/posts", {
+            "per_page": 100, "page": page, "modified_after": f"{since}T00:00:00",
+            "_fields": "link,title,modified,content"}))
+        for post in posts:
+            title = html.unescape(post["title"]["rendered"])
+            ends = ad_end(title, today)
+            if not any(has_words(title, [s]) for s in ad_stores) or (ends and ends < today):
+                continue
+            valid = f"ends {ends}" if ends else f"posted {post['modified'][:10]}"
+            for part in re.split(r"</?(?:li|p|br|h\d|tr|div|ul)\b[^>]*>", post["content"]["rendered"]):
+                line = " ".join(html.unescape(re.sub(r"<[^>]+>", "", part)).replace("\u2019", "'").split())
+                if 0 < len(line) < 350:
+                    lines.append((title, post["link"], valid, line))
+        if len(posts) < 100:
+            break
+        page += 1
+    return lines
+
+
+def ad_end(title, today):
+    """The last day in a title like "Publix Ad: 12/16-12/24 or 12/17-12/24"; None without dates."""
+    ranges = re.findall(r"\d+/\d+\s*[-\u2013]\s*(\d+)/(\d+)", title)
+    if not ranges:
+        return None
+    now = date.fromisoformat(today)
+    month, day = map(int, ranges[-1])
+    year = now.year + (month < now.month - 6) - (month > now.month + 6)
+    return date(year, month, day).isoformat()
+
+
+def from_southernsavers(item, cfg, lines):
+    leads, seen = [], set()
+    for title, link, valid, line in lines:
+        if matches(line, cfg) and (title, line) not in seen:
+            seen.add((title, line))
+            leads.append({"item": item["id"], "source": "Southern Savers", "store": title,
+                          "title": line, "deal": "", "valid": valid, "url": link})
+    return leads
+
+
+# ---------------------------------------------------------------- amazon
+
+
+class Amazon:
+    """Reads product pages one at a time. Once Amazon turns one down, page() gives None for the
+    rest of the run: don't retry, and don't work around it."""
+
+    def __init__(self, pause=1.0):
+        self.pause, self.lock, self.refused = pause, threading.Lock(), None
+
+    def page(self, asin):
+        with self.lock:
+            if self.refused:
+                return None
+            try:
+                text = get(f"https://www.amazon.com/dp/{asin}")
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    self.refused = f"HTTP {e.code}"
+                raise
+            if "validateCaptcha" in text:
+                self.refused = "robot check"
+                raise RuntimeError("Amazon showed a robot check; its other pages were skipped")
+            time.sleep(self.pause)
+        return text
+
+
+def from_amazon(item, cfg, amazon, today):
+    observations = []
+    for asin, size in cfg.items():
+        text = amazon.page(asin)
+        if not text:
+            break
+        price = re.search(r'"priceAmount":([\d.]+)', text)
+        name = re.search(r'id="productTitle"[^>]*>([^<]+)<', text)
+        if not price or not name:
+            continue  # not for sale right now
+        stock = re.search(r'id="availability".*?<span[^>]*>([^<]*)<', text, re.S)
+        observations.append({
+            "item": item["id"], "store": "Amazon", "price": float(price[1]), "regular_price": None, "size": size,
+            "in_stock": not (stock and "unavailable" in stock[1].lower()),
+            "url": f"https://www.amazon.com/dp/{asin}",
+            "note": f"{html.unescape(name[1]).strip()[:140]} (Amazon product page, {today}).",
+        })
+    return observations
 
 
 # ---------------------------------------------------------------- kroger
@@ -346,10 +455,10 @@ def from_wholefoods(item, cfg, settings, today):
 # ---------------------------------------------------------------- main
 
 
-EXACT = ("shopify", "kroger", "wholefoods")  # the others give leads
+EXACT = ("shopify", "kroger", "wholefoods", "amazon")  # the others give leads
 
 
-def jobs_for(item, settings, today, kroger):
+def jobs_for(item, settings, today, kroger, amazon, ads):
     """[(source name, function returning its results)] for one item, for the sources set up."""
     src = item.get("sources") or {}
     postal, store = settings.get("postal_code"), settings.get("wholefoods_store")
@@ -358,9 +467,13 @@ def jobs_for(item, settings, today, kroger):
         "kroger": kroger and (lambda: from_kroger(item, src["kroger"], kroger, today)),
         "wholefoods": store and (lambda: from_wholefoods(item, src["wholefoods"], settings, today)),
         "flipp": postal and (lambda: from_flipp(item, src["flipp"], postal, today)),
+        "amazon": lambda: from_amazon(item, src["amazon"], amazon, today),
         "slickdeals": lambda: from_slickdeals(item, src["slickdeals"], settings.get("slickdeals_days", 14)),
     }
-    return [(name, job) for name, job in jobs.items() if name in src and job]
+    found = [(name, job) for name, job in jobs.items() if name in src and job]
+    if ads and "flipp" in src:
+        found.append(("southernsavers", lambda: from_southernsavers(item, src["flipp"], ads)))
+    return found
 
 
 def unique(observations):
@@ -371,7 +484,7 @@ def unique(observations):
     return list(seen.values())
 
 
-def fetch(items, settings, today, kroger=None):
+def fetch(items, settings, today, kroger=None, ads=()):
     """Run every item's sources at once. One failing source doesn't stop the others."""
     def run(job):
         item, name, fn = job
@@ -380,7 +493,9 @@ def fetch(items, settings, today, kroger=None):
         except Exception as e:
             return name, [], f"{item['id']} {name}: {type(e).__name__}: {e}"
 
-    jobs = [(item, name, fn) for item in items for name, fn in jobs_for(item, settings, today, kroger)]
+    amazon = Amazon()
+    jobs = [(item, name, fn) for item in items
+            for name, fn in jobs_for(item, settings, today, kroger, amazon, ads)]
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(run, jobs))
     observations = unique(o for name, found, _ in results if name in EXACT for o in found)
@@ -415,7 +530,12 @@ def main(argv):
             setup_errors.append(f"Kroger skipped: {type(e).__name__}: {e}")
     if not settings.get("postal_code"):
         setup_errors.append("Flipp skipped: set settings.postal_code in watchlist.json")
-    observations, leads, errors = fetch(wanted, settings, today, kroger)
+    ads = []
+    try:
+        ads = southernsavers_lines(settings.get("slickdeals_days", 14), today, settings.get("ad_stores", []))
+    except Exception as e:
+        setup_errors.append(f"Southern Savers skipped: {type(e).__name__}: {e}")
+    observations, leads, errors = fetch(wanted, settings, today, kroger, ads)
     errors = setup_errors + errors
 
     OUT.mkdir(exist_ok=True)

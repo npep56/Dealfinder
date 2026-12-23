@@ -1,0 +1,513 @@
+{
+ "date": "2026-12-23",
+ "run": "deep",
+ "time": "07:04",
+ "headline": "Deeper look: Love Crunch granola is $4.97 at Amazon, Cascade powder is $6.94 there, and Publix BOGOs on Natural Bliss and Scoop Away end tomorrow.",
+ "sources": [
+  {
+   "name": "fetch_sources.py (store feeds, Kroger, Whole Foods, Flipp, all Slickdeals posts)",
+   "covers": "2026-12-23",
+   "url": "",
+   "ok": true
+  },
+  {
+   "name": "Southern Savers, every post since 12/9 (store ads, unadvertised deals, next Publix ad)",
+   "covers": "2026-12-23",
+   "url": "https://www.southernsavers.com/",
+   "ok": true
+  },
+  {
+   "name": "Amazon product pages",
+   "covers": "read once 12/23, then Amazon showed a robot check",
+   "url": "https://www.amazon.com/",
+   "ok": true
+  },
+  {
+   "name": "Web search: Kline rack, rhode, Kirkland nuts, Just Bare, Hobonichi, flower shops",
+   "covers": "2026-12-23",
+   "url": "",
+   "ok": true
+  }
+ ],
+ "observations": [
+  {
+   "item": "fitcamx-p6000",
+   "store": "fitcamx.com",
+   "price": 189.0,
+   "regular_price": 189,
+   "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+   "in_stock": true,
+   "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / New (store product feed, 2026-12-23). Store shows compare-at $219."
+  },
+  {
+   "item": "fitcamx-p6000",
+   "store": "fitcamx.com",
+   "price": 109.0,
+   "regular_price": 189,
+   "url": "https://fitcamx.com/products/fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000",
+   "in_stock": false,
+   "note": "FITCAMX Dash Cam Compatible with Hyundai Santa Fe 2024-2026 (Rear Mirror Cover part number 96030-P6000): Front: 4K（2160P）64GB / Certified Refurbished (store product feed, 2026-12-23). Store shows compare-at $219."
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 3.99,
+   "regular_price": 5.29,
+   "url": "https://www.kroger.com/p/-/0076770700214",
+   "note": "Kerrygold Irish Grass-Fed Salted Butter Sticks, 8oz 8 oz (Kroger API, 2026-12-23).",
+   "size": 8.0
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 5.49,
+   "regular_price": 6.29,
+   "url": "https://www.kroger.com/p/-/0076770700167",
+   "note": "Kerrygold Grass-Fed Pure Irish Salted Softer Butter Tub 8 oz (Kroger API, 2026-12-23).",
+   "size": 8.0
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 9.99,
+   "regular_price": 9.99,
+   "url": "https://www.kroger.com/p/-/0076770701430",
+   "note": "Kerrygold Grass-Fed Pure Irish Salted Butter Sticks 4 ct / 16 oz (Kroger API, 2026-12-23).",
+   "size": 16.0
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Whole Foods Kennesaw",
+   "price": 5.49,
+   "regular_price": 5.49,
+   "url": "https://www.wholefoodsmarket.com/product/kerrygold-salted-butter-sticks-8-oz-b01hxz021g",
+   "note": "Kerrygold Salted Butter Sticks, 8 OZ (Whole Foods site, 2026-12-23).",
+   "size": 8.0
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Whole Foods Kennesaw",
+   "price": 9.99,
+   "regular_price": 9.99,
+   "url": "https://www.wholefoodsmarket.com/product/kerrygold-irish-salted-butter-sticks-16-oz-b09xzfdrrk",
+   "note": "Kerrygold Irish Salted Butter Sticks, 16 OZ (Whole Foods site, 2026-12-23).",
+   "size": 16.0
+  },
+  {
+   "item": "stonyfield-vanilla-yogurt",
+   "store": "Whole Foods Kennesaw",
+   "price": 6.39,
+   "regular_price": 6.39,
+   "url": "https://www.wholefoodsmarket.com/product/stonyfield-farm-organic-vanilla-low-fat-yogurt-32-oz-b00108cspq",
+   "note": "Stonyfield Farm Organic Vanilla Low Fat Yogurt, 32 OZ (Whole Foods site, 2026-12-23).",
+   "size": 32.0
+  },
+  {
+   "item": "natural-bliss-sweet-cream",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 5.79,
+   "regular_price": 5.79,
+   "url": "https://www.kroger.com/p/-/0005000080164",
+   "note": "Coffee mate Natural Bliss Sweet Cream Flavored Coffee Creamer 32 fl oz (Kroger API, 2026-12-23).",
+   "size": 32.0
+  },
+  {
+   "item": "califia-toasted-coconut",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 4.99,
+   "regular_price": 4.99,
+   "url": "https://www.kroger.com/p/-/0085290900342",
+   "note": "Califia Farms Toasted Coconut Almond Milk 48 fl oz (Kroger API, 2026-12-23).",
+   "size": 48.0
+  },
+  {
+   "item": "simply-lemonade",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 3.29,
+   "regular_price": 3.29,
+   "url": "https://www.kroger.com/p/-/0002500004498",
+   "note": "Simply® Lemonade Bottle 52 fl oz (Kroger API, 2026-12-23).",
+   "size": 52.0
+  },
+  {
+   "item": "cedars-hommus",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 4.99,
+   "regular_price": 4.99,
+   "url": "https://www.kroger.com/p/-/0004411540301",
+   "note": "Cedar's Organic Original Hummus 10 oz (Kroger API, 2026-12-23).",
+   "size": 10.0
+  },
+  {
+   "item": "cedars-hommus",
+   "store": "Whole Foods Kennesaw",
+   "price": 5.49,
+   "regular_price": 5.49,
+   "url": "https://www.wholefoodsmarket.com/product/cedars-mediterranean-food-organic-original-hummus-10-oz-b07rcp6sm1",
+   "note": "Cedars Mediterranean Food Organic Original Hummus, 10 OZ (Whole Foods site, 2026-12-23).",
+   "size": 10.0
+  },
+  {
+   "item": "simple-truth-pb",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 10.99,
+   "regular_price": 10.99,
+   "url": "https://www.kroger.com/p/-/0001111089495",
+   "note": "Simple Truth Organic® No Stir Creamy Peanut Butter Spread BIG DEAL! 40 oz (Kroger API, 2026-12-23).",
+   "size": 40.0
+  },
+  {
+   "item": "back-to-nature-crackers",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 3.49,
+   "regular_price": 3.49,
+   "url": "https://www.kroger.com/p/-/0081989801010",
+   "note": "Back to Nature® Classic Round Crackers 6.5 oz (Kroger API, 2026-12-23).",
+   "size": 6.5
+  },
+  {
+   "item": "back-to-nature-crackers",
+   "store": "Whole Foods Kennesaw",
+   "price": 4.39,
+   "regular_price": 4.39,
+   "url": "https://www.wholefoodsmarket.com/product/back-to-nature-classic-round-crackers-65-oz-b0dd1wc81c",
+   "note": "Back to Nature Classic Round Crackers, 6.5 OZ (Whole Foods site, 2026-12-23).",
+   "size": 6.5
+  },
+  {
+   "item": "love-crunch-granola",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 5.79,
+   "regular_price": 5.79,
+   "url": "https://www.kroger.com/p/-/0005844916207",
+   "note": "Nature's Path Organic Nature's Path Love Crunch Dark Chocolate & Peanut Butter Granola 11.5 oz (Kroger API, 2026-12-23).",
+   "size": 11.5
+  },
+  {
+   "item": "love-crunch-granola",
+   "store": "Whole Foods Kennesaw",
+   "price": 6.29,
+   "regular_price": 6.29,
+   "url": "https://www.wholefoodsmarket.com/product/natures-path-organic-peanut-butter-dark-chocolate-love-crunch-granola-115-oz-b01b395dda",
+   "note": "Natures Path Organic Peanut Butter Dark Chocolate Love Crunch Granola, 11.5 OZ (Whole Foods site, 2026-12-23).",
+   "size": 11.5
+  },
+  {
+   "item": "wf365-coffee",
+   "store": "Whole Foods Kennesaw",
+   "price": 16.99,
+   "regular_price": 16.99,
+   "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-pacific-rim-ground-coffee-24-oz-b01kl4hwws",
+   "note": "365 by Whole Foods Market Pacific Rim Ground Coffee, 24 OZ (Whole Foods site, 2026-12-23).",
+   "size": 24.0
+  },
+  {
+   "item": "wf365-coffee",
+   "store": "Whole Foods Kennesaw",
+   "price": 19.99,
+   "regular_price": 19.99,
+   "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-buzz-free-decaf-ground-coffee-24-oz-b06xz25cmk",
+   "note": "365 by Whole Foods Market Buzz Free Decaf Ground Coffee, 24 OZ (Whole Foods site, 2026-12-23).",
+   "size": 24.0
+  },
+  {
+   "item": "chomps-original",
+   "store": "chomps.com",
+   "price": 25.6,
+   "regular_price": 25.6,
+   "url": "https://chomps.com/products/original-beef-sticks",
+   "in_stock": true,
+   "note": "Original Beef: 10 Pack (store product feed, 2026-12-23).",
+   "size": 10
+  },
+  {
+   "item": "chomps-original",
+   "store": "chomps.com",
+   "price": 54.99,
+   "regular_price": 54.99,
+   "url": "https://chomps.com/products/original-beef-sticks",
+   "in_stock": true,
+   "note": "Original Beef: 24 Pack (store product feed, 2026-12-23).",
+   "size": 24
+  },
+  {
+   "item": "chomps-original",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 19.99,
+   "regular_price": 19.99,
+   "url": "https://www.kroger.com/p/-/0085001589252",
+   "note": "Chomps® Original Flavor Beef Snack Sticks 9.2 oz (Kroger API, 2026-12-23).",
+   "size": 8
+  },
+  {
+   "item": "chomps-original",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 2.5,
+   "regular_price": 2.99,
+   "url": "https://www.kroger.com/p/-/0085658400418",
+   "note": "Chomps® Original Grass Fed and Finished Beef Stick 1.15 oz (Kroger API, 2026-12-23).",
+   "size": 1
+  },
+  {
+   "item": "chomps-original",
+   "store": "Whole Foods Kennesaw",
+   "price": 2.79,
+   "regular_price": 2.79,
+   "url": "https://www.wholefoodsmarket.com/product/chomps-original-beef-stick-sgl-115-oz-grassfed-and-finished-beef-stick-with-zero-sugar-keto-and-paleo-friendly-whole30-lowcarb-snack-10g-protein-b07l6r17ds",
+   "note": "Chomps Original Beef Stick Sgl, 1.15 OZ | Grass-Fed And Finished Beef Stick With Zero Sugar, Keto And Paleo Friendly, Whole30, Low-Carb Snack, 10G Protein (Whole Foods site, 2026-12-23).",
+   "size": 1
+  },
+  {
+   "item": "chomps-original",
+   "store": "Whole Foods Kennesaw",
+   "price": 20.49,
+   "regular_price": 20.49,
+   "url": "https://www.wholefoodsmarket.com/product/chomps-original-beef-stick-8-count-115-oz-finished-and-grassfed-beef-sticks-with-zero-sugar-keto-and-paleo-friendly-whole30-lowcarb-snack-10g-protein-b08z9nbc77",
+   "note": "Chomps Original Beef Stick 8 Count, 1.15 OZ | Finished And Grass-Fed Beef Sticks With Zero Sugar, Keto And Paleo Friendly, Whole30, Low-Carb Snack, 10G Protein (Whole Foods site, 2026-12-23).",
+   "size": 8.0
+  },
+  {
+   "item": "wf365-vanilla-yogurt",
+   "store": "Whole Foods Kennesaw",
+   "price": 4.79,
+   "regular_price": 4.79,
+   "url": "https://www.wholefoodsmarket.com/product/365-by-whole-foods-market-365-by-whole-foods-market-organic-vanilla-low-fat-yogurt-32-oz-b074h5y3tm",
+   "note": "365 by Whole Foods Market, Organic Vanilla Low Fat Yogurt, 32 oz (Whole Foods site, 2026-12-23).",
+   "size": 32.0
+  },
+  {
+   "item": "arm-hammer-oxiclean-max",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 10.99,
+   "regular_price": 10.99,
+   "url": "https://www.kroger.com/p/-/0003320094265",
+   "note": "ARM & HAMMER Plus OxiClean Max Force Deep Clean Stain Liquid Detergent Sparkling Clean 75 fl oz (Kroger API, 2026-12-23).",
+   "size": 75.0
+  },
+  {
+   "item": "cascade-dish-detergent",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 8.99,
+   "regular_price": 8.99,
+   "url": "https://www.kroger.com/p/-/0003700043357",
+   "note": "Cascade Complete Citrus Breeze Scent Dishwasher Detergent Gel 75 fl oz (Kroger API, 2026-12-23).",
+   "size": 75.0
+  },
+  {
+   "item": "hello-toothpaste",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 11.99,
+   "regular_price": 11.99,
+   "url": "https://www.kroger.com/p/-/0082785402721",
+   "note": "hello Antiplaque and Whitening Fluoride Free Toothpaste Double Pack in Natural Peppermint 2 pk / 5.0 oz (Kroger API, 2026-12-23).",
+   "size": 5.0
+  },
+  {
+   "item": "hello-toothpaste",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 6.49,
+   "regular_price": 6.99,
+   "url": "https://www.kroger.com/p/-/0082785402731",
+   "note": "hello Antiplaque and Whitening Fluoride Free Toothpaste in Natural Peppermint 5.0 oz (Kroger API, 2026-12-23).",
+   "size": 5.0
+  },
+  {
+   "item": "hello-toothpaste",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 6.49,
+   "regular_price": 6.99,
+   "url": "https://www.kroger.com/p/-/0081915602003",
+   "note": "hello Epic Whitening Charcoal Fluoride Free Toothpaste in Fresh Mint 4.0 oz (Kroger API, 2026-12-23).",
+   "size": 4.0
+  },
+  {
+   "item": "blue-buffalo-tastefuls-sensitive",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 22.99,
+   "regular_price": 22.99,
+   "url": "https://www.kroger.com/p/-/0084024312250",
+   "note": "Blue Buffalo™ Tastefuls Adult Sensitive Stomach Dry Cat Food Chicken & Brown Rice 5 lb (Kroger API, 2026-12-23).",
+   "size": 5.0
+  },
+  {
+   "item": "blue-buffalo-tastefuls-sensitive",
+   "store": "Kroger (3600 Dallas Hwy SW, Marietta)",
+   "price": 35.49,
+   "regular_price": 35.49,
+   "url": "https://www.kroger.com/p/-/0084024312248",
+   "note": "Blue Buffalo Tastefuls Natural Dry Food for Adult Cats, Sensitive Stomach, Chicken & Brown Rice 10 lb (Kroger API, 2026-12-23).",
+   "size": 10.0
+  },
+  {
+   "item": "love-crunch-granola",
+   "store": "Amazon",
+   "price": 4.97,
+   "regular_price": null,
+   "size": 11.5,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B01B395DDA",
+   "note": "Love Crunch Dark Chocolate & Peanut Butter Granola, 11.5 oz (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "chomps-original",
+   "store": "Amazon",
+   "price": 52.47,
+   "regular_price": null,
+   "size": 24,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B00BOXK4RQ",
+   "note": "Chomps Original Beef, 24 ct (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "chomps-original",
+   "store": "Amazon",
+   "price": 21.99,
+   "regular_price": null,
+   "size": 10,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B07D3NS8NW",
+   "note": "Chomps Original Beef, 10 ct (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "scoop-away-litter",
+   "store": "Amazon",
+   "price": 39.99,
+   "regular_price": null,
+   "size": 42,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B0FBJKVY3Q",
+   "note": "Scoop Away Complete Performance Plus, Fresh Scent, 42 lb (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "cascade-dish-detergent",
+   "store": "Amazon",
+   "price": 6.94,
+   "regular_price": null,
+   "size": 75,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B000VCFBFG",
+   "note": "Cascade Complete Powder, Fresh Scent, 75 oz (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "cascade-dish-detergent",
+   "store": "Amazon",
+   "price": 8.59,
+   "regular_price": null,
+   "size": 75,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B00MB3JW44",
+   "note": "Cascade Complete Gel, Lemon, 75 fl oz (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "hello-toothpaste",
+   "store": "Amazon",
+   "price": 17.88,
+   "regular_price": null,
+   "size": 15,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B0G54J7Z22",
+   "note": "Hello Antiplaque and Whitening, 3 pack of 5 oz (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "blue-buffalo-tastefuls-sensitive",
+   "store": "Amazon",
+   "price": 46.98,
+   "regular_price": null,
+   "size": 15,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B008EXERJK",
+   "note": "Blue Buffalo Tastefuls Sensitive Stomach, 15 lb (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "blue-buffalo-tastefuls-sensitive",
+   "store": "Amazon",
+   "price": 13.41,
+   "regular_price": null,
+   "size": 3,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B0CFPGMH9X",
+   "note": "Blue Buffalo Tastefuls Sensitive Stomach, 3 lb (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "caroline-workout-bands",
+   "store": "Amazon",
+   "price": 27.97,
+   "regular_price": null,
+   "size": 1,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B07DWSPQQY",
+   "note": "ASIN B07DWSPQQY (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "caroline-workout-bands",
+   "store": "Amazon",
+   "price": 7.98,
+   "regular_price": null,
+   "size": 1,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B08DLXZKF7",
+   "note": "ASIN B08DLXZKF7 (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "sara-hobonichi-2027",
+   "store": "Amazon",
+   "price": 41.0,
+   "regular_price": null,
+   "size": 1,
+   "in_stock": true,
+   "url": "https://www.amazon.com/dp/B0H6P98KGJ",
+   "note": "Hobonichi Techo 2027 Original Book, A6, English (Amazon product page, 2026-12-23)."
+  },
+  {
+   "item": "natural-bliss-sweet-cream",
+   "store": "Publix",
+   "price": 3.24,
+   "size": 32,
+   "regular_price": 6.49,
+   "url": "https://www.southernsavers.com/publix-ad-12-16-12-24-or-12-17-12-24/",
+   "ends": "2026-12-24",
+   "code": "Publix BOGO",
+   "note": "Publix ad (Southern Savers), re-read 12/23: 'Natural Bliss Coffee Creamer, 32 oz bot., at $6.49 ($3.24)'; flavor not listed."
+  },
+  {
+   "item": "kerrygold-butter",
+   "store": "Publix",
+   "price": 4.0,
+   "size": 8,
+   "regular_price": null,
+   "url": "https://www.southernsavers.com/publix-ad-12-16-12-24-or-12-17-12-24/",
+   "ends": "2026-12-24",
+   "note": "Publix ad (Southern Savers), re-read 12/23: 8 oz box $4. Also $4 in the 12/26-1/1 ad."
+  },
+  {
+   "item": "hello-toothpaste",
+   "store": "CVS",
+   "price": 2.99,
+   "size": 4.7,
+   "regular_price": 5.99,
+   "url": "https://backflipp.wishabi.com/flipp/items/1059263535",
+   "ends": "2026-12-26",
+   "code": "$6/2 digital mfr coupon (buy 2); plus $5 ExtraBucks wyb 2, limit 1",
+   "final_sale": false,
+   "in_stock": true,
+   "note": "CVS ad via Flipp, re-read 12/23 (12/20-12/26): hello adult toothpaste $5.99, $6 off 2 digital coupon, plus $5 ExtraBucks when you buy 2. Size not printed (4.7 oz assumed)."
+  }
+ ],
+ "similar": [
+  "Publix: Scoop Away cat litter 25 lb, BOGO $7.49 each ($0.30/lb) through 12/24; variety not named",
+  "Kroger: Coffee-Mate creamer 32 oz, $2.99 with eCoupon through 12/29; may not include Natural Bliss",
+  "Walgreens: $4 in rewards when you buy 2 Hello, $4 or $5 each, through 12/26; size not named",
+  "Amazon: Arm & Hammer Plus OxiClean Ultra Stain Fighters 158.6 oz, $7.35 with coupon and Subscribe & Save; posted 12/14, coupon not confirmed",
+  "Sephora: rhode Pocket Pair (Pocket Blush and Peptide Lip Tint) $38, $45 bought separately; price from a 11/28 guide"
+ ],
+ "notes": [
+  "Amazon has a $159 plug-in 4K dash cam for the 2024-2027 Santa Fe, but it is GATGIT, not FitcamX.",
+  "Hobonichi 2027 Original English is $41 at Amazon, $39 but sold out at Dromgoole's and Yoseka.",
+  "Slickdeals: Love Crunch 11.5 oz was $2.91 at Woot on 12/21; the 12/22 scan found it marked expired."
+ ],
+ "gaps": [
+  "Amazon showed a robot check after one full read, so its other prices were not re-checked.",
+  "No current price found for the Kline candle rack, Kirkland mixed nuts (salted), Just Bare chunks or the flower shops.",
+  "Target and Walmart were not re-read in this run; the daily scan covers them."
+ ]
+}

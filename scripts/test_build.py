@@ -93,6 +93,15 @@ class BuildTests(unittest.TestCase):
                                            {"item": "butter", "store": kroger, "price": 8, "size": 16}))
         self.assertEqual([(h["store"], h["price"]) for h in history], [("Kroger", 8)])
 
+    def test_sale_stays_up_when_a_scan_skips_its_store(self):
+        sale = {"item": "tight", "store": "A", "price": 90, "regular_price": 128}
+        other = {"item": "tight", "store": "B", "price": 128, "regular_price": 128}
+        store = lambda *scans: next(r for r in self.build(*scans)[0] if r["id"] == "tight")["store"]
+        self.assertEqual(store(scan("2026-11-09", sale), scan("2026-11-10", other)), "A")
+        self.assertEqual(store(scan("2026-11-09", sale), scan("2026-11-14", other)), "B")  # too old
+        sold_out = dict(sale, in_stock=False)
+        self.assertEqual(store(scan("2026-11-09", sale), scan("2026-11-10", other, sold_out)), "B")
+
     def test_deal_ends_with_its_end_date(self):
         rows, _, _ = self.build(scan("2026-12-20", {"item": "clog", "store": "A", "price": 100, "ends": "2026-12-20"},
                                      {"item": "tight", "store": "A", "price": 90, "regular_price": 128, "ends": "2026-12-20"},
@@ -184,6 +193,8 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(text.splitlines()[0], "No notable deals today.")
         text = build.summary(SETTINGS, ITEMS, [row] * (build.SUMMARY_DEALS + 2), scans)
         self.assertIn("+ 2 more on the dashboard", text)
+        text = build.summary(SETTINGS, ITEMS, [], [{"date": "2026-11-09", "similar": ["Publix: X BOGO"]}])
+        self.assertIn("Similar, on sale: Publix: X BOGO", text)
 
 
 class WatchlistTests(unittest.TestCase):

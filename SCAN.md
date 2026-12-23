@@ -26,19 +26,22 @@ reported or put in `notes`. If the list can't be read, keep the file as it is an
 
 ### Start with the structured sources
 
-Run `python3 scripts/fetch_sources.py` first (about 5 seconds). It reads the sources
+Run `python3 scripts/fetch_sources.py` first (about a minute). It reads the sources
 listed under each item's `"sources"` in `watchlist.json` and writes `out/sources.json`:
 
 - `observations`: exact prices and stock from the store's own product feed (FitcamX,
   Chomps), shelf and sale prices from the Kroger nearest
-  `settings.postal_code` (Kroger API), and regular, sale and Prime prices at the Whole
-  Foods in `settings.wholefoods_store`. Copy them into the scan file as they are.
-- `leads`: this week's printed store ads from Flipp (Kroger, Publix, Target, Walmart,
-  Walgreens and more, for `settings.postal_code`) and Slickdeals posts from the last two
-  weeks. Each lead is a hint, not a price: open it and confirm the exact product, size
-  and price before recording an observation (e.g. "Just Bare Chicken Breast Fillets" is
-  not the Lightly Breaded Chunks). Note leads that don't match in `notes`.
-- `errors`: sources that failed. Fill those in by hand below and list them in `gaps`.
+  `settings.postal_code` (Kroger API), regular, sale and Prime prices at the Whole
+  Foods in `settings.wholefoods_store`, and Amazon product pages. Copy them into the scan file as they are.
+- `leads`: this week's printed store ads from Flipp, every line of the current Southern
+  Savers posts that names an item (Kroger, Publix, Walgreens, CVS, Target and more, with
+  unadvertised deals and next week's ads), and all Slickdeals posts from the last two weeks.
+  Each lead is a hint, not a price: open it and confirm the product, size, price and that
+  it hasn't expired. **Every lead ends up in one place**: an observation (exact match), a
+  `similar` entry (same brand and use, but another variety or size, or the ad doesn't say),
+  or dropped (a different kind of product, or expired).
+- `errors`: sources that failed. A robot check from Amazon is final for the day: don't retry
+  or work around it. Fill those in by hand below and list them in `gaps`.
 
 Then use web search only for what the sources don't cover: Costco (beyond its Flipp ad),
 Amazon, items with no lead, and stores an item lists that the sources skipped. Kroger digital
@@ -52,10 +55,25 @@ listed for it. Also check Walmart for every item Walmart carries (except store b
 sold elsewhere).
 
 Read pages with WebFetch and WebSearch rather than curl: direct downloads from Bash
-may be blocked. Don't retry a site that an earlier run's `gaps` lists as blocked. Open the actual retailer pages and Southern Savers posts; a search
+may be blocked. Open the actual retailer pages and Southern Savers posts; a search
 snippet alone is not enough to record a price unless the page can't be read (say so in
 the note). Use subagents in parallel where available (e.g. one for Kroger/Publix ads, one for
 Costco, one for the "want" items, one for Amazon/Target/Slickdeals groceries).
+
+### Before you finish: the depth check
+
+A quiet day is only quiet if everything was checked. Go through the watched items one by one:
+
+- Every item needs a current price from today, or a line in `gaps` that says what was tried.
+  Items with no price in recent scans come first: search the web for the exact product name
+  with "sale", "coupon" and the store name, at least two searches each.
+- Every store an item lists needs a look, not only the easy ones. A store that failed
+  yesterday gets one new try today; access changes.
+- Check the unadvertised-deals, digital-coupon and "ends today" posts, and next week's ads:
+  put sales that start within 3 days in `notes` with their start date.
+- Work out stacked prices (sale + digital coupon + store reward) and record the final price
+  with the steps in `code`.
+- For groceries, compare the unit price of every size on the shelf, not only the usual one.
 
 ### Weekly ad sources (Kroger & Publix)
 - kroger.com and publix.com weekly ads load prices with JavaScript and can't be read.
@@ -170,6 +188,9 @@ The comments below explain each field; the real file is plain JSON without them.
       "note": "Short context, e.g. 'Costco is cheaper per oz'."
     }
   ],
+  "similar": ["Publix: Scoop Away 25 lb, BOGO $7.49 each, through 12/24; variety not named"],
+                                  // real current sales on a near match: "Store: what, price,
+                                  // end date; what differs". Best first: 3 go in the notification
   "notes": ["Near-misses or mismatches worth knowing (wrong variant on sale, expired post)."],
   "gaps": ["Sources that failed or couldn't be fully read."]
 }

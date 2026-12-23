@@ -80,6 +80,10 @@
   .dw-go:hover { background: var(--dw-coral); color: #fff; }
   .dw-empty { margin: 0; padding: 1.2rem; border-radius: var(--dw-round); border: 2px dashed var(--dw-line); color: var(--color-fg-muted); }
 
+  .dw-similar { border-radius: var(--dw-round); background: var(--dw-sky-t); padding: 1.1rem 1.2rem; }
+  .dw-similar h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .dw-similar ul { margin: 0.7rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; max-width: 85ch; }
+
   /* Panels, filters, list */
   .dw-panel { background: var(--color-panel); border: 1px solid var(--dw-line); border-radius: var(--dw-round); padding: clamp(1rem, 2.2vw, 1.5rem); }
   .dw-filters { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -204,6 +208,11 @@
     </div>
     <div class="dw-tags" data-draw="tags" data-source="items"></div>
     <p class="dw-empty dw-no-deals" hidden>Nothing is at or near your targets right now. The scan checks again every morning.</p>
+    <div class="dw-similar">
+      <h3>Similar items on sale</h3>
+      <p class="dw-sub">Not an exact match, so check the variety, size and price before you go.</p>
+      <ul data-draw="similar" data-source="runs" data-field="similar" data-row="0"></ul>
+    </div>
   </section>
 
   <section class="dw-section" id="watchlist">
@@ -345,6 +354,8 @@
     each('.dw-filter', (b) => b.setAttribute('aria-pressed', String(b.dataset.kind === (kind || ''))));
     each('.dw-count', (b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
     each('.dw-no-deals', (p) => { p.hidden = !rows || rows.some(isDeal); });
+    const log = dash.data('runs'), similar = log.status === 'ok' && log.data.length && log.data[0].similar;
+    each('.dw-similar', (box) => { box.hidden = !similar; });
     each('.dw-no-ending', (p) => { p.hidden = !rows || rows.some((r) => r.status === 'Deal' && r.ends && daysLeft(r.ends) >= 0); });
     each('.dw-no-rows', (p) => { p.hidden = !rows || rows.some((r) => (!kind || r.kind === kind) && (!status || r.status === status)); });
   });
@@ -437,6 +448,14 @@
     };
     return b;
   }
+
+  dash.draw('similar', (ul) => {
+    const r = dash.data('runs'), text = r.status === 'ok' && r.data.length ? r.data[0].similar : '';
+    ul.replaceChildren(...(text ? text.split(' • ') : []).map((s) => {
+      const [store, ...rest] = s.split(': ');
+      return rest.length ? mk('li', '', mk('b', '', store + ': '), rest.join(': ')) : mk('li', '', s);
+    }));
+  });
 
   // The watchlist.
   dash.draw('list', (tbody) => {

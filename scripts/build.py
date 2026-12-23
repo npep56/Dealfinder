@@ -37,6 +37,7 @@ RANK = {status: i for i, status in enumerate(STATUSES)}
 ASSESSMENT_STATUS = {"deal": "Deal", "close": "Close", "none": "Watching"}
 RUNS_KEPT = 30      # scans shown in the dashboard's log
 SUMMARY_DEALS = 6   # deals spelled out in the notification
+SUMMARY_SIMILAR = 3
 KIND_LABEL = {"want": "Want", "gift": "Gift", "grocery": "Grocery"}
 
 
@@ -228,20 +229,24 @@ def judged_sightings(settings, items, scans):
 
 
 def item_row(item, sightings, past, today, stale_days):
-    """One dashboard row from an item's latest sightings [(day, o, status, pct, compare)]."""
+    """One dashboard row from each store's latest sightings [(day, o, status, pct, compare)].
+    A sale stays up when a scan skips its store: sightings count until they are stale_days
+    older than the item's newest one."""
     row = blank_row(item)
     if not sightings:
         return row
-    # Best sighting: still running, then best status, then cheapest per unit.
+    age = lambda day: (date.fromisoformat(today) - date.fromisoformat(day)).days
+    newest = min(age(t[0]) for t in sightings)
+    sightings = [t for t in sightings if age(t[0]) <= newest + stale_days]
+    # Best sighting: still running, then best status, then cheapest per unit, then newest.
     ended = lambda o: bool(o.get("ends")) and o["ends"] < today
-    day, o, status, pct, compare = min(sightings, key=lambda t: (ended(t[1]), RANK[t[2]], unit_price(t[1])))
+    day, o, status, pct, compare = min(sightings, key=lambda t: (ended(t[1]), RANK[t[2]], unit_price(t[1]), age(t[0])))
     note = o.get("note") or ""
     if status in ("Deal", "Close"):
-        age = (date.fromisoformat(today) - date.fromisoformat(day)).days
         if ended(o):
             status, note = "Watching", f"Ended {short_day(o['ends'])}. {note}".strip()
-        elif age > stale_days:
-            status, note = "Watching", f"Not seen in the last {age} days. {note}".strip()
+        elif age(day) > stale_days:
+            status, note = "Watching", f"Not seen in the last {age(day)} days. {note}".strip()
     row.update({
         "status": status,
         "status_rank": RANK[status],
@@ -272,6 +277,7 @@ def run_row(scan, statuses):
         "close": statuses["Close"],
         "prices_checked": sum(statuses.values()),
         "sources_failed": ", ".join(x.get("name", "?") for x in sources if not x.get("ok")),
+        "similar": " • ".join(scan.get("similar", [])),
         "notes": " • ".join(scan.get("notes", [])),
         "gaps": " • ".join(scan.get("gaps", [])),
     }
@@ -280,15 +286,17 @@ def run_row(scan, statuses):
 def build(settings, items, scans):
     """Return the dashboard's (item rows, history rows, run rows)."""
     best, latest, past, counts = {}, {}, {}, {}
+    # The last run that looked at each item in each store, also when it was sold out there.
+    last_look = {(o["item"], store_label(o["store"])): (s["date"], s["label"])
+                 for s in scans for o in s.get("observations", [])}
     for s, item, o, status, pct, compare in judged_sightings(settings, items, scans):
         run = (s["date"], s["label"])
         counts.setdefault(run, Counter())[status] += 1
         if item.get("active") is False:
             continue  # gone for good: only the run's counts remember it
         past.setdefault(item["id"], []).append(unit_price(o))
-        if latest.get(item["id"], (None,))[0] != run:
-            latest[item["id"]] = (run, [])
-        latest[item["id"]][1].append((s["date"], o, status, pct, compare))
+        if last_look[(item["id"], store_label(o["store"]))] == run:
+            latest.setdefault(item["id"], []).append((s["date"], o, status, pct, compare))
         point = {"date": s["date"], "item": item["id"], "store": store_label(o["store"]),
                  "price": o["price"], "unit_price": unit_price(o), "status": status}
         key = (*run, item["id"], point["store"])
@@ -296,7 +304,7 @@ def build(settings, items, scans):
             best[key] = point
 
     today = scans[-1]["date"] if scans else None
-    rows = [item_row(item, latest.get(i, (None, []))[1], past.get(i), today, settings.get("deal_stale_days", 3))
+    rows = [item_row(item, latest.get(i, []), past.get(i), today, settings.get("deal_stale_days", 3))
             for i, item in items.items() if item.get("active") is not False]
     rows.sort(key=lambda r: (r["status_rank"], -(r["pct_off"] or 0), r["name"]))
     runs = [run_row(s, counts.get((s["date"], s["label"]), Counter())) for s in reversed(scans[-RUNS_KEPT:])]
@@ -318,7 +326,7 @@ def short_day(day):
     return date.fromisoformat(day).strftime("%-m/%-d")
 
 
-def describe_deal(r):
+def describe_deal(r, latest):
     bits = [f"{r['name']} {money(r['price'])} at {r['store']}"]
     if r["pct_off"] and r["pct_off"] > 0:
         bits.append(f"{round(r['pct_off'] * 100)}% off")
@@ -328,18 +336,20 @@ def describe_deal(r):
         bits.append(r["code"] if " " in r["code"] else f"code {r['code']}")
     if r["ends"]:
         bits.append(f"ends {short_day(r['ends'])}")
+    if r["last_seen"] < latest:
+        bits.append(f"seen {short_day(r['last_seen'])}")
     return "• " + ", ".join(bits)
 
 
 def summary(settings, items, rows, scans):
-    """The notification text: deals seen in the latest scan, for items still being watched."""
+    """The notification text: current deals, for items still being watched, and similar items on sale."""
     latest = scans[-1]["date"] if scans else None
-    fresh = [r for r in rows if latest and r["last_seen"] == latest and watchlist.is_watched(items[r["id"]])]
-    deals = [r for r in fresh if r["status"] == "Deal"]
-    close = [r for r in fresh if r["status"] == "Close"]
+    watched = [r for r in rows if watchlist.is_watched(items[r["id"]])]
+    deals = [r for r in watched if r["status"] == "Deal"]
+    close = [r for r in watched if r["status"] == "Close"]
     if deals:
         lines = [f"{len(deals)} deal{'s' if len(deals) > 1 else ''} today:"]
-        lines += [describe_deal(r) for r in deals[:SUMMARY_DEALS]]
+        lines += [describe_deal(r, latest) for r in deals[:SUMMARY_DEALS]]
         if len(deals) > SUMMARY_DEALS:
             lines.append(f"+ {len(deals) - SUMMARY_DEALS} more on the dashboard")
     else:
@@ -347,6 +357,9 @@ def summary(settings, items, rows, scans):
         if close:
             lines.append("Closest: " + "; ".join(
                 f"{r['name']} {money(r['price'])} at {r['store']}" for r in close[:2]))
+    similar = scans[-1].get("similar", []) if scans else []
+    if similar:
+        lines.append("Similar, on sale: " + "; ".join(similar[:SUMMARY_SIMILAR]))
     lines.append(settings["dashboard_url"])
     return "\n".join(lines)
 

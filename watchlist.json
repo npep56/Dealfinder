@@ -11,7 +11,25 @@
      "id": "10590",
      "name": "Kennesaw"
    },
-   "prime_member": true
+   "prime_member": true,
+   "ad_stores": [
+     "Kroger",
+     "Publix",
+     "Walgreens",
+     "CVS",
+     "Target",
+     "Walmart",
+     "Costco",
+     "Sam's Club",
+     "Whole Foods",
+     "Aldi",
+     "Amazon",
+     "Dollar General",
+     "PetSmart",
+     "Petco",
+     "Best Buy",
+     "Sephora"
+   ]
  },
  "items": [
   {
@@ -55,10 +73,11 @@
    "target_price": 160,
    "target_reason": "Your alert price",
    "stores": ["Amazon", "Walmart", "Newegg", "fitcamx.com", "Slickdeals"],
-   "notes": "Front-only 4K. Dual front+rear bundles do not count.",
+   "notes": "Front-only 4K. Dual front+rear bundles do not count. FitcamX brand only (Amazon has look-alikes such as GATGIT).",
    "sources": {
      "shopify": {"store": "fitcamx.com", "handle": "fitcamx-dash-cam-for-hyundai-santa-fe-2024-2025-rear-mirror-cover-part-number-96030-p6000", "variant": ["Front: 4K*"]},
-     "slickdeals": "fitcamx"
+     "slickdeals": "fitcamx",
+     "flipp": {"query": "dash cam santa fe", "match": ["dash cam", "santa fe"]}
    }
   },
   {
@@ -132,7 +151,8 @@
    "sources": {
      "flipp": {"query": "stonyfield yogurt", "match": ["stonyfield"]},
      "kroger": {"term": "stonyfield lowfat vanilla yogurt", "match": ["stonyfield", "vanilla"], "size": 32},
-     "wholefoods": {"query": "stonyfield vanilla low fat yogurt", "match": ["stonyfield", "vanilla", "low fat"], "size": 32}
+     "wholefoods": {"query": "stonyfield vanilla low fat yogurt", "match": ["stonyfield", "vanilla", "low fat"], "size": 32},
+     "slickdeals": "stonyfield"
    }
   },
   {
@@ -145,7 +165,8 @@
    "sources": {
      "flipp": {"query": "natural bliss creamer", "match": ["natural bliss"]},
      "kroger": {"term": "natural bliss sweet cream creamer", "match": ["natural bliss", "sweet cream"], "size": 32},
-     "wholefoods": {"query": "natural bliss sweet cream", "match": ["natural bliss", "sweet cream"], "size": 32}
+     "wholefoods": {"query": "natural bliss sweet cream", "match": ["natural bliss", "sweet cream"], "size": 32},
+     "slickdeals": "natural bliss"
    }
   },
   {
@@ -158,7 +179,8 @@
    "sources": {
      "flipp": {"query": "califia", "match": ["califia"]},
      "kroger": {"term": "califia toasted coconut almondmilk", "match": ["califia", "toasted coconut"], "size": 48},
-     "wholefoods": {"query": "califia toasted coconut", "match": ["califia", "toasted coconut"], "size": 48}
+     "wholefoods": {"query": "califia toasted coconut", "match": ["califia", "toasted coconut"], "size": 48},
+     "slickdeals": "califia"
    }
   },
   {
@@ -169,9 +191,10 @@
    "unit": "oz",
    "stores": ["Kroger", "Publix", "Whole Foods", "Walmart"],
    "sources": {
-     "flipp": {"query": "simply lemonade", "match": ["simply"], "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]},
+     "flipp": {"query": "simply lemonade", "match": ["simply lemonade"]},
      "kroger": {"term": "simply lemonade", "match": ["simply", "lemonade"], "size": 52, "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]},
-     "wholefoods": {"query": "simply lemonade", "match": ["simply", "lemonade"], "size": 52, "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]}
+     "wholefoods": {"query": "simply lemonade", "match": ["simply", "lemonade"], "size": 52, "exclude": ["strawberry", "raspberry", "mango", "peach", "blueberry", "watermelon", "cherry", "pink", "light", "spiked", "tea", "mint", "ginger", "cranberry", "pineapple", "zero"]},
+     "slickdeals": "simply lemonade"
    }
   },
   {
@@ -184,7 +207,8 @@
    "sources": {
      "flipp": {"query": "cedars hummus", "match": ["cedars"]},
      "kroger": {"term": "cedar's organic hommus", "match": [], "size": 10, "any": ["hot honey", "original", "garlic"], "exclude": ["reserve", "snack", "roasted red pepper"]},
-     "wholefoods": {"query": "cedars hommus", "match": ["cedars"], "any": ["hot honey", "original", "garlic"], "exclude": ["reserve", "snack pack", "roasted red pepper"], "size": 10}
+     "wholefoods": {"query": "cedars hommus", "match": ["cedars"], "any": ["hot honey", "original", "garlic"], "exclude": ["reserve", "snack pack", "roasted red pepper"], "size": 10},
+     "slickdeals": {"query": "cedars hommus", "match": ["cedar's"]}
    }
   },
   {
@@ -196,7 +220,7 @@
    "stores": ["Costco", "Kroger", "Publix", "Whole Foods", "Walmart"],
    "sources": {
      "flipp": {"query": "just bare chicken", "match": ["just bare"]},
-     "slickdeals": "just bare chicken",
+     "slickdeals": "just bare",
      "kroger": {"term": "just bare lightly breaded chicken chunks", "match": ["just bare", "chunks"]},
      "wholefoods": {"query": "just bare chicken chunks", "match": ["just bare", "chunks"]}
    }
@@ -209,8 +233,9 @@
    "unit": "oz",
    "stores": ["Kroger"],
    "sources": {
-     "flipp": {"query": "simple truth peanut butter", "match": ["peanut butter"]},
-     "kroger": {"term": "simple truth organic creamy peanut butter", "match": ["simple truth", "creamy peanut butter"], "size": 40}
+     "flipp": {"query": "simple truth peanut butter", "match": ["simple truth", "peanut butter"]},
+     "kroger": {"term": "simple truth organic creamy peanut butter", "match": ["simple truth", "creamy peanut butter"], "size": 40},
+     "slickdeals": "simple truth"
    }
   },
   {
@@ -221,7 +246,8 @@
    "unit": "oz",
    "stores": ["Walmart"],
    "sources": {
-     "flipp": {"query": "smash kitchen", "match": ["smash"]}
+     "flipp": {"query": "smash kitchen", "match": ["smash"]},
+     "slickdeals": "smash kitchen"
    }
   },
   {
@@ -234,7 +260,8 @@
    "sources": {
      "flipp": {"query": "back to nature crackers", "match": ["back to nature"]},
      "kroger": {"term": "back to nature classic round crackers", "match": ["back to nature", "round"], "size": 6.5},
-     "wholefoods": {"query": "back to nature classic round crackers", "match": ["back to nature", "round"], "size": 6.5}
+     "wholefoods": {"query": "back to nature classic round crackers", "match": ["back to nature", "round"], "size": 6.5},
+     "slickdeals": "back to nature"
    }
   },
   {
@@ -263,7 +290,8 @@
      "flipp": {"query": "love crunch granola", "match": ["love crunch"]},
      "slickdeals": "love crunch granola",
      "kroger": {"term": "nature's path love crunch dark chocolate peanut butter", "match": ["love crunch", "peanut butter"], "size": 11.5},
-     "wholefoods": {"query": "love crunch peanut butter", "match": ["love crunch", "peanut butter"], "size": 11.5}
+     "wholefoods": {"query": "love crunch peanut butter", "match": ["love crunch", "peanut butter"], "size": 11.5},
+     "amazon": {"B01B395DDA": 11.5}
    }
   },
   {
@@ -274,7 +302,7 @@
    "unit": "oz",
    "stores": ["Costco"],
    "sources": {
-     "slickdeals": "kirkland mixed nuts",
+     "slickdeals": {"query": "kirkland nuts", "match": ["kirkland"], "any": ["nuts", "mixed nuts"]},
      "flipp": {"query": "kirkland mixed nuts", "match": ["kirkland", "nuts"]}
    }
   },
@@ -303,7 +331,8 @@
      "flipp": {"query": "chomps", "match": ["chomps"], "exclude": ["chomplings", "mini", "turkey"]},
      "slickdeals": "chomps beef sticks",
      "kroger": {"term": "chomps original beef stick", "match": ["chomps", "original"], "exclude": ["chomplings", "mini", "turkey"], "unit_oz": 1.15},
-     "wholefoods": {"query": "chomps original beef stick", "match": ["chomps", "original beef"], "exclude": ["chomplings", "mini", "turkey"]}
+     "wholefoods": {"query": "chomps original beef stick", "match": ["chomps", "original beef"], "exclude": ["chomplings", "mini", "turkey"]},
+     "amazon": {"B00BOXK4RQ": 24, "B07D3NS8NW": 10, "B08Z9NBC77": 8}
    }
   },
   {
@@ -329,7 +358,8 @@
    "sources": {
      "kroger": {"term": "scoop away complete performance cat litter", "match": ["scoop away"], "any": ["complete performance", "complete"]},
      "flipp": {"query": "scoop away", "match": ["scoop away"]},
-     "slickdeals": "scoop away litter"
+     "slickdeals": "scoop away",
+     "amazon": {"B0FBJKVY3Q": 42}
    }
   },
   {
@@ -343,7 +373,7 @@
    "sources": {
      "flipp": {"query": "arm & hammer detergent", "match": ["arm & hammer"], "any": ["detergent", "oxiclean"]},
      "kroger": {"term": "arm & hammer plus oxiclean max laundry detergent", "match": ["arm & hammer", "oxiclean"], "exclude": ["pods", "power paks", "powder"]},
-     "slickdeals": {"query": "arm hammer detergent", "match": ["arm & hammer"]}
+     "slickdeals": {"query": "arm hammer oxiclean", "match": ["arm & hammer", "oxiclean"], "exclude": ["paks", "pods", "sheets", "litter"]}
    }
   },
   {
@@ -357,7 +387,8 @@
    "sources": {
      "flipp": {"query": "cascade dishwasher detergent", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]},
      "kroger": {"term": "cascade dishwasher detergent gel", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]},
-     "slickdeals": {"query": "cascade dishwasher", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]}
+     "slickdeals": {"query": "cascade dishwasher", "match": ["cascade"], "exclude": ["pods", "pacs", "actionpacs", "action pacs", "tabs", "tablets", "rinse", "jet-dry", "booster", "cleaner", "freshener", "dish soap", "hand", "actionpac", "pac", "pod", "ct"]},
+     "amazon": {"B00MB3JW44": 75, "B08R7FB5JS": 75, "B000VCFBFG": 75}
    }
   },
   {
@@ -439,7 +470,8 @@
    "stores": ["Sephora", "rhodeskin.com"],
    "notes": "rhode rarely discounts; flag Sephora Savings Event eligibility, holiday sets or gifts with purchase.",
    "sources": {
-     "slickdeals": {"query": "rhode skin", "match": ["rhode"]}
+     "slickdeals": {"query": "rhode skin", "match": ["rhode"], "exclude": ["island"]},
+     "flipp": {"query": "rhode skin", "match": ["rhode"], "exclude": ["island"]}
    }
   },
   {
@@ -486,7 +518,11 @@
    "regular_price": 20,
    "target_reason": "Any real sale; also note stock, since 2027 books sell out",
    "stores": ["hobonichi.com", "Amazon", "JetPens", "Etsy"],
-   "notes": "Book only. Flag low stock."
+   "notes": "Book only. Flag low stock.",
+   "sources": {
+     "amazon": {"B0H6P98KGJ": 1},
+     "slickdeals": "hobonichi"
+   }
   },
   {
    "kind": "gift",
@@ -619,7 +655,10 @@
    "target_reason": "Any real sale below Amazon's usual price",
    "stores": ["Amazon"],
    "notes": "Gift for Caroline. Two acceptable options; record each with its ASIN in the note. Second link: https://www.amazon.com/dp/B08DLXZKF7",
-   "url": "https://www.amazon.com/dp/B07DWSPQQY"
+   "url": "https://www.amazon.com/dp/B07DWSPQQY",
+   "sources": {
+     "amazon": {"B07DWSPQQY": 1, "B08DLXZKF7": 1}
+   }
   },
   {
    "id": "caroline-hand-mixer",
@@ -671,7 +710,8 @@
    "stores": ["Kroger", "Publix", "Whole Foods", "Costco", "Walmart", "Amazon"],
    "notes": "Gift for Caroline. 62% cacao specifically.",
    "sources": {
-     "flipp": {"query": "dark chocolate", "match": ["dark chocolate"]}
+     "flipp": {"query": "62% dark chocolate", "match": ["chocolate"], "any": ["62"]},
+     "slickdeals": {"query": "62% dark chocolate", "match": ["dark", "chocolate"], "any": ["62"]}
    }
   },
   {
@@ -695,7 +735,8 @@
    "sources": {
      "kroger": {"term": "hello toothpaste", "match": ["hello"], "any": ["toothpaste"], "exclude": ["kids", "floss", "mouthwash", "toothbrush", "brush", "rinse", "deodorant", "mint strips", "colgate", "optic white"]},
      "flipp": {"query": "hello toothpaste", "match": ["hello"], "any": ["toothpaste", "oral care"], "exclude": ["kids", "floss", "mouthwash", "toothbrush", "brush", "rinse", "deodorant", "mint strips", "colgate", "optic white"]},
-     "slickdeals": {"query": "hello toothpaste", "match": ["hello", "toothpaste"]}
+     "slickdeals": {"query": "hello toothpaste", "match": ["hello", "toothpaste"]},
+     "amazon": {"B0G54J7Z22": 15, "B0G55243X6": 15, "B09P1V89KL": 12, "B076B8PX14": 4}
    }
   },
   {
@@ -709,7 +750,8 @@
    "sources": {
      "kroger": {"term": "blue buffalo tastefuls sensitive stomach cat food", "match": ["blue buffalo", "sensitive stomach"], "exclude": ["wet", "canned", "can", "pate", "kitten", "indoor", "weight", "hairball", "treats", "tastefuls cups", "senior", "mature", "dog", "salmon", "turkey", "fish", "pouch"]},
      "flipp": {"query": "blue buffalo cat food", "match": ["blue buffalo"], "any": ["cat food", "cat", "tastefuls"], "exclude": ["dog", "puppy", "wet", "canned", "treats"]},
-     "slickdeals": {"query": "blue buffalo cat food", "match": ["blue buffalo", "cat"], "exclude": ["dog", "puppy"]}
+     "slickdeals": {"query": "blue buffalo cat food", "match": ["blue buffalo", "cat"], "exclude": ["dog", "puppy"]},
+     "amazon": {"B008EXERJK": 15, "B008EXER7M": 7, "B07THD9HCF": 5, "B0CFPGMH9X": 3}
    }
   }
  ]
