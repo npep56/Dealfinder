@@ -174,6 +174,12 @@ class LoadTests(unittest.TestCase):
             with self.subTest(o=o), self.assertRaises(build.DataError):
                 build.load_scans(self.write_scans(scan("2026-11-09", o)), ITEMS)
 
+    def test_subscription_prices_are_ignored(self):
+        plain = {"item": "tight", "store": "A", "price": 100}
+        extra = [dict(plain, price=60, code=c) for c in ("40% off first Autoship order", "Subscribe & Save", "5% S&S")]
+        scans = build.load_scans(self.write_scans(scan("2026-11-09", plain, *extra)), ITEMS)
+        self.assertEqual([o["price"] for o in scans[0]["observations"]], [100])
+
 
 class SummaryTests(unittest.TestCase):
     def test_money(self):

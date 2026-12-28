@@ -143,6 +143,9 @@ it says in `data/costco-books/<valid_from>.json`. Daily scans reuse that file.
 - No student-discount rule applies to gifts.
 
 ### Rules
+- **No Autoship or subscription discounts** (Autoship, Subscribe & Save, repeat delivery):
+  the user doesn't want them. Record the one-time purchase price, or nothing if there isn't
+  one, and leave these offers out of `similar`, `notes` and the headline too.
 - Don't record prices from a store listed in an item's `skip_stores` (sold out there).
 - If an item has `must_mention`, only record products whose name includes one of those
   words, and put the product name in the note (e.g. only the Canon IVY 2).

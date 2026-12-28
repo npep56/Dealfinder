@@ -2,7 +2,7 @@
  "date": "2026-12-27",
  "run": "daily",
  "time": "08:46",
- "headline": "PetSmart takes 40% off a first Autoship order of Blue Buffalo Sensitive Stomach through 1/1, CVS restarted its hello toothpaste offer, and Kerrygold stays about $4 at Kroger and Publix.",
+ "headline": "CVS restarted its hello toothpaste offer, and Kerrygold stays about $4 at Kroger and Publix.",
  "sources": [
   {
    "name": "fetch_sources.py (store feeds, Kroger, Whole Foods, rhode, Flipp, Slickdeals, Southern Savers)",
@@ -614,15 +614,15 @@
   {
    "item": "blue-buffalo-tastefuls-sensitive",
    "store": "PetSmart",
-   "price": 28.19,
+   "price": 46.99,
    "size": 15,
    "regular_price": 52.99,
    "url": "https://www.petsmart.com/cat/food-and-treats/dry-food/blue-buffalo-sensitive-stomach-adult-cat-food-5162799.html",
-   "ends": "2027-01-01",
-   "code": "40% off first Autoship order (max $20 off), sign in to Treats Rewards",
+   "ends": null,
+   "code": "",
    "final_sale": false,
    "in_stock": true,
-   "note": "PetSmart page and terms read 12/27: $46.99 (was $52.99), less 40% on a first Autoship order placed 12/27-1/1 = $28.19 ($1.88/lb). The page shows one price for all sizes; taken as the 15 lb bag. Without Autoship it is $46.99 ($3.13/lb). Later orders: 20% then 10% off."
+   "note": "PetSmart page read 12/27: $46.99, was $52.99 ($3.13/lb). The page shows one price for all sizes; taken as the 15 lb bag."
   },
   {
    "item": "hello-toothpaste",
@@ -701,23 +701,10 @@
    "final_sale": false,
    "in_stock": true,
    "note": "Publix ad: 2 for $8, save up to $2.58 on 2 (regular price worked out from that). Flipp shows it ending 12/29; Southern Savers says 1/1. Read 12/27."
-  },
-  {
-   "item": "hello-toothpaste",
-   "store": "Amazon",
-   "price": 7.79,
-   "size": 8,
-   "regular_price": 11.98,
-   "url": "https://slickdeals.net/f/20594784",
-   "ends": null,
-   "code": "30% off Subscribe & Save coupon + 5% S&S",
-   "final_sale": false,
-   "in_stock": true,
-   "note": "Whipped Fluoride 2 x 4 oz, from a Slickdeals staff post dated 12/27; the Amazon page could not be read. Coupon may vary by account."
   }
  ],
  "similar": [
-  "PetSmart: Scoop Away Multi-Cat Meadow Fresh 38 lb, $16.47 (was $20.49), about $9.88 with 40% off a first Autoship order through 1/1; not Complete Performance Plus",
+  "PetSmart: Scoop Away Multi-Cat Meadow Fresh 38 lb, $16.47 (was $20.49); not Complete Performance Plus",
   "Dollar General: Arm & Hammer liquid 45.5-67 oz, $3 after $2 digital coupon through 1/2; OxiClean Max not named",
   "Kroger: Coffee-Mate creamer 32 oz, $2.99 with eCoupon through 12/29; may not include Natural Bliss",
   "Publix: Just Bare item, $3 off with digital coupon through 12/31; shelf price and cut not named",
@@ -726,7 +713,6 @@
   "Walgreens: Cascade household products, 4 for $18 or $5.99 each through 1/2; type and size not named"
  ],
  "notes": [
-  "PetSmart's 40% off is for the first Autoship order only and is capped at $20; its terms say eligibility depends on the product page, which shows the offer for this cat food.",
   "PetSmart also has buy 1, get the 2nd 25% off all litter; no end date read.",
   "Dollar General: $6 off 2 with digital coupons through 1/2 includes hello Spearmint 5 oz or Charcoal 4 oz; no price printed.",
   "Walgreens lists Blue Buffalo pet food at $1.49 to $37.99 through 1/2; no variety or size named.",

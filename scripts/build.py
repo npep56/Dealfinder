@@ -16,6 +16,7 @@ Every run judges deals by the same fixed rules (thresholds live in watchlist.jso
            normal = typical_unit_price, else this sighting's regular price, else the
            median regular unit price seen in past scans.
 When no target or normal price is known, the scan's own "assessment" decides.
+Prices whose `code` needs a subscription (Autoship, Subscribe & Save) are ignored.
 Sightings that are sold out (in_stock false) or expired (ends before the scan date) are
 skipped. A Deal or Close drops to Watching once its end date passes, or when it isn't seen
 again within deal_stale_days.
@@ -38,6 +39,8 @@ ASSESSMENT_STATUS = {"deal": "Deal", "close": "Close", "none": "Watching"}
 RUNS_KEPT = 30      # scans shown in the dashboard's log
 SUMMARY_DEALS = 6   # deals spelled out in the notification
 SUMMARY_SIMILAR = 3
+# Prices that need a subscription; the user doesn't want them.
+SUBSCRIPTION = re.compile(r"auto-?ship|subscribe|subscription|\bS&S\b", re.I)
 KIND_LABEL = {"want": "Want", "gift": "Gift", "grocery": "Grocery"}
 
 
@@ -82,6 +85,8 @@ def load_scans(folder, items):
         scan.setdefault("run", "daily")
         for o in scan.get("observations", []):
             check_observation(o, items, path.name)
+        scan["observations"] = [o for o in scan.get("observations", [])
+                                if not SUBSCRIPTION.search(o.get("code") or "")]
         scans.append(scan)
     scans.sort(key=lambda s: (s["date"], s.get("time", ""), s["run"]))
 
